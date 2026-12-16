@@ -188,7 +188,8 @@
             <option value="saude">Saúde</option>
             <option value="educacao">Educação</option>
             <option value="ciencia">Ciência</option>
-            <option value="sociedade">Sociedade</option>
+            <option value="esportes">Esportes</option>
+              <option value="sociedade">Sociedade</option>
             <option value="clima">Clima &amp; Meio Ambiente</option>
           </select>
         </div>
@@ -372,6 +373,7 @@
       <h3 id="modal-title" class="text-lg sm:text-xl font-bold leading-snug"></h3>
       <div id="modal-meta" class="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-3"></div>
       <p id="modal-summary" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>
+      <p id="modal-ia" class="hidden text-xs text-slate-500 dark:text-slate-400">Resumo gerado por IA a partir do trecho publicado pela fonte. Pode conter erros; confira no original.</p>
       <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <button id="modal-save-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
           <i data-lucide="bookmark" class="w-4 h-4"></i>
@@ -430,6 +432,7 @@
               <option value="saude">Saúde</option>
               <option value="educacao">Educação</option>
               <option value="ciencia">Ciência</option>
+              <option value="esportes">Esportes</option>
               <option value="sociedade">Sociedade</option>
               <option value="clima">Clima &amp; Meio Ambiente</option>
               <option value="Mercado & Tendências">Mercado &amp; Tendências (Dados/IA)</option>
@@ -592,6 +595,7 @@
       saude: 'Saúde',
       educacao: 'Educação',
       ciencia: 'Ciência',
+      esportes: 'Esportes',
       sociedade: 'Sociedade'
     };
 
@@ -605,6 +609,7 @@
       saude: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300',
       educacao: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
       ciencia: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
+      esportes: 'bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-300',
       sociedade: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300'
     };
 
@@ -707,7 +712,7 @@
       if (!matchesLocation(item)) return false;
       if (state.searchQuery.trim()) {
         const q = state.searchQuery.trim().toLowerCase();
-        const hay = `${esc(item.title)} ${esc(item.summary)} ${esc(item.source)} ${item.theme} ${esc(item.state)} ${esc(item.country)}`.toLowerCase();
+        const hay = `${item.title} ${item.summary} ${item.source} ${item.theme} ${item.state} ${item.country}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -794,6 +799,7 @@
       state.modalNewsId = id;
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-summary').textContent = item.summary;
+      document.getElementById('modal-ia').classList.toggle('hidden', item.summaryBy !== 'llm');
       document.getElementById('modal-meta').innerHTML = `
         <span class="inline-flex items-center gap-1"><i data-lucide="building-2" class="w-3.5 h-3.5"></i> ${esc(item.source)}</span>
         <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${esc(item.date)}</span>
@@ -832,7 +838,7 @@
       return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([r, q]) => `${esc(r)} (${q})`).join(', ');
     }
 
-    // Só números e manchetes da própria base. O texto por IA entra na próxima etapa.
+    // Só números e manchetes da própria base. O panorama escrito por IA ainda não existe.
     function renderScenarioSummaries(geral, dados, games) {
       const locLabel = state.stateRegion !== 'todos'
         ? (MACRO_REGIOES[state.stateRegion] ? `Região ${state.stateRegion}` : state.stateRegion)
@@ -891,7 +897,7 @@
                 <span class="text-[11px] text-slate-400">${esc(item.date)} • ${PERIOD_LABELS[item.period]}</span>
               </div>
               <h3 data-open="${esc(item.id)}" class="text-sm sm:text-base font-bold leading-snug text-white group-hover:text-blue-300 cursor-pointer line-clamp-2">${esc(item.title)}</h3>
-              <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${esc(item.summary)}</p>
+              <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${item.summaryBy === 'llm' ? '<span class="font-semibold opacity-70" title="Resumo gerado por IA">IA ·</span> ' : ''}${esc(item.summary)}</p>
             </div>
             <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
               <div class="text-slate-400 truncate">
@@ -919,7 +925,7 @@
               <span class="text-[11px] text-slate-500 dark:text-slate-400">${esc(item.date)} • ${PERIOD_LABELS[item.period]}</span>
             </div>
             <h3 data-open="${esc(item.id)}" class="text-sm sm:text-base font-bold leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 cursor-pointer line-clamp-2">${esc(item.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${esc(item.summary)}</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${item.summaryBy === 'llm' ? '<span class="font-semibold opacity-70" title="Resumo gerado por IA">IA ·</span> ' : ''}${esc(item.summary)}</p>
           </div>
           <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
             <div class="text-slate-500 dark:text-slate-400 truncate">
@@ -1396,7 +1402,7 @@
           summary: 'Resumo objetivo da matéria',
           source: 'Agência Brasil',
           publishedAt: new Date().toISOString(), // data ISO 8601
-          theme: 'agro', // politica | agro | cultura | economia | tecnologia | clima | saude | educacao | ciencia | sociedade | IA & LLMs ...
+          theme: 'agro', // politica | agro | cultura | economia | tecnologia | clima | saude | educacao | ciencia | esportes | sociedade | IA & LLMs ...
           country: 'Brasil', // 'Brasil' | 'Global'
           state: 'DF', // UF (ex: DF, SP), Macrorregião (ex: Sul), 'Nacional' ou 'Internacional'
           url: 'https://agenciabrasil.ebc.com.br/...'

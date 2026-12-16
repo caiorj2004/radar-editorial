@@ -2,9 +2,9 @@
 
 Painel pessoal de notícias com três seções: notícias gerais do Brasil e do mundo, Ciência de Dados & IA, e Games. As notícias vêm de feeds RSS e APIs públicas e sempre levam à fonte original.
 
-**Situação:** coleta e painel prontos.
+**Situação:** coleta, painel, classificação e resumo por LLM prontos. A qualidade do LLM **ainda não foi medida**.
 
-**Próximas etapas (ainda não implementadas):** classificar e resumir com LLM, e comparar três abordagens no mesmo conjunto rotulado à mão: palavras-chave, modelo supervisionado leve e LLM com taxonomia fixa. Os critérios são F1 por tema, custo e latência.
+**Próximas etapas (ainda não implementadas):** montar o conjunto de avaliação e comparar três abordagens no mesmo conjunto rotulado à mão: palavras-chave, modelo supervisionado leve e LLM com taxonomia fixa. Os critérios são F1 por tema, custo e latência.
 
 ## Como rodar
 
@@ -16,6 +16,10 @@ python servidor.py --sem-coleta  # abre com os dados já coletados
 python coletar.py                # só coleta
 python -m unittest               # testes
 ```
+
+A classificação por LLM usa a [Groq](https://console.groq.com) e é opcional. Para usar no computador, crie um arquivo `.env` com `GROQ_API_KEY=sua_chave`. No GitHub, cadastre a chave como *repository secret* com o mesmo nome.
+
+O GitHub Actions também grava em `dados/` e `site/dados/`. Para ver os dados de lá sem conflito, use `git pull` e `python servidor.py --sem-coleta`.
 
 ## Como funciona
 
@@ -29,6 +33,10 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 | `radar/fontes.py` | Lista de fontes. Para incluir um feed, acrescente um item. |
 | `radar/coleta.py` | Baixa as fontes e converte tudo para um formato único. |
 | `radar/classificacao.py` | Tema e UF por palavras-chave. É a linha de base para comparar com o LLM. |
+| `radar/taxonomia.py` | Lista oficial de temas e locais. |
+| `radar/llm.py` | Classificação e resumo por LLM, em lotes. |
+| `prompts/` | Prompts versionados. Mudança de texto vira arquivo novo. |
+| `dados/llm/chamadas.jsonl` | Tokens e latência de cada chamada ao LLM. |
 | `radar/historico.py` | Ids, deduplicação e gravação. |
 | `.github/workflows/coletar.yml` | Coleta a cada 3 horas no GitHub Actions. |
 
@@ -39,11 +47,13 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 - A **data** é guardada em ISO 8601. Diário, semanal e mensal são calculados no navegador.
 - Se uma **fonte falha**, as outras seguem e o histórico é mantido. O painel avisa quantas não responderam.
 - Cada notícia registra **quem decidiu** o tema e a UF: a própria fonte (a editoria, por exemplo) ou o classificador, com a versão.
-- São guardados só o título, um trecho de até 300 caracteres fornecido pelo feed e o link.
+- O LLM processa cada notícia **uma vez**. O resultado é guardado ao lado da classificação original, com modelo e prompt, para as abordagens poderem ser comparadas.
+- O **resumo** usa só o título e o trecho do feed, e aparece marcado como IA. Sem trecho, não há resumo.
+- São guardados só o título, um trecho de até 300 caracteres fornecido pelo feed, o resumo e o link.
 
 ## Limitações conhecidas
 
-- A classificação por palavras-chave erra quando o texto é ambíguo. Esse erro ainda não foi medido.
+- A classificação por palavras-chave erra quando o texto é ambíguo. Esse erro ainda não foi medido, nem o do LLM.
 - Os feeds são nacionais; alguns estados quase não aparecem.
 - A Agência FAPESP não informa a data no feed. Nesse caso vale a data da coleta, indicada no card.
 

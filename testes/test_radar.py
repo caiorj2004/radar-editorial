@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -9,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from radar import classificacao as cl
-from radar import coleta, fontes, historico
+from radar import coleta, fontes, historico, llm, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -55,6 +56,7 @@ class Classificacao(unittest.TestCase):
             "Safra de soja bate recorde": "agro",
             "Inep reaplica Enem": "educacao",
             "Vacinação começa hoje": "saude",
+            "Campeonato de vôlei começa amanhã": "esportes",
         }
         for titulo, tema in casos.items():
             with self.subTest(titulo):
@@ -158,7 +160,8 @@ class Coleta(unittest.TestCase):
         self.assertEqual(coleta.limpar("uma frase comprida", 12), "uma frase…")
 
     def _coletar(self, tmp, baixar):
-        with mock.patch.object(coleta, "baixar", baixar), contextlib.redirect_stdout(io.StringIO()):
+        sem_chave = mock.patch.object(llm, "ler_chave", return_value="")
+        with sem_chave, mock.patch.object(coleta, "baixar", baixar), contextlib.redirect_stdout(io.StringIO()):
             return coleta.coletar(Path(tmp) / "h", Path(tmp) / "n.json")
 
     def test_fonte_fora_do_ar_nao_derruba_as_outras(self):
@@ -177,6 +180,92 @@ class Coleta(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 self._coletar(tmp, mock.Mock(side_effect=OSError("sem rede")))
             self.assertEqual((Path(tmp) / "n.json").read_text(), "anterior")
+
+
+def resposta(*itens, fim="stop"):
+    return {"choices": [{"finish_reason": fim, "message": {"content": json.dumps({"noticias": list(itens)})}}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15, "total_time": 0.1}}
+
+
+def item(n, tema="geral/saude", local="SP", resumo="Resumo da IA."):
+    return {"n": n, "tema": tema, "local": local, "resumo": resumo}
+
+
+class Llm(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.registro = Path(self.tmp.name) / "chamadas.jsonl"
+        self.base = {}
+        for i in range(3):
+            n = noticia(f"Notícia {i}", f"https://a.com/{i}", AGORA - timedelta(hours=i), resumo="Trecho da fonte.")
+            self.base[n["id"]] = n
+
+    def classificar(self, **chamar):
+        with mock.patch.object(llm, "ler_chave", return_value="x"), mock.patch.object(llm.time, "sleep"), \
+                mock.patch.object(llm, "chamar", **chamar) as chamada, contextlib.redirect_stdout(io.StringIO()):
+            return llm.classificar(self.base, AGORA, registro=self.registro), chamada
+
+    def test_guarda_ao_lado_da_classificacao_original(self):
+        feitas, _ = self.classificar(return_value=resposta(item(0), item(1), item(2)))
+        self.assertEqual(feitas, 3)
+        n = next(iter(self.base.values()))
+        self.assertEqual((n["theme"], n["summary"]), ("politica", "Trecho da fonte."))
+        self.assertEqual((n["llm"]["theme"], n["llm"]["prompt"]), ("saude", llm.PROMPT))
+        self.assertTrue(json.loads(self.registro.read_text(encoding="utf-8"))["ok"])
+
+    def test_nao_reclassifica(self):
+        self.classificar(return_value=resposta(item(0), item(1), item(2)))
+        feitas, chamada = self.classificar(return_value=resposta())
+        self.assertEqual(feitas, 0)
+        chamada.assert_not_called()
+
+    def test_resposta_parcial_ou_invalida_fica_pendente(self):
+        feitas, _ = self.classificar(return_value=resposta(
+            item(0), item(0, tema="geral/agro"), item(1, tema="inventado"), item(99), item(2, local="Lisboa")))
+        self.assertEqual(feitas, 1)
+        self.assertEqual([n["llm"]["theme"] for n in self.base.values() if "llm" in n], ["saude"])
+
+    def test_resposta_cortada_ou_limite_nao_derruba_a_coleta(self):
+        self.assertEqual(self.classificar(return_value=resposta(item(0), fim="length"))[0], 0)
+        self.assertEqual(self.classificar(side_effect=llm.LimiteAtingido("cota"))[0], 0)
+        self.assertEqual(self.registro.read_text(encoding="utf-8").count('"ok": false'), 2)
+
+    def test_sem_trecho_nao_ha_resumo(self):
+        hn = noticia("LLM", "https://a.com/hn", fonte="Hacker News", resumo="Em discussão (30 pontos).")
+        self.base = {hn["id"]: hn}
+        self.classificar(return_value=resposta(item(0, tema="dados_ia/IA & LLMs", local="Internacional", resumo="inventado")))
+        self.assertEqual(hn["llm"]["summary"], "")
+        pedido = json.loads(llm.montar_pedido([hn])["messages"][1]["content"])
+        self.assertEqual(pedido[0]["trecho"], "")
+
+    def test_painel_mostra_o_llm(self):
+        self.classificar(return_value=resposta(item(0, tema="games/Indústria", local="Internacional")))
+        n = historico.para_o_painel(next(iter(self.base.values())))
+        self.assertEqual((n["section"], n["country"], n["summary"], n["summaryBy"]),
+                         ("games", "Global", "Resumo da IA.", "llm"))
+        self.assertNotIn("llm", n)
+
+    def test_json_invalido_tenta_de_novo_uma_vez(self):
+        def erro(*_, **__):
+            corpo = io.BytesIO(b'{"error": {"code": "json_validate_failed"}}')
+            raise llm.urllib.error.HTTPError(llm.URL, 400, "x", {}, corpo)
+        with mock.patch.object(llm.urllib.request, "urlopen", side_effect=erro) as abrir:
+            with self.assertRaises(ValueError):
+                llm.chamar({"temperature": 0}, "x")
+        self.assertEqual([json.loads(c.args[0].data)["temperature"] for c in abrir.call_args_list], [0, 0.3])
+
+    def test_prompt_e_taxonomia(self):
+        prompt = llm.montar_prompt()
+        self.assertNotIn("{temas}", prompt)
+        for rotulo in taxonomia.TEMA_DO_ROTULO:
+            self.assertIn(f"- {rotulo}:", prompt)
+        self.assertEqual(len(taxonomia.UFS), 27)
+        usados = {f["tema"] for f in fontes.FEEDS if f["tema"]} | set(cl.PALAVRAS_TEMA) | {"sociedade"}
+        self.assertLessEqual(usados, set(taxonomia.SECAO_DO_TEMA))
+        painel = (coleta.RAIZ / "site" / "index.html").read_text(encoding="utf-8")
+        for tema in taxonomia.TEMAS["geral"]:
+            self.assertIn(f'<option value="{tema}">', painel)
 
 
 if __name__ == "__main__":

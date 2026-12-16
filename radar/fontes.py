@@ -31,6 +31,7 @@ FEEDS = [
     _agencia_brasil("cultura", "cultura"),
     _agencia_brasil("saude", "saude"),
     _agencia_brasil("educacao", "educacao"),
+    _agencia_brasil("esportes", "esportes"),
     _agencia_brasil("internacional", None, pais="Global", local="Internacional"),
     _agencia_brasil("direitos-humanos", None),
     _agencia_brasil("geral", None),
