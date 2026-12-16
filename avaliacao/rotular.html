@@ -51,13 +51,14 @@
     <button id="voltar" type="button">← Voltar</button>
     <button id="naosei" type="button">Não sei</button>
     <button id="pendente" type="button">Ir para a próxima sem rótulo</button>
+    <select id="rever" aria-label="Rever rótulos de um tema"></select>
     <button id="salvar" type="button" class="sim salvar">Salvar e seguir (Enter)</button>
   </div>
   <details><summary>Guia de rotulagem</summary><div id="guia"></div></details>
 </main>
 <script>
   const $ = id => document.getElementById(id);
-  let dados, pos = 0, atual = {}, modoTambem = false, salvando = false;
+  let dados, fila = [], pos = 0, atual = {}, modoTambem = false, salvando = false;
 
   const rotuloDe = i => dados.rotulos[dados.noticias[i].id];
   const proximaPendente = de => {
@@ -92,10 +93,18 @@
     $('modo').disabled = !atual.theme;
     $('naosei').classList.toggle('sim', Boolean(atual.unknown));
     $('salvar').disabled = !(atual.theme && atual.state);
+    pintarRever();
     const feitas = Object.keys(dados.rotulos).length, total = dados.noticias.length;
-    $('conta').textContent = `Notícia ${pos + 1} de ${total} · ${feitas} prontas` + (feitas === total ? ' · terminou!' : '');
+    $('conta').textContent = (fila.length ? `Revendo, faltam ${fila.length} · ` : '') + `Notícia ${pos + 1} de ${total} · ${feitas} prontas` + (feitas === total ? ' · terminou!' : '');
     $('barra').max = total; $('barra').value = feitas;
     $('voltar').disabled = pos === 0;
+  }
+
+  // Lista só os temas já usados, com a quantidade. Escolher um percorre as notícias dele.
+  function pintarRever() {
+    const usados = dados.temas.flatMap(s => s.temas)
+      .map(x => [x, Object.values(dados.rotulos).filter(r => r.theme === x.tema).length]).filter(([, q]) => q);
+    $('rever').replaceChildren(new Option('Rever um tema…', ''), ...usados.map(([x, q]) => new Option(`${x.rotulo} (${q})`, x.tema)));
   }
 
   function mostrar(i) {
@@ -120,6 +129,11 @@
       const r = await fetch('/rotulo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...rotulo }) });
       if (!r.ok) throw new Error((await r.json()).error);
       dados.rotulos[id] = rotulo;
+      if (fila.length) {
+        fila.shift();
+        mostrar(fila.length ? fila[0] : Math.max(proximaPendente(0), 0));
+        return;
+      }
       const pendente = proximaPendente(0);
       mostrar(pos + 1 < dados.noticias.length ? pos + 1 : pendente >= 0 ? pendente : pos);
     } catch (e) {
@@ -170,12 +184,16 @@
   }).catch(() => { $('titulo').textContent = 'Não foi possível carregar a amostra.'; });
 
   $('modo').onclick = () => { modoTambem = !modoTambem; pintar(); };
-  $('voltar').onclick = () => pos > 0 && mostrar(pos - 1);
-  $('pendente').onclick = () => { const p = proximaPendente(pos + 1); if (p >= 0) mostrar(p); };
+  $('voltar').onclick = () => { fila = []; if (pos > 0) mostrar(pos - 1); };
+  $('rever').onchange = () => {
+    fila = dados.noticias.map((_, i) => i).filter(i => rotuloDe(i)?.theme === $('rever').value);
+    if (fila.length) mostrar(fila[0]);
+  };
+  $('pendente').onclick = () => { fila = []; const p = proximaPendente(pos + 1); if (p >= 0) mostrar(p); };
   $('naosei').onclick = () => salvar({ unknown: true });
   $('salvar').onclick = salvarAtual;
   addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.target.closest('a, summary, #voltar, #naosei, #pendente, #modo, #salvar')) { e.preventDefault(); salvarAtual(); }
+    if (e.key === 'Enter' && !e.target.closest('a, summary, #rever, #voltar, #naosei, #pendente, #modo, #salvar')) { e.preventDefault(); salvarAtual(); }
   });
 </script>
 </body>

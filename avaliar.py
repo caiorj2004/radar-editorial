@@ -21,6 +21,13 @@ RESULTADOS = AMOSTRA.parent / "resultados"
 PRECOS = {"openai/gpt-oss-120b": (0.33, 0.71), "openai/gpt-oss-20b": (0.17, 0.36)}
 
 
+def linha_de_base(n: dict) -> str:
+    """Tema da fonte ou, sem ele, as palavras-chave de hoje: o histórico pode ter sido classificado por versão antiga."""
+    if n["classifiedBy"]["theme"] == "fonte" or n["section"] != "geral":
+        return n["theme"]
+    return classificacao.detectar_tema(n["title"], n["summary"], "economia" if n["source"] == "IBGE Notícias" else "sociedade")
+
+
 def custo_llm(chamadas: list[dict]) -> dict:
     """Custo e tempo médios por notícia, das chamadas registradas na coleta."""
     certas = [c for c in chamadas if c["ok"] and c["done"] and c["model"] == llm.MODELO and c["prompt"] == llm.PROMPT]
@@ -51,7 +58,7 @@ def prever(noticias: list[dict], base: dict, amostra: list[dict], rotulos: dict)
     return {
         "Só palavras-chave": {"temas": so_palavras, "locais": None,
                               "custo": {"usdPor1000": 0, "msPorNoticia": ms_palavras}},
-        "Editoria da fonte + palavras-chave": {"temas": [n["theme"] for n in noticias], "locais": locais,
+        "Editoria da fonte + palavras-chave": {"temas": [linha_de_base(n) for n in noticias], "locais": locais,
                                                "custo": {"usdPor1000": 0, "msPorNoticia": ms_palavras}},
         "TF-IDF + regressão logística": {"temas": do_modelo, "locais": None, "treino": supervisionado.cobertura(temas),
                                          "custo": {"usdPor1000": 0, "msPorNoticia": ms_modelo}},

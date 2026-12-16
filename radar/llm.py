@@ -1,7 +1,8 @@
 """
 Classificação e resumo por LLM (Groq).
 
-- Só processa notícias que ainda não passaram pelo LLM, em lotes, das mais novas para as mais antigas.
+- Processa em lotes o que ainda não passou pelo LLM ou passou com uma lista de temas antiga.
+  Primeiro a amostra de avaliação, depois as demais, das mais novas para as mais antigas.
 - O resultado fica em n["llm"], com modelo e prompt usados. O tema original (fonte ou palavras-chave)
   continua guardado, para as abordagens poderem ser comparadas depois.
 - Cada chamada é registrada em dados/llm/chamadas.jsonl (tokens, latência, situação).
@@ -20,10 +21,11 @@ from . import fontes, taxonomia
 
 RAIZ = Path(__file__).resolve().parent.parent
 REGISTRO = RAIZ / "dados" / "llm" / "chamadas.jsonl"
+AMOSTRA = RAIZ / "avaliacao" / "amostra.jsonl"
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELO = "openai/gpt-oss-120b"
-PROMPT = "classificacao-v1"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
+PROMPT = "classificacao-v2"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
 
 # Plano gratuito da Groq (dez/2026): 100 chamadas por dia e 8 mil tokens por minuto.
 # São 8 coletas por dia, então 10 chamadas por coleta cabem com folga.
@@ -139,6 +141,7 @@ def ler_resposta(resposta: dict, lote: list[dict], agora: datetime) -> int:
             "summary": _limpar(r["resumo"]) if tem_trecho(lote[i]) else "",
             "model": MODELO,
             "prompt": PROMPT,
+            "taxonomy": taxonomia.VERSAO,
             "at": agora.isoformat(timespec="seconds"),
         }
         feitas.add(i)
@@ -151,14 +154,26 @@ def _registrar(registro: Path, dados: dict) -> None:
         arq.write(json.dumps(dados, ensure_ascii=False) + "\n")
 
 
+def pendente(n: dict) -> bool:
+    return n.get("llm", {}).get("taxonomy") != taxonomia.VERSAO
+
+
+def ordenar_pendentes(base: dict) -> list[dict]:
+    """Amostra primeiro, depois as nunca classificadas, depois as de lista antiga; em cada grupo, as mais novas antes."""
+    da_amostra = set()
+    if AMOSTRA.exists():
+        da_amostra = {json.loads(linha)["id"] for linha in AMOSTRA.read_text(encoding="utf-8").splitlines() if linha.strip()}
+    novas_antes = sorted((n for n in base.values() if pendente(n)), key=lambda n: n["publishedAt"], reverse=True)
+    return sorted(novas_antes, key=lambda n: (n["id"] not in da_amostra, "llm" in n))
+
+
 def classificar(base: dict, agora: datetime, salvar=lambda: None, registro: Path = REGISTRO) -> int:
     """Classifica as pendentes (altera a base no lugar). salvar() é chamado depois de cada lote."""
     chave = ler_chave()
     if not chave:
         print("LLM: sem GROQ_API_KEY, etapa pulada.")
         return 0
-    pendentes = sorted((n for n in base.values() if "llm" not in n), key=lambda n: n["publishedAt"], reverse=True)
-    pendentes = pendentes[:POR_LOTE * LOTES_POR_EXECUCAO]
+    pendentes = ordenar_pendentes(base)[:POR_LOTE * LOTES_POR_EXECUCAO]
     total = 0
     for inicio in range(0, len(pendentes), POR_LOTE):
         lote = pendentes[inicio:inicio + POR_LOTE]
@@ -184,6 +199,6 @@ def classificar(base: dict, agora: datetime, salvar=lambda: None, registro: Path
         salvar()
         if inicio + POR_LOTE < len(pendentes):
             time.sleep(60 * (uso.get("total_tokens") or 0) / TOKENS_POR_MINUTO)
-    restantes = sum("llm" not in n for n in base.values())
+    restantes = sum(pendente(n) for n in base.values())
     print(f"LLM: {total} notícias classificadas, {restantes} pendentes.")
     return total

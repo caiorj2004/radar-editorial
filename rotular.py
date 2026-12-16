@@ -21,7 +21,7 @@ trava = threading.Lock()
 
 NOMES = {"politica": "Política", "economia": "Economia", "agro": "Agro", "clima": "Clima & Meio Ambiente",
          "cultura": "Cultura", "tecnologia": "Tecnologia", "saude": "Saúde", "educacao": "Educação",
-         "ciencia": "Ciência", "esportes": "Esportes", "sociedade": "Sociedade"}
+         "ciencia": "Ciência", "esportes": "Esportes", "seguranca": "Segurança Pública", "sociedade": "Sociedade"}
 SECOES = {"geral": "Notícias gerais", "dados_ia": "Dados, IA, matemática e computação", "games": "Games"}
 
 
