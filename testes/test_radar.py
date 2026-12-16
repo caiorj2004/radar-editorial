@@ -10,7 +10,8 @@ from pathlib import Path
 from unittest import mock
 
 from radar import classificacao as cl
-from radar import coleta, fontes, historico, llm, taxonomia
+import rotular
+from radar import amostra, coleta, fontes, historico, llm, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -266,6 +267,39 @@ class Llm(unittest.TestCase):
         painel = (coleta.RAIZ / "site" / "index.html").read_text(encoding="utf-8")
         for tema in taxonomia.TEMAS["geral"]:
             self.assertIn(f'<option value="{tema}">', painel)
+
+
+class Rotulagem(unittest.TestCase):
+    def test_sorteio_equilibrado_e_repetivel(self):
+        base = [noticia(f"N{i}", f"https://a.com/{i}", tema="agro" if i < 80 else "saude") for i in range(100)]
+        for n in base[:5]:
+            n["llm"] = {"theme": "economia"}
+        a = amostra.sortear(base, total=30, ajuste=10)
+        self.assertEqual(a, amostra.sortear(list(reversed(base)), total=30, ajuste=10))
+        self.assertEqual(len({n["id"] for n in a}), 30)
+        self.assertEqual(sum(n["split"] == "ajuste" for n in a), 10)
+        saude = {n["id"] for n in base if n["theme"] == "saude"}
+        self.assertGreaterEqual(sum(n["id"] in saude for n in a), 10)
+
+    def test_validacao(self):
+        certo = {"id": "a", "theme": "agro", "state": "MT", "alsoTheme": "economia", "extra": 1}
+        self.assertNotIn("extra", rotular.validar(certo, {"a"}))
+        self.assertEqual(rotular.validar({"id": "a", "unknown": True, "theme": "x"}, {"a"}), {"id": "a", "unknown": True})
+        for errado in ({"id": "b"}, {"theme": "x"}, {"state": "Lisboa"}, {"alsoTheme": "agro"}):
+            with self.assertRaises(ValueError):
+                rotular.validar({**certo, **errado}, {"a"})
+
+    def test_corrigir_um_rotulo_nao_duplica(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            arq = Path(tmp) / "r.jsonl"
+            for tema in ("agro", "saude"):
+                rotular.gravar({"id": "a", "theme": tema, "alsoTheme": None, "state": "MT"}, arq)
+            self.assertEqual([r["theme"] for r in rotular.ler(arq)], ["saude"])
+
+    def test_pagina_nao_revela_palpites(self):
+        dados = rotular.dados_da_pagina()
+        self.assertTrue(dados["noticias"])
+        self.assertEqual(set(dados["noticias"][0]), {"id", "title", "summary", "url"})
 
 
 if __name__ == "__main__":

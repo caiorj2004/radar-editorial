@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotulagem — Radar Editorial</title>
+<style>
+  :root { --fundo:#f8fafc; --papel:#fff; --texto:#0f172a; --suave:#64748b; --linha:#cbd5e1; --azul:#2563eb; --ambar:#b45309; }
+  @media (prefers-color-scheme: dark) { :root { --fundo:#0b1120; --papel:#111a2e; --texto:#e2e8f0; --suave:#94a3b8; --linha:#334155; --azul:#3b82f6; --ambar:#f59e0b; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:16px; }
+  header { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:14px; }
+  progress { flex:1; min-width:120px; height:8px; accent-color:var(--azul); }
+  article, details { background:var(--papel); border:1px solid var(--linha); border-radius:12px; padding:20px; }
+  h1 { font-size:22px; line-height:1.3; margin:0 0 8px; }
+  #trecho { margin:0 0 8px; min-height:3em; }
+  a { color:var(--azul); font-size:14px; }
+  h2 { font-size:14px; margin:20px 0 6px; }
+  h2 small, .dica { font-weight:400; color:var(--suave); }
+  .grupo { margin-bottom:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .grupo > span { width:100%; font-size:12px; color:var(--suave); }
+  button, select { font:inherit; font-size:14px; color:inherit; background:var(--papel); border:1px solid var(--linha); border-radius:8px; padding:8px 12px; min-height:40px; cursor:pointer; }
+  button:hover { border-color:var(--azul); }
+  button:focus-visible, select:focus-visible { outline:3px solid var(--azul); outline-offset:2px; }
+  .sim { background:var(--azul); border-color:var(--azul); color:#fff; }
+  .tambem { border:2px dashed var(--ambar); color:var(--ambar); }
+  button:disabled { opacity:.45; cursor:default; }
+  .rodape { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0; }
+  .rodape .salvar { margin-left:auto; min-width:160px; font-weight:600; }
+  #erro { color:#dc2626; font-weight:600; }
+  details { font-size:14px; } summary { cursor:pointer; font-weight:600; }
+  #guia div { margin:4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <header><span id="conta"></span><progress id="barra" value="0" max="1"></progress></header>
+  <article>
+    <h1 id="titulo">Carregando…</h1>
+    <p id="trecho"></p>
+    <a id="link" target="_blank" rel="noopener noreferrer">Abrir a matéria (só se precisar)</a>
+  </article>
+  <h2>Tema <small>· passe o mouse para ver a descrição</small></h2>
+  <div id="temas"></div>
+  <div class="grupo"><button id="modo" type="button" aria-pressed="false">Marcar também aceito</button></div>
+  <h2>Local</h2>
+  <div class="grupo" id="locais"></div>
+  <p id="erro" role="alert"></p>
+  <div class="rodape">
+    <button id="voltar" type="button">← Voltar</button>
+    <button id="naosei" type="button">Não sei</button>
+    <button id="pendente" type="button">Ir para a próxima sem rótulo</button>
+    <button id="salvar" type="button" class="sim salvar">Salvar e seguir (Enter)</button>
+  </div>
+  <details><summary>Guia de rotulagem</summary><div id="guia"></div></details>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  let dados, pos = 0, atual = {}, modoTambem = false, salvando = false;
+
+  const rotuloDe = i => dados.rotulos[dados.noticias[i].id];
+  const proximaPendente = de => {
+    const n = dados.noticias.length;
+    for (let k = 0; k < n; k++) if (!rotuloDe((de + k) % n)) return (de + k) % n;
+    return -1;
+  };
+
+  function escolherTema(tema, tambem) {
+    if (tambem && atual.theme && atual.theme !== tema) atual.alsoTheme = atual.alsoTheme === tema ? null : tema;
+    else { atual.theme = tema; if (atual.alsoTheme === tema) atual.alsoTheme = null; }
+    modoTambem = false;
+    delete atual.unknown;
+    pintar();
+  }
+
+  function pintar() {
+    document.querySelectorAll('[data-tema]').forEach(b => {
+      b.classList.toggle('sim', b.dataset.tema === atual.theme);
+      b.classList.toggle('tambem', b.dataset.tema === atual.alsoTheme);
+      b.setAttribute('aria-pressed', b.dataset.tema === atual.theme);
+    });
+    document.querySelectorAll('[data-local]').forEach(b => {
+      b.classList.toggle('sim', b.dataset.local === atual.state);
+      b.setAttribute('aria-pressed', b.dataset.local === atual.state);
+    });
+    const uf = $('uf');
+    uf.value = dados.ufs.includes(atual.state) ? atual.state : '';
+    uf.classList.toggle('sim', Boolean(uf.value));
+    $('modo').classList.toggle('tambem', modoTambem);
+    $('modo').setAttribute('aria-pressed', modoTambem);
+    $('modo').disabled = !atual.theme;
+    $('naosei').classList.toggle('sim', Boolean(atual.unknown));
+    $('salvar').disabled = !(atual.theme && atual.state);
+    const feitas = Object.keys(dados.rotulos).length, total = dados.noticias.length;
+    $('conta').textContent = `Notícia ${pos + 1} de ${total} · ${feitas} prontas` + (feitas === total ? ' · terminou!' : '');
+    $('barra').max = total; $('barra').value = feitas;
+    $('voltar').disabled = pos === 0;
+  }
+
+  function mostrar(i) {
+    pos = i;
+    document.activeElement?.blur(); // senão o Enter repetiria o último botão na próxima notícia
+    const n = dados.noticias[i];
+    atual = { ...(rotuloDe(i) || {}) };
+    modoTambem = false;
+    $('titulo').textContent = n.title;
+    $('trecho').textContent = n.summary || '(sem trecho: decida pelo título)';
+    $('link').href = n.url;
+    $('erro').textContent = '';
+    pintar();
+    scrollTo(0, 0);
+  }
+
+  async function salvar(rotulo) {
+    if (salvando) return;
+    salvando = true;
+    const id = dados.noticias[pos].id;
+    try {
+      const r = await fetch('/rotulo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...rotulo }) });
+      if (!r.ok) throw new Error((await r.json()).error);
+      dados.rotulos[id] = rotulo;
+      const pendente = proximaPendente(0);
+      mostrar(pos + 1 < dados.noticias.length ? pos + 1 : pendente >= 0 ? pendente : pos);
+    } catch (e) {
+      $('erro').textContent = `Não salvou: ${e.message}. O terminal com "python rotular.py" ainda está aberto?`;
+    } finally {
+      salvando = false;
+    }
+  }
+  const salvarAtual = () => atual.theme && atual.state &&
+    salvar({ theme: atual.theme, alsoTheme: atual.alsoTheme || null, state: atual.state });
+
+  function botao(texto, dado, valor, dica) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = texto; b.dataset[dado] = valor;
+    if (dica) b.title = dica;
+    return b;
+  }
+
+  fetch('/dados').then(r => r.json()).then(d => {
+    dados = d;
+    d.temas.forEach(sec => {
+      const g = document.createElement('div'); g.className = 'grupo';
+      const t = document.createElement('span'); t.textContent = sec.nome; g.append(t);
+      sec.temas.forEach(x => {
+        const b = botao(x.rotulo, 'tema', x.tema, x.descricao);
+        b.onclick = e => escolherTema(x.tema, e.shiftKey || modoTambem);
+        g.append(b);
+      });
+      $('temas').append(g);
+    });
+    const escolherLocal = l => { atual.state = l; pintar(); };
+    ['Nacional', 'Internacional', ...d.regioes].forEach(l => {
+      const b = botao(l, 'local', l); b.onclick = () => escolherLocal(l); $('locais').append(b);
+    });
+    const uf = document.createElement('select'); uf.id = 'uf'; uf.setAttribute('aria-label', 'UF');
+    uf.append(new Option('UF…', ''), ...d.ufs.map(u => new Option(u, u)));
+    uf.onchange = () => escolherLocal(uf.value || null);
+    $('locais').insertBefore(uf, $('locais').children[2]);
+    // Markdown mínimo: títulos e negrito. O texto entra por textContent, nunca como HTML.
+    d.guia.split(/\n/).slice(1).forEach(linha => {
+      const el = document.createElement(linha.startsWith('## ') ? 'h2' : 'div');
+      linha.replace(/^## /, '').replace(/^- /, '• ').split('**').forEach((t, i) => {
+        const s = document.createElement(i % 2 ? 'strong' : 'span'); s.textContent = t; el.append(s);
+      });
+      $('guia').append(el);
+    });
+    mostrar(Math.max(proximaPendente(0), 0));
+  }).catch(() => { $('titulo').textContent = 'Não foi possível carregar a amostra.'; });
+
+  $('modo').onclick = () => { modoTambem = !modoTambem; pintar(); };
+  $('voltar').onclick = () => pos > 0 && mostrar(pos - 1);
+  $('pendente').onclick = () => { const p = proximaPendente(pos + 1); if (p >= 0) mostrar(p); };
+  $('naosei').onclick = () => salvar({ unknown: true });
+  $('salvar').onclick = salvarAtual;
+  addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.target.closest('a, summary, #voltar, #naosei, #pendente, #modo, #salvar')) { e.preventDefault(); salvarAtual(); }
+  });
+</script>
+</body>
+</html>
