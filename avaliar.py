@@ -14,7 +14,7 @@ from datetime import datetime
 
 from radar import classificacao, coleta, historico, llm, metricas, supervisionado
 from radar.amostra import ARQUIVO as AMOSTRA
-from rotular import NOMES, ROTULOS, ler
+from rotular import NOMES, ler, ler_rotulos
 
 RESULTADOS = AMOSTRA.parent / "resultados"
 # US$ por milhão de tokens (entrada, saída), preço de tabela da Groq consultado em 16/12/2026.
@@ -163,7 +163,7 @@ def avaliar(parte: str, base: dict, amostra: list[dict], rotulos: dict) -> dict:
 def main() -> None:
     parte = "teste" if "--teste" in sys.argv else "ajuste"
     try:
-        r = avaliar(parte, historico.carregar(coleta.PASTA_HISTORICO), ler(AMOSTRA), {x["id"]: x for x in ler(ROTULOS)})
+        r = avaliar(parte, historico.carregar(coleta.PASTA_HISTORICO), ler(AMOSTRA), {x["id"]: x for x in ler_rotulos()})
     except ValueError as erro:
         sys.exit(str(erro))
     except ModuleNotFoundError:

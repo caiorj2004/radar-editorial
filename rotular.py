@@ -31,6 +31,16 @@ def ler(arquivo) -> list[dict]:
     return [json.loads(linha) for linha in arquivo.read_text(encoding="utf-8").splitlines() if linha.strip()]
 
 
+def ler_rotulos(arquivo=None) -> list[dict]:
+    """Rótulos com os nomes de tema atuais."""
+    rotulos = ler(arquivo or ROTULOS)
+    for r in rotulos:
+        for campo in ("theme", "alsoTheme"):
+            if r.get(campo) in taxonomia.RENOMEADOS:
+                r[campo] = taxonomia.RENOMEADOS[r[campo]]
+    return rotulos
+
+
 def validar(r: dict, ids: set) -> dict:
     """Devolve só os campos aceitos, ou levanta ValueError."""
     if r.get("id") not in ids:
@@ -48,7 +58,7 @@ def validar(r: dict, ids: set) -> dict:
 def gravar(rotulo: dict, arquivo=None) -> None:
     arquivo = arquivo or ROTULOS
     with trava:
-        todos = {r["id"]: r for r in ler(arquivo)}
+        todos = {r["id"]: r for r in ler_rotulos(arquivo)}
         todos[rotulo["id"]] = {**rotulo, "at": datetime.now(BRT).isoformat(timespec="seconds")}
         _gravar(arquivo, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in todos.values()))
 
@@ -57,7 +67,7 @@ def dados_da_pagina() -> dict:
     """Não inclui fonte, divisão ajuste/teste nem palpite de modelo, para não influenciar quem rotula."""
     return {
         "noticias": [{k: n[k] for k in ("id", "title", "summary", "url")} for n in ler(AMOSTRA)],
-        "rotulos": {r["id"]: {k: v for k, v in r.items() if k not in ("id", "at")} for r in ler(ROTULOS)},
+        "rotulos": {r["id"]: {k: v for k, v in r.items() if k not in ("id", "at")} for r in ler_rotulos()},
         "temas": [{"nome": SECOES[s], "temas": [{"tema": t, "rotulo": NOMES.get(t, t), "descricao": d}
                                                 for t, d in temas.items()]} for s, temas in taxonomia.TEMAS.items()],
         "ufs": sorted(taxonomia.UFS),

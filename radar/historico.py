@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from .taxonomia import SECAO_DO_TEMA
+from .taxonomia import RENOMEADOS, SECAO_DO_TEMA
 
 DIAS_NO_PAINEL = 31
 _RASTREIO = re.compile(r"^(utm_|fbclid$|gclid$|mc_|ref$|ref_src$|source$)", re.IGNORECASE)
@@ -86,6 +86,9 @@ def carregar(pasta: Path) -> dict:
         for linha in arq.read_text(encoding="utf-8").splitlines():
             if linha.strip():
                 n = json.loads(linha)
+                for parte in (n, n.get("llm", {})):
+                    if parte.get("theme") in RENOMEADOS:
+                        parte["theme"] = RENOMEADOS[parte["theme"]]
                 historico[n["id"]] = n
     return historico
 

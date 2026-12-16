@@ -25,7 +25,7 @@ AMOSTRA = RAIZ / "avaliacao" / "amostra.jsonl"
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELO = "openai/gpt-oss-120b"
-PROMPT = "classificacao-v2"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
+PROMPT = "classificacao-v3"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
 
 # Plano gratuito da Groq (dez/2026): 100 chamadas por dia e 8 mil tokens por minuto.
 # São 8 coletas por dia, então 10 chamadas por coleta cabem com folga.

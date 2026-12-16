@@ -330,8 +330,8 @@
       <div class="flex gap-2 overflow-x-auto sm:flex-wrap pb-1 no-scrollbar" id="games-subfilters">
         <button type="button" data-games="todos" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Tudo de Games</button>
         <button type="button" data-games="Comunidade Indie & IA/Devs" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Comunidade Indie &amp; IA/Devs</button>
-        <button type="button" data-games="Lançamentos & Remakes" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Lançamentos &amp; Remakes</button>
-        <button type="button" data-games="eSports & Brasil" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">eSports &amp; Brasil</button>
+        <button type="button" data-games="Lançamentos & Atualizações" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Lançamentos &amp; Atualizações</button>
+        <button type="button" data-games="eSports" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">eSports</button>
         <button type="button" data-games="Indústria" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Indústria</button>
       </div>
 
@@ -443,8 +443,8 @@
               <option value="Ciência de Dados & Estatística">Ciência de Dados &amp; Estatística</option>
               <option value="Computação & HPC">Computação &amp; HPC</option>
               <option value="Comunidade Indie & IA/Devs">Comunidade Indie &amp; IA/Devs</option>
-              <option value="Lançamentos & Remakes">Lançamentos &amp; Remakes</option>
-              <option value="eSports & Brasil">eSports &amp; Brasil</option>
+              <option value="Lançamentos & Atualizações">Lançamentos &amp; Atualizações</option>
+              <option value="eSports">eSports</option>
               <option value="Indústria">Indústria (Games)</option>
             </select>
           </div>
@@ -645,11 +645,13 @@
     // Período e data de exibição saem sempre da data real (ISO), na hora de mostrar.
     const formatoData = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
     const formatarData = (d) => formatoData.format(d).replace(/ de /g, ' ').replace('.', '');
+    const TEMAS_RENOMEADOS = { 'eSports & Brasil': 'eSports', 'Lançamentos & Remakes': 'Lançamentos & Atualizações' };
     function preparar(n) {
       const data = new Date(n.publishedAt);
       const dias = (Date.now() - data) / DIA_MS;
       return {
         ...n,
+        theme: TEMAS_RENOMEADOS[n.theme] || n.theme,
         url: urlSegura(n.url),
         date: formatarData(data) + (n.dateEstimated ? ' (coleta)' : ''),
         period: dias <= 2 ? 'diario' : dias <= 7 ? 'semanal' : 'mensal'
