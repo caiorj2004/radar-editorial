@@ -187,7 +187,7 @@ def resposta(*itens, fim="stop"):
             "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15, "total_time": 0.1}}
 
 
-def item(n, tema="saude", local="SP", resumo="Resumo da IA."):
+def item(n, tema="geral/saude", local="SP", resumo="Resumo da IA."):
     return {"n": n, "tema": tema, "local": local, "resumo": resumo}
 
 
@@ -222,7 +222,7 @@ class Llm(unittest.TestCase):
 
     def test_resposta_parcial_ou_invalida_fica_pendente(self):
         feitas, _ = self.classificar(return_value=resposta(
-            item(0), item(0, tema="agro"), item(1, tema="inventado"), item(99), item(2, local="Lisboa")))
+            item(0), item(0, tema="geral/agro"), item(1, tema="inventado"), item(99), item(2, local="Lisboa")))
         self.assertEqual(feitas, 1)
         self.assertEqual([n["llm"]["theme"] for n in self.base.values() if "llm" in n], ["saude"])
 
@@ -234,23 +234,32 @@ class Llm(unittest.TestCase):
     def test_sem_trecho_nao_ha_resumo(self):
         hn = noticia("LLM", "https://a.com/hn", fonte="Hacker News", resumo="Em discussão (30 pontos).")
         self.base = {hn["id"]: hn}
-        self.classificar(return_value=resposta(item(0, tema="IA & LLMs", local="Internacional", resumo="inventado")))
+        self.classificar(return_value=resposta(item(0, tema="dados_ia/IA & LLMs", local="Internacional", resumo="inventado")))
         self.assertEqual(hn["llm"]["summary"], "")
         pedido = json.loads(llm.montar_pedido([hn])["messages"][1]["content"])
         self.assertEqual(pedido[0]["trecho"], "")
 
     def test_painel_mostra_o_llm(self):
-        self.classificar(return_value=resposta(item(0, tema="Indústria", local="Internacional")))
+        self.classificar(return_value=resposta(item(0, tema="games/Indústria", local="Internacional")))
         n = historico.para_o_painel(next(iter(self.base.values())))
         self.assertEqual((n["section"], n["country"], n["summary"], n["summaryBy"]),
                          ("games", "Global", "Resumo da IA.", "llm"))
         self.assertNotIn("llm", n)
 
+    def test_json_invalido_tenta_de_novo_uma_vez(self):
+        def erro(*_, **__):
+            corpo = io.BytesIO(b'{"error": {"code": "json_validate_failed"}}')
+            raise llm.urllib.error.HTTPError(llm.URL, 400, "x", {}, corpo)
+        with mock.patch.object(llm.urllib.request, "urlopen", side_effect=erro) as abrir:
+            with self.assertRaises(ValueError):
+                llm.chamar({"temperature": 0}, "x")
+        self.assertEqual([json.loads(c.args[0].data)["temperature"] for c in abrir.call_args_list], [0, 0.3])
+
     def test_prompt_e_taxonomia(self):
         prompt = llm.montar_prompt()
         self.assertNotIn("{temas}", prompt)
-        for tema in taxonomia.SECAO_DO_TEMA:
-            self.assertIn(f"- {tema}:", prompt)
+        for rotulo in taxonomia.TEMA_DO_ROTULO:
+            self.assertIn(f"- {rotulo}:", prompt)
         self.assertEqual(len(taxonomia.UFS), 27)
         usados = {f["tema"] for f in fontes.FEEDS if f["tema"]} | set(cl.PALAVRAS_TEMA) | {"sociedade"}
         self.assertLessEqual(usados, set(taxonomia.SECAO_DO_TEMA))

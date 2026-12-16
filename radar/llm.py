@@ -66,7 +66,7 @@ def tem_trecho(n: dict) -> bool:
 def _esquema() -> dict:
     campos = {
         "n": {"type": "integer"},
-        "tema": {"type": "string", "enum": list(taxonomia.SECAO_DO_TEMA)},
+        "tema": {"type": "string", "enum": list(taxonomia.TEMA_DO_ROTULO)},
         "local": {"type": "string", "enum": taxonomia.LOCAIS},
         "resumo": {"type": "string"},
     }
@@ -91,10 +91,11 @@ def montar_pedido(lote: list[dict]) -> dict:
 
 
 def chamar(pedido: dict, chave: str) -> dict:
-    req = urllib.request.Request(URL, data=json.dumps(pedido).encode("utf-8"), headers={
-        "Authorization": f"Bearer {chave}", "Content-Type": "application/json",
-        "User-Agent": f"RadarEditorial/1.0 (+{fontes.REPOSITORIO})"})
+    cabecalhos = {"Authorization": f"Bearer {chave}", "Content-Type": "application/json",
+                  "User-Agent": f"RadarEditorial/1.0 (+{fontes.REPOSITORIO})"}
+    refez = False
     for _ in range(4):
+        req = urllib.request.Request(URL, data=json.dumps(pedido).encode("utf-8"), headers=cabecalhos)
         try:
             with urllib.request.urlopen(req, timeout=90) as resp:
                 return json.load(resp)
@@ -110,8 +111,16 @@ def chamar(pedido: dict, chave: str) -> dict:
                 time.sleep(5)
             else:
                 detalhe = erro.read().decode("utf-8", "replace")[:300]
-                raise ValueError(f"HTTP {erro.code}: {detalhe}") from None
+                if "json_validate_failed" not in detalhe or refez:
+                    raise ValueError(f"HTTP {erro.code}: {detalhe}") from None
+                # Às vezes o modelo erra o JSON. Com temperatura 0 erraria igual, então varia um pouco, uma vez só.
+                refez, pedido = True, {**pedido, "temperature": 0.3}
     raise LimiteAtingido("a Groq continuou recusando depois de 4 tentativas")
+
+
+def _limpar(texto: str) -> str:
+    """O modelo usa hífens e espaços especiais, que atrapalham a busca no painel."""
+    return texto.translate({0x2010: "-", 0x2011: "-", 0xA0: " ", 0x202F: " "}).strip()
 
 
 def ler_resposta(resposta: dict, lote: list[dict], agora: datetime) -> int:
@@ -121,13 +130,13 @@ def ler_resposta(resposta: dict, lote: list[dict], agora: datetime) -> int:
         raise ValueError("resposta cortada pelo limite de tokens")
     feitas = set()
     for r in json.loads(escolha["message"]["content"])["noticias"]:
-        i, tema, local = r["n"], r["tema"], r["local"]
-        if i in feitas or not 0 <= i < len(lote) or tema not in taxonomia.SECAO_DO_TEMA or local not in taxonomia.LOCAIS:
+        i, tema, local = r["n"], taxonomia.TEMA_DO_ROTULO.get(r["tema"]), r["local"]
+        if i in feitas or not 0 <= i < len(lote) or tema is None or local not in taxonomia.LOCAIS:
             continue
         lote[i]["llm"] = {
             "theme": tema,
             "state": local,
-            "summary": r["resumo"].strip() if tem_trecho(lote[i]) else "",
+            "summary": _limpar(r["resumo"]) if tem_trecho(lote[i]) else "",
             "model": MODELO,
             "prompt": PROMPT,
             "at": agora.isoformat(timespec="seconds"),
