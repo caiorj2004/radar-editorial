@@ -1,4 +1,5 @@
 import contextlib
+import importlib.util
 import io
 import json
 import subprocess
@@ -10,8 +11,9 @@ from pathlib import Path
 from unittest import mock
 
 from radar import classificacao as cl
+import avaliar
 import rotular
-from radar import amostra, coleta, fontes, historico, llm, taxonomia
+from radar import amostra, coleta, fontes, historico, llm, metricas, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -300,6 +302,68 @@ class Rotulagem(unittest.TestCase):
         dados = rotular.dados_da_pagina()
         self.assertTrue(dados["noticias"])
         self.assertEqual(set(dados["noticias"][0]), {"id", "title", "summary", "url"})
+
+
+class Avaliacao(unittest.TestCase):
+    def test_metricas_conferidas_a_mao(self):
+        reais, previstos = ["a", "a", "b", "b"], ["a", "b", "b", "c"]
+        f1 = metricas.f1_por_tema(reais, previstos)
+        self.assertAlmostEqual(f1["a"]["f1"], 2 / 3)  # precisão 1, cobertura 1/2
+        self.assertAlmostEqual(f1["b"]["f1"], 1 / 2)  # precisão 1/2, cobertura 1/2
+        self.assertAlmostEqual(metricas.f1_macro(reais, previstos), 7 / 12)
+        self.assertEqual(metricas.acuracia(reais, previstos), 0.5)
+        self.assertEqual(metricas.confusoes(reais, previstos), {"a": {"a": 1, "b": 1}, "b": {"b": 1, "c": 1}})
+
+    def test_tambem_aceito_so_conta_na_acuracia_propria(self):
+        rotulos = [{"theme": "agro", "alsoTheme": "economia", "state": "MT"}, {"theme": "saude", "state": "SP"}]
+        m = avaliar.medir({"temas": ["economia", "saude"], "locais": ["MT", "RJ"], "custo": {}}, rotulos)
+        self.assertEqual((m["accuracy"], m["accuracyAccepted"], m["stateAccuracy"]), (0.5, 1.0, 0.5))
+
+    def test_treino_nunca_ve_o_teste(self):
+        base = {}
+        for i, (titulo, por) in enumerate([
+            ("Safra de soja bate recorde histórico no país", "fonte"),
+            ("Vacina contra a dengue chega aos postos", "fonte"),
+            ("Vacina contra dengue chega aos postos", "fonte"),  # quase igual à da amostra
+            ("Tema decidido por palavra", cl.VERSAO),
+            ("Da parte de teste", "fonte"),
+            ("Da parte de ajuste", "fonte"),
+        ]):
+            n = noticia(titulo, f"https://a.com/{i}", tema_por=por)
+            base[n["id"]] = n
+        ids = list(base)
+        amostra_ = [{**base[ids[1]], "split": "teste"}, {**base[ids[4]], "split": "teste"}, {**base[ids[5]], "split": "ajuste"}]
+        rotulos = {i: {"theme": "ciencia"} for i in (ids[1], ids[4], ids[5])}
+        textos, temas, pesos = supervisionado.montar_treino(base, amostra_, rotulos)
+        self.assertEqual([t.split(" ")[0] for t in textos], ["Safra", "Da"])
+        self.assertIn("ajuste", textos[1])
+        self.assertEqual((temas, pesos), (["politica", "ciencia"], [1, supervisionado.PESO_MANUAL]))
+
+    def test_avisa_quando_falta_rotulo_ou_llm(self):
+        n = noticia()
+        amostra_ = [{**n, "split": "ajuste"}]
+        with self.assertRaisesRegex(ValueError, "Nenhum rótulo"):
+            avaliar.avaliar("ajuste", {n["id"]: n}, amostra_, {})
+        with self.assertRaisesRegex(ValueError, "não passaram pelo LLM"):
+            avaliar.avaliar("ajuste", {n["id"]: n}, amostra_, {n["id"]: {"theme": "agro", "state": "MT"}})
+
+    @unittest.skipUnless(importlib.util.find_spec("sklearn"), "precisa de scikit-learn")
+    def test_avaliacao_completa(self):
+        base, amostra_, rotulos = {}, [], {}
+        for i in range(40):
+            tema, titulo = ("agro", f"Safra de soja {i}") if i % 2 else ("saude", f"Vacina no hospital {i}")
+            n = noticia(titulo, f"https://a.com/{i}", tema=tema)
+            n["llm"] = {"theme": tema, "state": "SP", "model": llm.MODELO, "prompt": llm.PROMPT}
+            base[n["id"]] = n
+            if i < 20:
+                amostra_.append({**n, "split": "ajuste" if i < 10 else "teste"})
+                rotulos[n["id"]] = {"theme": tema, "state": "SP"}
+        r = avaliar.avaliar("teste", base, amostra_, rotulos)
+        self.assertEqual(r["n"], 10)
+        self.assertEqual({m["f1Macro"] for m in r["approaches"].values()}, {1.0})
+        texto = avaliar.relatorio(r)
+        self.assertIn("sem diferença clara", texto)
+        self.assertIn("treinou com 30 notícias", texto)
 
 
 if __name__ == "__main__":
