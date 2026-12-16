@@ -64,7 +64,7 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 - A **data** é guardada em ISO 8601. Diário, semanal e mensal são calculados no navegador.
 - Se uma **fonte falha**, as outras seguem e o histórico é mantido. O painel avisa quantas não responderam.
 - Cada notícia registra **quem decidiu** o tema e a UF: a própria fonte (a editoria, por exemplo) ou o classificador, com a versão.
-- O LLM processa cada notícia **uma vez**. O resultado é guardado ao lado da classificação original, com modelo e prompt, para as abordagens poderem ser comparadas.
+- O LLM processa cada notícia **uma vez**, e de novo só se a lista de temas mudar. O resultado é guardado ao lado da classificação original, com modelo e prompt, para as abordagens poderem ser comparadas.
 - O **resumo** usa só o título e o trecho do feed, e aparece marcado como IA. Sem trecho, não há resumo.
 - São guardados só o título, um trecho de até 300 caracteres fornecido pelo feed, o resumo e o link.
 

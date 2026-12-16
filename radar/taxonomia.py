@@ -4,6 +4,9 @@ Cada tema pertence a uma seção só, então escolher o tema já define a seçã
 Mudar esta lista depois de rotular obriga a rever os rótulos.
 """
 
+# Aumente ao mudar os temas: o LLM reclassifica o que foi classificado com a lista anterior.
+VERSAO = 2  # 2: entra Segurança Pública, antes dentro de Sociedade
+
 TEMAS = {
     "geral": {
         "politica": "governo, Congresso, Judiciário, eleições, investigações sobre autoridades, relações entre países",
@@ -16,7 +19,8 @@ TEMAS = {
         "educacao": "escolas, universidades, Enem, professores, políticas de ensino",
         "ciencia": "descobertas e pesquisas científicas que não sejam de dados, IA ou computação",
         "esportes": "competições, atletas, clubes e políticas do esporte tradicional",
-        "sociedade": "segurança pública, crimes comuns, incêndios e acidentes, loterias, direitos humanos, religião, serviços e o que não couber nos outros",
+        "seguranca": "crimes, violência, polícia, prisões, facções, golpes e fraudes contra pessoas",
+        "sociedade": "incêndios e acidentes, loterias, direitos humanos, religião, serviços e o que não couber nos outros",
     },
     "dados_ia": {
         "Mercado & Tendências": "produtos, empresas, carreira, ferramentas e debates sobre dados e IA",

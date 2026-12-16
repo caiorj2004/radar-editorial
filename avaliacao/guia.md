@@ -9,9 +9,11 @@ Pergunte: **se eu tivesse que arquivar esta notícia em uma pasta só, qual seri
 - **Política × Economia:** **Economia** se o centro é o efeito em dinheiro, imposto, emprego ou jornada de trabalho, mesmo decidido pelo STF ou pelo Congresso. **Política** se o centro é a disputa, o cargo, a investigação ou o funcionamento do poder.
 - **Política × tema da lei:** Lei ou decisão sobre saúde, educação ou ambiente vai para o **tema da lei**.
 - **Agro × Economia:** **Agro** se trata de produção, safra ou preço no campo. **Economia** se é gestão, ações ou compra de empresas, mesmo do agro.
+- **Segurança Pública × Política:** Crime, violência, prisão, facção, golpe e ação policial: **Segurança Pública**. Investigação de autoridade por atos do cargo: **Política**.
+- **Segurança Pública × Sociedade:** Acidente, loteria, religião e direitos humanos sem crime no centro: **Sociedade**.
 - **Clima × Sociedade:** Enchente, queimada e temporal: **Clima**. Incêndio em prédio, acidente de trânsito: **Sociedade**.
 - **Ciência × outro tema:** **Ciência** se a notícia é a descoberta. Curso e bolsa: **Educação**.
-- **Cultura × Sociedade:** Crime ou processo de artista: **Sociedade**. Carreira e obra: **Cultura**.
+- **Cultura × Segurança Pública:** Crime de artista: **Segurança Pública**. Carreira e obra: **Cultura**.
 - **IA × Estatística:** **Estatística** se a contribuição é inferência, estimação ou análise de dados. **IA & LLMs** se é treino, arquitetura ou uso de modelos.
 - **IA × Mercado & Tendências:** **Mercado** se é produto, empresa, carreira ou debate. **IA & LLMs** se é técnico.
 - **Games: Lançamentos × Indústria:** **Lançamentos** se fala do jogo (anúncio, atualização, análise). **Indústria** se fala de empresa, vendas, emprego ou aquisição.

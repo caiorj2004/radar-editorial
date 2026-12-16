@@ -60,6 +60,8 @@ class Classificacao(unittest.TestCase):
             "Inep reaplica Enem": "educacao",
             "Vacinação começa hoje": "saude",
             "Campeonato de vôlei começa amanhã": "esportes",
+            "Quadrilha é presa por assalto a banco": "seguranca",
+            "Tráfego aéreo é normalizado": "sociedade",
         }
         for titulo, tema in casos.items():
             with self.subTest(titulo):
@@ -223,6 +225,18 @@ class Llm(unittest.TestCase):
         self.assertEqual(feitas, 0)
         chamada.assert_not_called()
 
+    def test_lista_de_temas_nova_reclassifica_e_a_amostra_vem_primeiro(self):
+        self.classificar(return_value=resposta(item(0), item(1), item(2)))
+        antigas = list(self.base.values())
+        for n in antigas:
+            n["llm"]["taxonomy"] = taxonomia.VERSAO - 1
+        nova = noticia("Nova", "https://a.com/nova", AGORA - timedelta(days=9))
+        self.base[nova["id"]] = nova
+        arq = Path(self.tmp.name) / "amostra.jsonl"
+        arq.write_text(json.dumps({"id": antigas[2]["id"]}) + "\n", encoding="utf-8")
+        with mock.patch.object(llm, "AMOSTRA", arq):
+            self.assertEqual(llm.ordenar_pendentes(self.base), [antigas[2], nova, antigas[0], antigas[1]])
+
     def test_resposta_parcial_ou_invalida_fica_pendente(self):
         feitas, _ = self.classificar(return_value=resposta(
             item(0), item(0, tema="geral/agro"), item(1, tema="inventado"), item(99), item(2, local="Lisboa")))
@@ -338,6 +352,11 @@ class Avaliacao(unittest.TestCase):
         self.assertEqual([t.split(" ")[0] for t in textos], ["Safra", "Da"])
         self.assertIn("ajuste", textos[1])
         self.assertEqual((temas, pesos), (["politica", "ciencia"], [1, supervisionado.PESO_MANUAL]))
+
+    def test_linha_de_base_usa_as_palavras_de_hoje(self):
+        n = noticia("Quadrilha é presa por assalto", tema="sociedade", tema_por="palavras-chave-v1")
+        self.assertEqual(avaliar.linha_de_base(n), "seguranca")
+        self.assertEqual(avaliar.linha_de_base({**n, "classifiedBy": {"theme": "fonte"}}), "sociedade")
 
     def test_avisa_quando_falta_rotulo_ou_llm(self):
         n = noticia()

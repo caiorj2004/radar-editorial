@@ -8,7 +8,7 @@ por LLM (próxima etapa) será comparada com ela no conjunto de avaliação.
 import re
 from collections import Counter
 
-VERSAO = "palavras-chave-v2"  # v2: tema Esportes
+VERSAO = "palavras-chave-v3"  # v2: tema Esportes; v3: tema Segurança Pública
 
 # Nomes próprios: exigem maiúscula e palavra inteira ("Acre" sim, "massacre" não).
 NOMES_UF = {
@@ -102,6 +102,9 @@ PALAVRAS_TEMA = {
     "educacao": ["enem", "escola*", "educação", "universidade*", "professor*", "inep", "mec", "docente*"],
     "esportes": ["futebol", "campeonato*", "brasileirão", "copa do mundo", "olimpíada*", "olímpic*", "paralímpic*", "atleta*",
                  "vôlei", "basquete", "seleção brasileira"],
+    "seguranca": ["polícia civil", "polícia militar", "quadrilha*", "homicídio*", "assassinat*", "feminicídio*", "tráfico",
+                  "furto*", "roubo*", "assalt*", "chacina*", "massacre*", "facç*", "milícia*", "grileiro*", "prisão preventiva",
+                  "golpistas", "estupro*", "criminos*"],
     "politica": ["congresso", "senado", "câmara dos deputados", "stf", "ministro", "ministra", "presidente lula",
                  "eleiç*", "governador*", "polícia federal", "tse"],
 }
