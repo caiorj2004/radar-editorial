@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Radar Editorial — Compilador de Notícias</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen overflow-x-hidden transition-colors duration-200">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-2rem)]"></div>
+
+  <!-- Top Header -->
+  <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 py-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm shrink-0">
+            <i data-lucide="newspaper" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-xl font-bold tracking-tight truncate">Radar Editorial</h1>
+              <span id="data-hoje" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shrink-0"></span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Período, tema, 27 UFs/5 regiões, Dados/IA e Games</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="btn-refresh-data" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 transition" title="Coletar e atualizar notícias agora">
+            <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Atualizar</span>
+          </button>
+
+          <button id="btn-only-saved" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition" title="Ver notícias salvas">
+            <i data-lucide="bookmark" class="w-4 h-4 text-amber-500"></i>
+            <span class="hidden md:inline">Salvos</span>
+            <span id="saved-count" class="px-1.5 py-0.5 text-xs rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold">0</span>
+          </button>
+
+          <button id="btn-open-json" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition" title="Importar ou exportar JSON">
+            <i data-lucide="file-json" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+            <span class="hidden sm:inline">JSON</span>
+          </button>
+
+          <button id="btn-copy-briefing" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition" title="Copiar resumo das notícias filtradas">
+            <i data-lucide="clipboard-copy" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+            <span class="hidden lg:inline">Copiar Briefing</span>
+          </button>
+
+          <button id="btn-open-add" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition" title="Adicionar notícia">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Adicionar</span>
+          </button>
+
+          <button id="btn-theme-toggle" type="button" aria-label="Alternar tema" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4 text-slate-600 dark:text-slate-300"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 overflow-x-auto pb-2 -mb-px text-sm" aria-label="Seções">
+        <button data-tab="todas" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg font-medium transition">
+          Visão Completa
+        </button>
+        <button data-tab="geral" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg font-medium transition">
+          Notícias Gerais
+        </button>
+        <button data-tab="dados_ia" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg font-medium transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          Dados, Estatística, IA &amp; Comp.
+        </button>
+        <button data-tab="games" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg font-medium transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+          Cenário de Games
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-8 space-y-6 sm:space-y-8">
+
+    <!-- Filter & Analytics Bar -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-5 shadow-sm space-y-3.5 sm:space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+        <!-- Period Segmented Control -->
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+            <span id="sync-status-label" class="text-[11px] text-slate-500 dark:text-slate-400">Carregando…</span>
+            <label id="lbl-auto-refresh" class="hidden items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+              <input id="chk-auto-refresh" type="checkbox" class="accent-blue-600 rounded" />
+              <span>Coletar ao abrir</span>
+            </label>
+          </div>
+          <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+            Período de Compilação
+          </span>
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
+            <button type="button" data-period="diario" class="period-btn flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Diário <span class="opacity-70 font-normal hidden sm:inline">(24–48h)</span>
+            </button>
+            <button type="button" data-period="semanal" class="period-btn flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Semanal <span class="opacity-70 font-normal hidden sm:inline">(7 dias)</span>
+            </button>
+            <button type="button" data-period="mensal" class="period-btn flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Mensal <span class="opacity-70 font-normal hidden sm:inline">(30 dias)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Input + Mobile Filter Toggle -->
+        <div class="flex-1 lg:max-w-md space-y-1.5">
+          <label for="search-input" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            Buscar no Compilador
+          </label>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <input id="search-input" type="text" placeholder="Ex: soja, inflação, LLM, MG..." class="w-full pl-9 pr-8 py-2.5 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3 sm:top-2.5"></i>
+              <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-3 sm:top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Limpar busca">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <button id="btn-toggle-mobile-filters" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold shrink-0">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-600"></i>
+              <span>Filtros</span>
+              <span id="active-filters-badge" class="hidden px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px]">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Theme & Location Filters (Collapsible on mobile, always visible on desktop) -->
+      <div id="filters-advanced" class="hidden lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div>
+          <label for="filter-theme" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Tema (Notícias Gerais)</label>
+          <select id="filter-theme" class="w-full px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="todos">Todos os temas</option>
+            <option value="politica">Política</option>
+            <option value="agro">Agro</option>
+            <option value="cultura">Cultura</option>
+            <option value="economia">Economia &amp; Negócios</option>
+            <option value="tecnologia">Tecnologia &amp; Regulação</option>
+            <option value="saude">Saúde</option>
+            <option value="educacao">Educação</option>
+            <option value="ciencia">Ciência</option>
+            <option value="sociedade">Sociedade</option>
+            <option value="clima">Clima &amp; Meio Ambiente</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-country" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">País</label>
+          <select id="filter-country" class="w-full px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="todos">Todos os países</option>
+            <option value="Brasil">Brasil</option>
+            <option value="Global">Global / Internacional</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-state" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Estado (UF) / Macrorregião</label>
+          <select id="filter-state" class="w-full px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="todos">Todos os estados / regiões</option>
+          </select>
+        </div>
+
+        <div class="flex items-end">
+          <button id="btn-reset-filters" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Limpar Filtros
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+        <div class="p-2.5 sm:p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+          <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Total Filtrado</div>
+          <div id="kpi-total" class="text-xl sm:text-2xl font-bold mt-0.5">0</div>
+        </div>
+        <div class="p-2.5 sm:p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50">
+          <div class="text-[11px] sm:text-xs text-blue-700 dark:text-blue-300">Notícias Gerais</div>
+          <div id="kpi-geral" class="text-xl sm:text-2xl font-bold text-blue-700 dark:text-blue-300 mt-0.5">0</div>
+        </div>
+        <div class="p-2.5 sm:p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+          <div class="text-[11px] sm:text-xs text-indigo-700 dark:text-indigo-300">Dados, Estat. &amp; IA</div>
+          <div id="kpi-dados" class="text-xl sm:text-2xl font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">0</div>
+        </div>
+        <div class="p-2.5 sm:p-3 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50">
+          <div class="text-[11px] sm:text-xs text-purple-700 dark:text-purple-300">Cenário de Games</div>
+          <div id="kpi-games" class="text-xl sm:text-2xl font-bold text-purple-700 dark:text-purple-300 mt-0.5">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart Overview (Collapsible) -->
+    <section id="section-chart" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
+            Distribuição das Notícias
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Contagem em tempo real dos filtros ativos</p>
+        </div>
+        <button id="btn-toggle-chart" type="button" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline px-2 py-1">
+          Ocultar gráfico
+        </button>
+      </div>
+      <div id="chart-wrapper" class="relative h-52 sm:h-64">
+        <canvas id="newsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- SECTION 1: NOTÍCIAS GERAIS -->
+    <section id="section-geral" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold">Principais Notícias — Brasil &amp; Mundo</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Filtradas por período, tema e localização (27 UFs e 5 macrorregiões)</p>
+          </div>
+        </div>
+        <span id="count-badge-geral" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">0 notícias</span>
+      </div>
+
+      <div id="summary-geral" class="rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 p-4 sm:p-5 space-y-2"></div>
+
+      <div id="grid-geral" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+
+      <div id="mais-geral" class="text-center"></div>
+    </section>
+
+    <!-- SECTION 2: EXCLUSIVA CIÊNCIA DE DADOS, ESTATÍSTICA, ML, IA, MATEMÁTICA & COMPUTAÇÃO -->
+    <section id="section-dados" class="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-white p-4 sm:p-7 border border-indigo-800/60 shadow-lg space-y-4 sm:space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+            Seção Exclusiva • Fronteira Técnica &amp; Mercado
+          </div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight">Ciência de Dados, Estatística, ML, IA, Matemática &amp; Computação</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Pesquisa científica, formalização matemática, algoritmos, HPC e tendências do mercado.</p>
+        </div>
+        <span id="count-badge-dados" class="self-start md:self-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">0 notícias</span>
+      </div>
+
+      <div id="summary-dados" class="rounded-2xl bg-white/5 border border-indigo-400/25 p-4 sm:p-5 space-y-2"></div>
+
+      <div class="flex gap-2 overflow-x-auto sm:flex-wrap pb-1 no-scrollbar" id="ds-subfilters">
+        <button type="button" data-ds="todos" class="ds-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Todas as áreas</button>
+        <button type="button" data-ds="Mercado & Tendências" class="ds-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Mercado &amp; Tendências</button>
+        <button type="button" data-ds="IA & LLMs" class="ds-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">IA &amp; LLMs</button>
+        <button type="button" data-ds="Matemática & Criptografia" class="ds-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Matemática &amp; Criptografia</button>
+        <button type="button" data-ds="Ciência de Dados & Estatística" class="ds-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Ciência de Dados &amp; Estatística</button>
+        <button type="button" data-ds="Computação & HPC" class="ds-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Computação &amp; HPC</button>
+      </div>
+
+      <div id="grid-dados" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+
+      <div id="mais-dados" class="text-center"></div>
+    </section>
+
+    <!-- SECTION 3: EXCLUSIVA CENÁRIO DE GAMES -->
+    <section id="section-games" class="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-purple-950 via-slate-900 to-fuchsia-950 text-white p-4 sm:p-7 border border-purple-800/60 shadow-lg space-y-4 sm:space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs font-semibold">
+            <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>
+            Seção Exclusiva • Indústria, eSports &amp; Comunidade Indie
+          </div>
+          <h2 class="text-lg sm:text-2xl font-bold tracking-tight">Cenário de Games</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Lançamentos, indústria, desenvolvimento e comunidade indie.</p>
+        </div>
+        <span id="count-badge-games" class="self-start md:self-center px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/30 text-purple-200 border border-purple-400/30">0 notícias</span>
+      </div>
+
+      <div id="summary-games" class="rounded-2xl bg-white/5 border border-purple-400/25 p-4 sm:p-5 space-y-2"></div>
+
+      <div class="flex gap-2 overflow-x-auto sm:flex-wrap pb-1 no-scrollbar" id="games-subfilters">
+        <button type="button" data-games="todos" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Tudo de Games</button>
+        <button type="button" data-games="Comunidade Indie & IA/Devs" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Comunidade Indie &amp; IA/Devs</button>
+        <button type="button" data-games="Lançamentos & Remakes" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Lançamentos &amp; Remakes</button>
+        <button type="button" data-games="eSports & Brasil" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">eSports &amp; Brasil</button>
+        <button type="button" data-games="Indústria" class="games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition">Indústria</button>
+      </div>
+
+      <div id="grid-games" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+
+      <div id="mais-games" class="text-center"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-4 gap-1" aria-label="Navegação Mobile">
+    <button data-tab="todas" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+      <i data-lucide="layout-grid" class="w-4 h-4 mb-0.5"></i>
+      <span>Visão Geral</span>
+    </button>
+    <button data-tab="geral" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+      <i data-lucide="globe" class="w-4 h-4 mb-0.5"></i>
+      <span>Gerais</span>
+    </button>
+    <button data-tab="dados_ia" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+      <i data-lucide="cpu" class="w-4 h-4 mb-0.5"></i>
+      <span>Dados &amp; IA</span>
+    </button>
+    <button data-tab="games" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+      <i data-lucide="gamepad-2" class="w-4 h-4 mb-0.5"></i>
+      <span>Games</span>
+    </button>
+  </nav>
+
+  <!-- News Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div id="modal-badges" class="flex flex-wrap gap-1.5"></div>
+        <button id="btn-close-detail" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <h3 id="modal-title" class="text-lg sm:text-xl font-bold leading-snug"></h3>
+      <div id="modal-meta" class="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-3"></div>
+      <p id="modal-summary" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <button id="modal-save-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span>Salvar notícia</span>
+        </button>
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+          <span>Ler na fonte original</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom News Modal -->
+  <div id="add-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-3 sm:p-4">
+    <form id="add-news-form" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Adicionar Notícia ao Compilador</h3>
+        <button id="btn-close-add" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label for="input-title" class="block text-xs font-semibold mb-1">Título *</label>
+          <input id="input-title" required type="text" placeholder="Manchete da notícia" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+        </div>
+        <div>
+          <label for="input-summary" class="block text-xs font-semibold mb-1">Resumo *</label>
+          <textarea id="input-summary" required rows="3" placeholder="Principais pontos da notícia..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="input-section" class="block text-xs font-semibold mb-1">Seção</label>
+            <select id="input-section" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              <option value="geral">Notícias Gerais</option>
+              <option value="dados_ia">Dados, Estatística &amp; IA</option>
+              <option value="games">Cenário de Games</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-date" class="block text-xs font-semibold mb-1">Data</label>
+            <input id="input-date" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="input-theme" class="block text-xs font-semibold mb-1">Tema / Subárea</label>
+            <select id="input-theme" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              <option value="politica">Política</option>
+              <option value="agro">Agro</option>
+              <option value="cultura">Cultura</option>
+              <option value="economia">Economia</option>
+              <option value="tecnologia">Tecnologia</option>
+              <option value="saude">Saúde</option>
+              <option value="educacao">Educação</option>
+              <option value="ciencia">Ciência</option>
+              <option value="sociedade">Sociedade</option>
+              <option value="clima">Clima &amp; Meio Ambiente</option>
+              <option value="Mercado & Tendências">Mercado &amp; Tendências (Dados/IA)</option>
+              <option value="IA & LLMs">IA &amp; LLMs</option>
+              <option value="Matemática & Criptografia">Matemática &amp; Criptografia</option>
+              <option value="Ciência de Dados & Estatística">Ciência de Dados &amp; Estatística</option>
+              <option value="Computação & HPC">Computação &amp; HPC</option>
+              <option value="Comunidade Indie & IA/Devs">Comunidade Indie &amp; IA/Devs</option>
+              <option value="Lançamentos & Remakes">Lançamentos &amp; Remakes</option>
+              <option value="eSports & Brasil">eSports &amp; Brasil</option>
+              <option value="Indústria">Indústria (Games)</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-country" class="block text-xs font-semibold mb-1">País</label>
+            <select id="input-country" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              <option value="Brasil">Brasil</option>
+              <option value="Global">Global</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="input-state" class="block text-xs font-semibold mb-1">UF / Macrorregião</label>
+            <input id="input-state" type="text" value="DF" placeholder="Ex: DF, SP, Sul, Nacional" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label for="input-source" class="block text-xs font-semibold mb-1">Fonte</label>
+            <input id="input-source" type="text" value="Curadoria Própria" placeholder="Ex: Folha, G1" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+        </div>
+        <div>
+          <label for="input-url" class="block text-xs font-semibold mb-1">URL da Fonte (opcional)</label>
+          <input id="input-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-cancel-add" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium">Cancelar</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Salvar no Compilador</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- JSON Import / Export Modal -->
+  <div id="json-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-json" class="w-5 h-5 text-emerald-600"></i>
+          <h3 class="text-lg font-bold">Importar &amp; Exportar Dados (JSON)</h3>
+        </div>
+        <button id="btn-close-json" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Export Block -->
+      <div class="space-y-2.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Exportar Notícias</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="btn-export-filtered" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Exportar Recorte Filtrado</span>
+          </button>
+          <button id="btn-export-all" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="database" class="w-4 h-4 text-blue-600"></i>
+            <span>Exportar Base Completa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Import Block -->
+      <div class="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Importar JSON (RSS / API / Backup)</h4>
+          <button id="btn-copy-schema" type="button" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Copiar modelo JSON</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="import-mode" value="merge" checked class="accent-blue-600" />
+            <span>Mesclar com atuais (sem duplicar)</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="import-mode" value="replace" class="accent-blue-600" />
+            <span>Substituir base atual</span>
+          </label>
+        </div>
+
+        <div>
+          <label for="input-json-file" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Selecionar arquivo <code>.json</code></label>
+          <input id="input-json-file" type="file" accept=".json,application/json" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950 dark:file:text-blue-300" />
+        </div>
+
+        <div>
+          <label for="input-json-text" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Ou cole o JSON aqui</label>
+          <textarea id="input-json-text" rows="4" placeholder='[{"title": "...", "summary": "...", "section": "geral", "publishedAt": "2026-12-15T10:00:00-03:00", "theme": "agro", "country": "Brasil", "state": "MT", "source": "Reuters", "url": "https://..."}]' class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button id="btn-restore-default" type="button" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">
+            Descartar importadas e manuais
+          </button>
+          <button id="btn-import-json" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>Importar Dados</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BRAZIL_UFS = [
+      { code: 'AC', name: 'Acre' },
+      { code: 'AL', name: 'Alagoas' },
+      { code: 'AP', name: 'Amapá' },
+      { code: 'AM', name: 'Amazonas' },
+      { code: 'BA', name: 'Bahia' },
+      { code: 'CE', name: 'Ceará' },
+      { code: 'DF', name: 'Distrito Federal' },
+      { code: 'ES', name: 'Espírito Santo' },
+      { code: 'GO', name: 'Goiás' },
+      { code: 'MA', name: 'Maranhão' },
+      { code: 'MT', name: 'Mato Grosso' },
+      { code: 'MS', name: 'Mato Grosso do Sul' },
+      { code: 'MG', name: 'Minas Gerais' },
+      { code: 'PA', name: 'Pará' },
+      { code: 'PB', name: 'Paraíba' },
+      { code: 'PR', name: 'Paraná' },
+      { code: 'PE', name: 'Pernambuco' },
+      { code: 'PI', name: 'Piauí' },
+      { code: 'RJ', name: 'Rio de Janeiro' },
+      { code: 'RN', name: 'Rio Grande do Norte' },
+      { code: 'RS', name: 'Rio Grande do Sul' },
+      { code: 'RO', name: 'Rondônia' },
+      { code: 'RR', name: 'Roraima' },
+      { code: 'SC', name: 'Santa Catarina' },
+      { code: 'SP', name: 'São Paulo' },
+      { code: 'SE', name: 'Sergipe' },
+      { code: 'TO', name: 'Tocantins' }
+    ];
+
+    const MACRO_REGIOES = {
+      'Norte': ['AC', 'AP', 'AM', 'PA', 'RO', 'RR', 'TO'],
+      'Nordeste': ['AL', 'BA', 'CE', 'MA', 'PB', 'PE', 'PI', 'RN', 'SE'],
+      'Centro-Oeste': ['DF', 'GO', 'MT', 'MS'],
+      'Sudeste': ['ES', 'MG', 'RJ', 'SP'],
+      'Sul': ['PR', 'RS', 'SC']
+    };
+
+    const THEME_LABELS = {
+      politica: 'Política',
+      agro: 'Agro',
+      cultura: 'Cultura',
+      economia: 'Economia',
+      tecnologia: 'Tecnologia',
+      clima: 'Clima & Meio Ambiente',
+      saude: 'Saúde',
+      educacao: 'Educação',
+      ciencia: 'Ciência',
+      sociedade: 'Sociedade'
+    };
+
+    const THEME_COLORS = {
+      politica: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+      agro: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+      cultura: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+      economia: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+      tecnologia: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300',
+      clima: 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300',
+      saude: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300',
+      educacao: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
+      ciencia: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
+      sociedade: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300'
+    };
+
+    const PERIOD_LABELS = {
+      diario: 'Diário',
+      semanal: 'Semanal',
+      mensal: 'Mensal'
+    };
+
+    // Textos vindos das fontes nunca entram no HTML sem passar por esc().
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const urlSegura = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '#';
+
+    const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const DIA_MS = 86400000;
+    const POR_PAGINA = 12;
+    const CHAVES = { salvas: 'radar.salvas', manuais: 'radar.manuais', importadas: 'radar.importadas', coletarAoAbrir: 'radar.coletarAoAbrir' };
+
+    function lerLocal(chave, padrao) {
+      try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch (e) { return padrao; }
+    }
+    function gravarLocal(chave, valor) {
+      try {
+        if (valor === null) localStorage.removeItem(chave);
+        else localStorage.setItem(chave, JSON.stringify(valor));
+      } catch (e) {}
+    }
+
+    // Período e data de exibição saem sempre da data real (ISO), na hora de mostrar.
+    const formatoData = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+    const formatarData = (d) => formatoData.format(d).replace(/ de /g, ' ').replace('.', '');
+    function preparar(n) {
+      const data = new Date(n.publishedAt);
+      const dias = (Date.now() - data) / DIA_MS;
+      return {
+        ...n,
+        url: urlSegura(n.url),
+        date: formatarData(data) + (n.dateEstimated ? ' (coleta)' : ''),
+        period: dias <= 2 ? 'diario' : dias <= 7 ? 'semanal' : 'mensal'
+      };
+    }
+
+    let baseNews = [];                                   // site/dados/noticias.json
+    let erroBase = '';
+    let savedItems = lerLocal(CHAVES.salvas, {});        // id -> notícia completa, para não sumir quando sair da base
+    let customNews = lerLocal(CHAVES.manuais, []);
+    let replacedNews = lerLocal(CHAVES.importadas, null);
+    let isDark = false;
+    try { isDark = localStorage.getItem('radar_theme_dark') === '1'; } catch (e) {}
+    const visiveis = { geral: POR_PAGINA, dados: POR_PAGINA, games: POR_PAGINA };
+
+    if (isDark) document.documentElement.classList.add('dark');
+
+    const state = {
+      period: 'semanal',
+      theme: 'todos',
+      country: 'todos',
+      stateRegion: 'todos',
+      searchQuery: '',
+      dsSubfilter: 'todos',
+      gamesSubfilter: 'todos',
+      onlySaved: false,
+      activeTab: 'todas',
+      chartVisible: true,
+      mobileFiltersOpen: false,
+      modalNewsId: null
+    };
+
+    let chartInstance = null;
+
+    function getAllNews() {
+      const base = Array.isArray(replacedNews) ? replacedNews : baseNews;
+      const porId = new Map([...customNews, ...base].map(n => [n.id, n]));
+      if (state.onlySaved) Object.values(savedItems).forEach(n => { if (!porId.has(n.id)) porId.set(n.id, n); });
+      return [...porId.values()].map(preparar)
+        .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+    }
+
+    function matchesPeriod(itemPeriod, selectedPeriod) {
+      if (selectedPeriod === 'diario') return itemPeriod === 'diario';
+      if (selectedPeriod === 'semanal') return itemPeriod === 'diario' || itemPeriod === 'semanal';
+      return true;
+    }
+
+    function matchesLocation(item) {
+      if (state.country !== 'todos' && item.country !== state.country) return false;
+      if (state.stateRegion !== 'todos') {
+        if (MACRO_REGIOES[state.stateRegion]) {
+          const ufs = MACRO_REGIOES[state.stateRegion];
+          if (item.state !== state.stateRegion && !ufs.includes(item.state)) return false;
+        } else {
+          if (item.state !== state.stateRegion) return false;
+        }
+      }
+      return true;
+    }
+
+    function matchesCommonFilters(item) {
+      if (state.onlySaved ? !savedItems[item.id] : !matchesPeriod(item.period, state.period)) return false;
+      if (!matchesLocation(item)) return false;
+      if (state.searchQuery.trim()) {
+        const q = state.searchQuery.trim().toLowerCase();
+        const hay = `${esc(item.title)} ${esc(item.summary)} ${esc(item.source)} ${item.theme} ${esc(item.state)} ${esc(item.country)}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function populateStateOptions() {
+      const select = document.getElementById('filter-state');
+      const current = state.stateRegion;
+      let html = '<option value="todos">Todos os estados / regiões</option>';
+
+      if (state.country === 'todos' || state.country === 'Brasil') {
+        html += '<optgroup label="Abrangência Nacional">';
+        html += '<option value="Nacional">Brasil (Nacional)</option>';
+        html += '</optgroup>';
+
+        html += '<optgroup label="Macrorregiões do Brasil (5)">';
+        Object.keys(MACRO_REGIOES).forEach(reg => {
+          html += `<option value="${reg}">Região ${reg}</option>`;
+        });
+        html += '</optgroup>';
+
+        html += '<optgroup label="Estados e Distrito Federal (27 UFs)">';
+        BRAZIL_UFS.forEach(uf => {
+          html += `<option value="${uf.code}">${uf.code} — ${uf.name}</option>`;
+        });
+        html += '</optgroup>';
+      }
+
+      if (state.country === 'todos' || state.country === 'Global') {
+        html += '<optgroup label="Abrangência Global">';
+        html += '<option value="Internacional">Internacional / Global</option>';
+        html += '</optgroup>';
+      }
+
+      select.innerHTML = html;
+      const validValues = Array.from(select.options).map(o => o.value);
+      if (validValues.includes(current)) {
+        select.value = current;
+      } else {
+        state.stateRegion = 'todos';
+        select.value = 'todos';
+      }
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-lg flex items-center gap-2 transition-opacity';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 2600);
+    }
+
+    function toggleSave(id) {
+      if (savedItems[id]) {
+        delete savedItems[id];
+        showToast('Removida dos salvos');
+      } else {
+        const item = getAllNews().find(n => n.id === id);
+        if (!item) return;
+        savedItems[id] = item;
+        showToast('Notícia salva para ler depois');
+      }
+      gravarLocal(CHAVES.salvas, savedItems);
+      render();
+      if (state.modalNewsId === id) updateModalSaveBtn(id);
+    }
+
+    function updateModalSaveBtn(id) {
+      const btn = document.getElementById('modal-save-btn');
+      const saved = Boolean(savedItems[id]);
+      btn.innerHTML = saved
+        ? '<i data-lucide="bookmark-check" class="w-4 h-4 text-amber-500"></i><span>Salva</span>'
+        : '<i data-lucide="bookmark" class="w-4 h-4"></i><span>Salvar notícia</span>';
+      lucide.createIcons({ attrs: { class: btn.querySelector('i').getAttribute('class') } });
+    }
+
+    function openDetailModal(id) {
+      const item = getAllNews().find(n => n.id === id);
+      if (!item) return;
+      state.modalNewsId = id;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-summary').textContent = item.summary;
+      document.getElementById('modal-meta').innerHTML = `
+        <span class="inline-flex items-center gap-1"><i data-lucide="building-2" class="w-3.5 h-3.5"></i> ${esc(item.source)}</span>
+        <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${esc(item.date)}</span>
+        <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${esc(item.state)} • ${esc(item.country)}</span>
+      `;
+      const badgesEl = document.getElementById('modal-badges');
+      const themeLabel = THEME_LABELS[item.theme] || item.theme;
+      badgesEl.innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">${esc(themeLabel)}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${PERIOD_LABELS[item.period]}</span>
+      `;
+      const linkEl = document.getElementById('modal-link');
+      if (item.url && item.url !== '#') {
+        linkEl.href = item.url;
+        linkEl.classList.remove('hidden');
+      } else {
+        linkEl.classList.add('hidden');
+      }
+      updateModalSaveBtn(id);
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      state.modalNewsId = null;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function contar(itens, campo, rotulos = {}) {
+      const c = {};
+      itens.forEach(n => { const r = rotulos[n[campo]] || n[campo]; c[r] = (c[r] || 0) + 1; });
+      return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([r, q]) => `${esc(r)} (${q})`).join(', ');
+    }
+
+    // Só números e manchetes da própria base. O texto por IA entra na próxima etapa.
+    function renderScenarioSummaries(geral, dados, games) {
+      const locLabel = state.stateRegion !== 'todos'
+        ? (MACRO_REGIOES[state.stateRegion] ? `Região ${state.stateRegion}` : state.stateRegion)
+        : (state.country !== 'todos' ? state.country : 'Brasil & Mundo');
+      const recorte = state.onlySaved ? 'Salvas' : PERIOD_LABELS[state.period];
+      const painel = (id, itens, titulo, cor, texto) => {
+        const el = document.getElementById(id);
+        el.classList.toggle('hidden', !itens.length);
+        el.innerHTML = !itens.length ? '' : `
+          <div class="text-xs font-bold uppercase tracking-wider ${cor}">${esc(titulo)}</div>
+          <p class="text-xs sm:text-sm ${texto} leading-relaxed">
+            <strong>Temas:</strong> ${contar(itens, 'theme', THEME_LABELS)}. <strong>Fontes:</strong> ${contar(itens, 'source')}.<br>
+            <strong>Mais recente:</strong> ${esc(itens[0].title)} — ${esc(itens[0].source)}, ${esc(itens[0].date)}.
+          </p>`;
+      };
+      const escuro = 'text-slate-200';
+      painel('summary-geral', geral, `Panorama • ${recorte} (${locLabel})`, 'text-blue-800 dark:text-blue-300', 'text-slate-700 dark:text-slate-200');
+      painel('summary-dados', dados, `Panorama • ${recorte}`, 'text-indigo-300', escuro);
+      painel('summary-games', games, `Panorama • ${recorte}`, 'text-purple-300', escuro);
+    }
+
+    function renderGrade(chave, itens, variante) {
+      const n = visiveis[chave];
+      document.getElementById(`grid-${chave}`).innerHTML = itens.length
+        ? itens.slice(0, n).map(i => createCardHTML(i, variante)).join('')
+        : renderEmptyState(variante !== 'light');
+      const cor = variante === 'light' ? 'border-slate-300 dark:border-slate-700' : 'border-white/20 text-white';
+      document.getElementById(`mais-${chave}`).innerHTML = itens.length > n
+        ? `<button type="button" data-mais="${chave}" class="px-4 py-2 rounded-xl border ${cor} text-sm font-semibold">Mostrar mais (${itens.length - n})</button>`
+        : '';
+    }
+
+    // Some com os subfiltros que não têm nenhuma notícia na base.
+    function atualizarSubfiltros(todas) {
+      const temas = new Set(todas.map(n => n.theme));
+      document.querySelectorAll('.ds-pill, .games-pill').forEach(b => {
+        const t = b.dataset.ds || b.dataset.games;
+        b.classList.toggle('hidden', t !== 'todos' && !temas.has(t));
+      });
+    }
+
+    function createCardHTML(item, variant = 'light') {
+      const isSaved = Boolean(savedItems[item.id]);
+      const themeLabel = THEME_LABELS[item.theme] || item.theme;
+
+      if (variant === 'dark-indigo' || variant === 'dark-purple') {
+        const accent = variant === 'dark-indigo'
+          ? 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30'
+          : 'bg-purple-500/20 text-purple-200 border-purple-400/30';
+        const hoverBorder = variant === 'dark-indigo' ? 'hover:border-indigo-400/60' : 'hover:border-purple-400/60';
+        return `
+          <article class="rounded-2xl bg-white/5 border border-white/10 ${hoverBorder} p-4 flex flex-col justify-between gap-3 transition group">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${accent}">${esc(themeLabel)}</span>
+                <span class="text-[11px] text-slate-400">${esc(item.date)} • ${PERIOD_LABELS[item.period]}</span>
+              </div>
+              <h3 data-open="${esc(item.id)}" class="text-sm sm:text-base font-bold leading-snug text-white group-hover:text-blue-300 cursor-pointer line-clamp-2">${esc(item.title)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${esc(item.summary)}</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+              <div class="text-slate-400 truncate">
+                <span class="font-medium text-slate-200">${esc(item.source)}</span> • ${esc(item.state)}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-save="${esc(item.id)}" class="p-2 sm:p-1.5 rounded-lg hover:bg-white/10 transition" title="Salvar notícia">
+                  <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4 ${isSaved ? 'text-amber-400' : 'text-slate-400'}"></i>
+                </button>
+                <button type="button" data-open="${esc(item.id)}" class="px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium transition">
+                  Ler mais
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      const badgeColor = THEME_COLORS[item.theme] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+      return `
+        <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 p-4 flex flex-col justify-between gap-3 shadow-sm transition group">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeColor}">${esc(themeLabel)}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">${esc(item.date)} • ${PERIOD_LABELS[item.period]}</span>
+            </div>
+            <h3 data-open="${esc(item.id)}" class="text-sm sm:text-base font-bold leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 cursor-pointer line-clamp-2">${esc(item.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${esc(item.summary)}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+            <div class="text-slate-500 dark:text-slate-400 truncate">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">${esc(item.source)}</span> • ${esc(item.state)} (${esc(item.country)})
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-save="${esc(item.id)}" class="p-2 sm:p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Salvar notícia">
+                <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4 ${isSaved ? 'text-amber-500' : 'text-slate-400'}"></i>
+              </button>
+              <button type="button" data-open="${esc(item.id)}" class="px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white font-medium transition">
+                Ler mais
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEmptyState(isDarkSection = false) {
+      const cls = isDarkSection
+        ? 'col-span-full rounded-2xl border border-dashed border-white/20 p-8 text-center text-slate-300 text-sm'
+        : 'col-span-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-slate-500 dark:text-slate-400 text-sm';
+      const texto = erroBase ? esc(erroBase)
+        : !baseNews.length && !replacedNews ? 'Carregando notícias…'
+        : state.onlySaved ? 'Nenhuma notícia salva nesta seção.'
+        : 'Nenhuma notícia para estes filtros. Tente um período maior ou limpe os filtros.';
+      return `<div class="${cls}">${texto}</div>`;
+    }
+
+    function updateChart(geralItems, dadosItems, gamesItems) {
+      const counts = {};
+      Object.entries(THEME_LABELS).forEach(([tema, rotulo]) => {
+        counts[rotulo.split(' &')[0]] = geralItems.filter(n => n.theme === tema).length;
+      });
+      counts['Dados & IA'] = dadosItems.length;
+      counts['Games'] = gamesItems.length;
+
+      const ctx = document.getElementById('newsChart').getContext('2d');
+      const labels = Object.keys(counts);
+      const data = Object.values(counts);
+      const textColor = document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#334155';
+
+      if (chartInstance) {
+        chartInstance.data.labels = labels;
+        chartInstance.data.datasets[0].data = data;
+        chartInstance.options.scales.x.ticks.color = textColor;
+        chartInstance.options.scales.y.ticks.color = textColor;
+        chartInstance.update();
+        return;
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Notícias compiladas',
+            data,
+            backgroundColor: '#3b82f6',
+            borderRadius: 8,
+            maxBarThickness: 44
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { precision: 0, color: textColor },
+              grid: { color: 'rgba(148, 163, 184, 0.15)' }
+            },
+            x: {
+              ticks: { color: textColor },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function getFilteredSets() {
+      const all = getAllNews();
+      const geral = all.filter(item => {
+        if (item.section !== 'geral') return false;
+        if (!matchesCommonFilters(item)) return false;
+        if (state.theme !== 'todos' && item.theme !== state.theme) return false;
+        return true;
+      });
+      const dados = all.filter(item => {
+        if (item.section !== 'dados_ia') return false;
+        if (!matchesCommonFilters(item)) return false;
+        if (state.dsSubfilter !== 'todos' && item.theme !== state.dsSubfilter) return false;
+        return true;
+      });
+      const games = all.filter(item => {
+        if (item.section !== 'games') return false;
+        if (!matchesCommonFilters(item)) return false;
+        if (state.gamesSubfilter !== 'todos' && item.theme !== state.gamesSubfilter) return false;
+        return true;
+      });
+      return { geral, dados, games };
+    }
+
+    function updateActiveFiltersBadge() {
+      let count = 0;
+      if (state.theme !== 'todos') count++;
+      if (state.country !== 'todos') count++;
+      if (state.stateRegion !== 'todos') count++;
+      const badge = document.getElementById('active-filters-badge');
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function render() {
+      const { geral, dados, games } = getFilteredSets();
+
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        const active = btn.dataset.period === state.period;
+        btn.className = active
+          ? 'period-btn flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
+          : 'period-btn flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = active
+          ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg font-semibold transition bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 flex items-center gap-1.5'
+          : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg font-medium transition text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5';
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = active
+          ? 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
+          : 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition text-slate-500 dark:text-slate-400';
+      });
+
+      document.querySelectorAll('.ds-pill').forEach(btn => {
+        const active = btn.dataset.ds === state.dsSubfilter;
+        btn.className = active
+          ? 'ds-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition bg-indigo-500 text-white shadow-sm'
+          : 'ds-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition bg-white/10 text-indigo-200 hover:bg-white/20';
+      });
+
+      document.querySelectorAll('.games-pill').forEach(btn => {
+        const active = btn.dataset.games === state.gamesSubfilter;
+        btn.className = active
+          ? 'games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition bg-purple-500 text-white shadow-sm'
+          : 'games-pill whitespace-nowrap px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition bg-white/10 text-purple-200 hover:bg-white/20';
+      });
+
+      const savedBtn = document.getElementById('btn-only-saved');
+      if (state.onlySaved) {
+        savedBtn.classList.add('ring-2', 'ring-amber-500', 'bg-amber-50', 'dark:bg-amber-950/40');
+      } else {
+        savedBtn.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-50', 'dark:bg-amber-950/40');
+      }
+      document.getElementById('saved-count').textContent = Object.keys(savedItems).length;
+
+      updateActiveFiltersBadge();
+
+      document.getElementById('kpi-geral').textContent = geral.length;
+      document.getElementById('kpi-dados').textContent = dados.length;
+      document.getElementById('kpi-games').textContent = games.length;
+      document.getElementById('kpi-total').textContent = geral.length + dados.length + games.length;
+
+      document.getElementById('count-badge-geral').textContent = `${geral.length} ${geral.length === 1 ? 'notícia' : 'notícias'}`;
+      document.getElementById('count-badge-dados').textContent = `${dados.length} ${dados.length === 1 ? 'notícia' : 'notícias'}`;
+      document.getElementById('count-badge-games').textContent = `${games.length} ${games.length === 1 ? 'notícia' : 'notícias'}`;
+
+      document.getElementById('section-geral').classList.toggle('hidden', state.activeTab !== 'todas' && state.activeTab !== 'geral');
+      document.getElementById('section-dados').classList.toggle('hidden', state.activeTab !== 'todas' && state.activeTab !== 'dados_ia');
+      document.getElementById('section-games').classList.toggle('hidden', state.activeTab !== 'todas' && state.activeTab !== 'games');
+
+      renderScenarioSummaries(geral, dados, games);
+
+      renderGrade('geral', geral, 'light');
+      renderGrade('dados', dados, 'dark-indigo');
+      renderGrade('games', games, 'dark-purple');
+      atualizarSubfiltros(getAllNews());
+
+      updateChart(geral, dados, games);
+      lucide.createIcons();
+    }
+
+    // --- Event Listeners ---
+    document.addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('[data-save]');
+      if (saveBtn) {
+        e.stopPropagation();
+        toggleSave(saveBtn.dataset.save);
+        return;
+      }
+      const maisEl = e.target.closest('[data-mais]');
+      if (maisEl) {
+        visiveis[maisEl.dataset.mais] += POR_PAGINA;
+        render();
+        return;
+      }
+      const openEl = e.target.closest('[data-open]');
+      if (openEl) {
+        openDetailModal(openEl.dataset.open);
+      }
+    });
+
+    document.querySelectorAll('.period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.period = btn.dataset.period;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.tab-btn, .mobile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('btn-toggle-mobile-filters').addEventListener('click', () => {
+      state.mobileFiltersOpen = !state.mobileFiltersOpen;
+      const adv = document.getElementById('filters-advanced');
+      adv.classList.toggle('hidden', !state.mobileFiltersOpen);
+      adv.classList.toggle('grid', state.mobileFiltersOpen);
+    });
+
+    document.querySelectorAll('.ds-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.dsSubfilter = btn.dataset.ds;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.games-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.gamesSubfilter = btn.dataset.games;
+        render();
+      });
+    });
+
+    document.getElementById('filter-theme').addEventListener('change', (e) => {
+      state.theme = e.target.value;
+      render();
+    });
+
+    document.getElementById('filter-country').addEventListener('change', (e) => {
+      state.country = e.target.value;
+      populateStateOptions();
+      render();
+    });
+
+    document.getElementById('filter-state').addEventListener('change', (e) => {
+      state.stateRegion = e.target.value;
+      render();
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      render();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      render();
+    });
+
+    document.getElementById('btn-only-saved').addEventListener('click', () => {
+      state.onlySaved = !state.onlySaved;
+      render();
+    });
+
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      state.period = 'semanal';
+      state.theme = 'todos';
+      state.country = 'todos';
+      state.stateRegion = 'todos';
+      state.searchQuery = '';
+      state.dsSubfilter = 'todos';
+      state.gamesSubfilter = 'todos';
+      state.onlySaved = false;
+      state.activeTab = 'todas';
+      document.getElementById('filter-theme').value = 'todos';
+      document.getElementById('filter-country').value = 'todos';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      populateStateOptions();
+      render();
+      showToast('Filtros restaurados');
+    });
+
+    document.getElementById('btn-toggle-chart').addEventListener('click', () => {
+      state.chartVisible = !state.chartVisible;
+      document.getElementById('chart-wrapper').classList.toggle('hidden', !state.chartVisible);
+      document.getElementById('btn-toggle-chart').textContent = state.chartVisible ? 'Ocultar gráfico' : 'Mostrar gráfico';
+    });
+
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      try {
+        localStorage.setItem('radar_theme_dark', isDark ? '1' : '0');
+      } catch (e) {}
+      render();
+    });
+
+    function copyTextToClipboard(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg))
+          .catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg);
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      ta.remove();
+    }
+
+    document.getElementById('btn-copy-briefing').addEventListener('click', () => {
+      const { geral, dados, games } = getFilteredSets();
+      const lines = [
+        `RADAR EDITORIAL — BRIEFING (${PERIOD_LABELS[state.period].toUpperCase()} | ${new Date().toLocaleDateString('pt-BR')})`,
+        ''
+      ];
+      if (geral.length) {
+        lines.push('=== NOTÍCIAS GERAIS ===');
+        geral.forEach(n => lines.push(`• [${(THEME_LABELS[n.theme] || n.theme).toUpperCase()} | ${n.state}] ${n.title} (${n.source}, ${n.date})`));
+        lines.push('');
+      }
+      if (dados.length) {
+        lines.push('=== CIÊNCIA DE DADOS, ESTATÍSTICA, IA & MERCADO ===');
+        dados.forEach(n => lines.push(`• [${n.theme}] ${n.title} (${n.source}, ${n.date})`));
+        lines.push('');
+      }
+      if (games.length) {
+        lines.push('=== CENÁRIO DE GAMES ===');
+        games.forEach(n => lines.push(`• [${n.theme}] ${n.title} (${n.source}, ${n.date})`));
+      }
+      copyTextToClipboard(lines.join('\n'), 'Briefing copiado para a área de transferência!');
+    });
+
+    // --- Modals: Detail & Add ---
+    document.getElementById('btn-close-detail').addEventListener('click', closeDetailModal);
+    document.getElementById('detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+    });
+    document.getElementById('modal-save-btn').addEventListener('click', () => {
+      if (state.modalNewsId) toggleSave(state.modalNewsId);
+    });
+
+    const addModal = document.getElementById('add-modal');
+    document.getElementById('btn-open-add').addEventListener('click', () => {
+      addModal.classList.remove('hidden');
+      addModal.classList.add('flex');
+    });
+    const closeAddModal = () => {
+      addModal.classList.add('hidden');
+      addModal.classList.remove('flex');
+    };
+    document.getElementById('btn-close-add').addEventListener('click', closeAddModal);
+    document.getElementById('btn-cancel-add').addEventListener('click', closeAddModal);
+    addModal.addEventListener('click', (e) => {
+      if (e.target.id === 'add-modal') closeAddModal();
+    });
+
+    document.getElementById('add-news-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dia = document.getElementById('input-date').value;
+      const newItem = {
+        id: 'c_' + Date.now(),
+        title: document.getElementById('input-title').value.trim(),
+        summary: document.getElementById('input-summary').value.trim(),
+        section: document.getElementById('input-section').value,
+        theme: document.getElementById('input-theme').value,
+        country: document.getElementById('input-country').value,
+        state: document.getElementById('input-state').value.trim() || 'Nacional',
+        source: document.getElementById('input-source').value.trim() || 'Curadoria Própria',
+        publishedAt: (dia ? new Date(`${dia}T12:00:00`) : new Date()).toISOString(),
+        url: document.getElementById('input-url').value.trim() || '#'
+      };
+      customNews.unshift(newItem);
+      gravarLocal(CHAVES.manuais, customNews);
+      e.target.reset();
+      closeAddModal();
+      populateStateOptions();
+      render();
+      showToast('Notícia adicionada ao compilador!');
+    });
+
+    // --- JSON Import / Export Modal ---
+    const jsonModal = document.getElementById('json-modal');
+    const closeJsonModal = () => {
+      jsonModal.classList.add('hidden');
+      jsonModal.classList.remove('flex');
+    };
+    document.getElementById('btn-open-json').addEventListener('click', () => {
+      jsonModal.classList.remove('hidden');
+      jsonModal.classList.add('flex');
+    });
+    document.getElementById('btn-close-json').addEventListener('click', closeJsonModal);
+    jsonModal.addEventListener('click', (e) => {
+      if (e.target.id === 'json-modal') closeJsonModal();
+    });
+
+    function downloadJSON(payload, filename) {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btn-export-filtered').addEventListener('click', () => {
+      const { geral, dados, games } = getFilteredSets();
+      const items = [...geral, ...dados, ...games];
+      downloadJSON({
+        exportedAt: new Date().toISOString(),
+        period: state.period,
+        filters: {
+          theme: state.theme,
+          country: state.country,
+          stateRegion: state.stateRegion
+        },
+        count: items.length,
+        items
+      }, `radar-editorial-filtrado-${state.period}.json`);
+      showToast(`Exportadas ${items.length} notícias filtradas!`);
+    });
+
+    document.getElementById('btn-export-all').addEventListener('click', () => {
+      const items = getAllNews();
+      downloadJSON({
+        exportedAt: new Date().toISOString(),
+        count: items.length,
+        items
+      }, 'radar-editorial-base-completa.json');
+      showToast(`Base completa exportada (${items.length} notícias)!`);
+    });
+
+    document.getElementById('btn-copy-schema').addEventListener('click', () => {
+      const schema = [
+        {
+          id: 'exemplo_1',
+          section: 'geral', // 'geral' | 'dados_ia' | 'games'
+          title: 'Título da notícia',
+          summary: 'Resumo objetivo da matéria',
+          source: 'Agência Brasil',
+          publishedAt: new Date().toISOString(), // data ISO 8601
+          theme: 'agro', // politica | agro | cultura | economia | tecnologia | clima | saude | educacao | ciencia | sociedade | IA & LLMs ...
+          country: 'Brasil', // 'Brasil' | 'Global'
+          state: 'DF', // UF (ex: DF, SP), Macrorregião (ex: Sul), 'Nacional' ou 'Internacional'
+          url: 'https://agenciabrasil.ebc.com.br/...'
+        }
+      ];
+      copyTextToClipboard(JSON.stringify(schema, null, 2), 'Modelo JSON copiado!');
+    });
+
+    document.getElementById('input-json-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('input-json-text').value = ev.target.result;
+        showToast('Arquivo carregado! Clique em "Importar Dados" para aplicar.');
+      };
+      reader.readAsText(file);
+    });
+
+    // Sem data ISO válida, usa o momento da importação.
+    function dataValida(v) {
+      const d = new Date(v || NaN);
+      return (isNaN(d) ? new Date() : d).toISOString();
+    }
+
+    function normalizeImportedItems(parsed) {
+      const rawList = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+      if (!rawList) return null;
+      return rawList
+        .filter(item => item && typeof item.title === 'string' && item.title.trim())
+        .map((item, idx) => ({
+          id: item.id ? String(item.id) : `imp_${Date.now()}_${idx}`,
+          section: ['geral', 'dados_ia', 'games'].includes(item.section) ? item.section : 'geral',
+          title: item.title.trim(),
+          summary: String(item.summary || 'Sem resumo informado.').trim(),
+          source: String(item.source || 'Importado').trim(),
+          publishedAt: dataValida(item.publishedAt),
+          theme: String(item.theme || 'politica').trim(),
+          country: String(item.country || 'Brasil').trim(),
+          state: String(item.state || 'Nacional').trim(),
+          url: String(item.url || '#').trim()
+        }));
+    }
+
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      const raw = document.getElementById('input-json-text').value.trim();
+      if (!raw) {
+        showToast('Cole um JSON ou selecione um arquivo .json primeiro.');
+        return;
+      }
+      let parsed;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (err) {
+        showToast('JSON inválido. Verifique a sintaxe.');
+        return;
+      }
+      const normalized = normalizeImportedItems(parsed);
+      if (!normalized || !normalized.length) {
+        showToast('Nenhuma notícia válida encontrada no JSON.');
+        return;
+      }
+
+      const mode = document.querySelector('input[name="import-mode"]:checked').value;
+      if (mode === 'replace') {
+        replacedNews = normalized;
+        customNews = [];
+        gravarLocal(CHAVES.importadas, replacedNews);
+        gravarLocal(CHAVES.manuais, null);
+        showToast(`Base substituída por ${normalized.length} notícias!`);
+      } else {
+        const existingTitles = new Set(getAllNews().map(n => n.title.toLowerCase()));
+        const uniqueNew = normalized.filter(n => !existingTitles.has(n.title.toLowerCase()));
+        customNews = [...uniqueNew, ...customNews];
+        gravarLocal(CHAVES.manuais, customNews);
+        showToast(`${uniqueNew.length} novas notícias mescladas!`);
+      }
+
+      document.getElementById('input-json-text').value = '';
+      document.getElementById('input-json-file').value = '';
+      closeJsonModal();
+      populateStateOptions();
+      render();
+    });
+
+    document.getElementById('btn-restore-default').addEventListener('click', () => {
+      replacedNews = null;
+      customNews = [];
+      gravarLocal(CHAVES.importadas, null);
+      gravarLocal(CHAVES.manuais, null);
+      closeJsonModal();
+      populateStateOptions();
+      render();
+      showToast('De volta às notícias coletadas');
+    });
+
+    function mostrarSituacao(dados) {
+      const quando = new Date(dados.updatedAt);
+      const falhas = (dados.sources || []).filter(s => !s.ok).map(s => s.name);
+      const el = document.getElementById('sync-status-label');
+      el.textContent = `Coletado em ${formatarData(quando)}, ${quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
+        + (falhas.length ? ` • ${falhas.length} fonte(s) sem resposta` : '');
+      el.title = falhas.join(', ');
+    }
+
+    function aplicarBase(dados) {
+      const antes = new Set(baseNews.map(n => n.id));
+      baseNews = dados.items;
+      erroBase = '';
+      mostrarSituacao(dados);
+      populateStateOptions();
+      render();
+      return baseNews.filter(n => !antes.has(n.id)).length;
+    }
+
+    async function pedirDados(url, opcoes) {
+      const r = await fetch(url, opcoes);
+      const dados = await r.json();
+      if (!r.ok || !Array.isArray(dados.items)) throw new Error(dados.error || `HTTP ${r.status}`);
+      return dados;
+    }
+
+    async function carregarBase() {
+      try {
+        return aplicarBase(await pedirDados('./dados/noticias.json', { cache: 'no-cache' }));
+      } catch (e) {
+        erroBase = location.protocol === 'file:'
+          ? 'Abra o painel com "python servidor.py": direto do arquivo o navegador não deixa ler as notícias.'
+          : 'Não foi possível carregar as notícias agora.';
+        document.getElementById('sync-status-label').textContent = 'Sem dados';
+        render();
+        return 0;
+      }
+    }
+
+    // No computador, roda a coleta. No site publicado, busca a versão mais recente do JSON.
+    async function atualizar() {
+      const btn = document.getElementById('btn-refresh-data');
+      const icone = document.getElementById('refresh-icon');
+      btn.disabled = true;
+      icone.classList.add('animate-spin');
+      try {
+        const novas = LOCAL
+          ? aplicarBase(await pedirDados('./api/coletar', { method: 'POST' }))
+          : await carregarBase();
+        showToast(erroBase || (novas ? `${novas} ${novas === 1 ? 'notícia nova' : 'notícias novas'}` : 'Nenhuma notícia nova'));
+      } catch (e) {
+        showToast('A coleta falhou. As notícias anteriores foram mantidas.');
+      } finally {
+        btn.disabled = false;
+        document.getElementById('refresh-icon').classList.remove('animate-spin');
+      }
+    }
+
+    document.getElementById('btn-refresh-data').addEventListener('click', atualizar);
+    document.getElementById('data-hoje').textContent = formatarData(new Date());
+
+    const chkColetar = document.getElementById('chk-auto-refresh');
+    chkColetar.checked = lerLocal(CHAVES.coletarAoAbrir, false);
+    chkColetar.addEventListener('change', () => gravarLocal(CHAVES.coletarAoAbrir, chkColetar.checked));
+    if (LOCAL) document.getElementById('lbl-auto-refresh').classList.replace('hidden', 'inline-flex');
+
+    populateStateOptions();
+    carregarBase().then(() => {
+      if (LOCAL && chkColetar.checked) atualizar();
+    });
+  </script>
+</body>
+</html>
