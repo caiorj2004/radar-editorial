@@ -14,6 +14,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
+from .taxonomia import SECAO_DO_TEMA
+
 DIAS_NO_PAINEL = 31
 _RASTREIO = re.compile(r"^(utm_|fbclid$|gclid$|mc_|ref$|ref_src$|source$)", re.IGNORECASE)
 
@@ -58,7 +60,7 @@ def juntar(historico: dict, novas: list[dict]) -> int:
     for nova in novas:
         antiga = historico.get(nova["id"])
         if antiga:
-            # A fonte pode corrigir título e resumo; data, coleta e classificação ficam como estavam.
+            # A fonte pode corrigir título e resumo; data, coleta, classificação e resumo por IA ficam como estavam.
             antiga["title"], antiga["summary"] = nova["title"], nova["summary"]
             continue
         data, palavras = datetime.fromisoformat(nova["publishedAt"]), _palavras(nova["title"])
@@ -100,9 +102,25 @@ def salvar(pasta: Path, historico: dict) -> None:
             _gravar(arq, texto)
 
 
+def para_o_painel(n: dict) -> dict:
+    """O que o painel mostra: o resultado do LLM, quando existe; senão, a classificação original."""
+    llm = n.get("llm")
+    if not llm:
+        return n
+    visivel = {k: v for k, v in n.items() if k != "llm"}
+    visivel.update(
+        theme=llm["theme"], section=SECAO_DO_TEMA[llm["theme"]], state=llm["state"],
+        country="Global" if llm["state"] == "Internacional" else "Brasil",
+        classifiedBy={"theme": llm["model"], "state": llm["model"]},
+    )
+    if llm["summary"]:
+        visivel.update(summary=llm["summary"], summaryBy="llm")
+    return visivel
+
+
 def publicar(arquivo: Path, historico: dict, fontes: list[dict], agora: datetime) -> dict:
     corte = agora - timedelta(days=DIAS_NO_PAINEL)
-    itens = [n for n in historico.values() if datetime.fromisoformat(n["publishedAt"]) >= corte]
+    itens = [para_o_painel(n) for n in historico.values() if datetime.fromisoformat(n["publishedAt"]) >= corte]
     itens.sort(key=lambda n: (n["publishedAt"], n["id"]), reverse=True)
     dados = {"updatedAt": agora.isoformat(timespec="seconds"), "count": len(itens), "sources": fontes, "items": itens}
     _gravar(arquivo, json.dumps(dados, ensure_ascii=False, separators=(",", ":")))
