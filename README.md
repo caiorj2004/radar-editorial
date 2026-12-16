@@ -8,19 +8,32 @@ Painel pessoal de notícias com três seções: notícias gerais do Brasil e do 
 
 ## Como rodar
 
-Precisa só do Python 3.10 ou mais novo, sem instalar pacotes.
+Precisa só do Python 3.10 ou mais novo, sem instalar pacotes (menos para `avaliar.py`).
 
 ```bash
 python servidor.py               # coleta e abre o painel em http://127.0.0.1:8000
 python servidor.py --sem-coleta  # abre com os dados já coletados
 python coletar.py                # só coleta
 python rotular.py                # rotular a amostra à mão
+python avaliar.py                # comparar as abordagens (pede o scikit-learn, abaixo)
 python -m unittest               # testes
 ```
 
 A classificação por LLM usa a [Groq](https://console.groq.com) e é opcional. Para usar no computador, crie um arquivo `.env` com `GROQ_API_KEY=sua_chave`. No GitHub, cadastre a chave como *repository secret* com o mesmo nome.
 
 O GitHub Actions também grava em `dados/` e `site/dados/`. Para ver os dados de lá sem conflito, use `git pull` e `python servidor.py --sem-coleta`.
+
+## Avaliação
+
+Compara palavras-chave, TF-IDF + regressão logística e LLM nos mesmos rótulos manuais: F1 por tema, intervalo de confiança, confusões, custo e tempo. **Ainda não há resultados:** a rotulagem está em andamento.
+
+```bash
+pip install -r avaliacao/requirements.txt
+python avaliar.py           # parte de ajuste, para melhorar prompt e regras
+python avaliar.py --teste   # parte de teste, só para o resultado final
+```
+
+O modelo supervisionado treina com notícias fora da amostra, usando o tema dado pela fonte, e com os rótulos manuais da parte de ajuste. Nenhuma notícia da parte de teste entra no treino. O relatório lista os temas com poucos exemplos de treino: o histórico ainda é curto.
 
 ## Como funciona
 
@@ -40,6 +53,7 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 | `dados/llm/chamadas.jsonl` | Tokens e latência de cada chamada ao LLM. |
 | `radar/amostra.py` | Sorteio da amostra para rotular. |
 | `rotular.py` e `avaliacao/` | Página e guia de rotulagem, amostra e rótulos. |
+| `radar/supervisionado.py`, `radar/metricas.py`, `avaliar.py` | Modelo supervisionado, métricas e comparação. |
 | `radar/historico.py` | Ids, deduplicação e gravação. |
 | `.github/workflows/coletar.yml` | Coleta a cada 3 horas no GitHub Actions. |
 
