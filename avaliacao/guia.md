@@ -16,7 +16,9 @@ Pergunte: **se eu tivesse que arquivar esta notícia em uma pasta só, qual seri
 - **Cultura × Segurança Pública:** Crime de artista: **Segurança Pública**. Carreira e obra: **Cultura**.
 - **IA × Estatística:** **Estatística** se a contribuição é inferência, estimação ou análise de dados. **IA & LLMs** se é treino, arquitetura ou uso de modelos.
 - **IA × Mercado & Tendências:** **Mercado** se é produto, empresa, carreira ou debate. **IA & LLMs** se é técnico.
-- **Games: Lançamentos × Indústria:** **Lançamentos** se fala do jogo (anúncio, atualização, análise). **Indústria** se fala de empresa, vendas, emprego ou aquisição.
+- **Games: Lançamentos & Atualizações × Indústria:** **Lançamentos & Atualizações** se muda algo para quem joga (anúncio, análise, patch, DLC, versão para outro console), mesmo em jogo antigo. **Indústria** se muda algo para as empresas (vendas, emprego, aquisição, regulação).
+- **eSports:** campeonatos, times, jogadores e ligas, de qualquer país. Notícia brasileira de games que não seja competição vai para o tema do assunto, com o local marcando o Brasil.
+- **Cibersegurança:** malware ou falha de software, do ponto de vista técnico: **Computação & HPC**. Ataque ao próprio modelo de IA: **IA & LLMs**. Golpe contra pessoas: **Segurança Pública**. Vazamento ou falha em serviço popular: **Tecnologia**. Resultado teórico: **Matemática & Criptografia**.
 
 Se dois temas couberem mesmo depois da regra, escolha o melhor e marque o outro em **também aceito**. Use pouco.
 

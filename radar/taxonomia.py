@@ -5,7 +5,12 @@ Mudar esta lista depois de rotular obriga a rever os rótulos.
 """
 
 # Aumente ao mudar os temas: o LLM reclassifica o que foi classificado com a lista anterior.
-VERSAO = 2  # 2: entra Segurança Pública, antes dentro de Sociedade
+# 2: entra Segurança Pública, antes dentro de Sociedade.
+# 3: "eSports & Brasil" vira "eSports"; "Lançamentos & Remakes" vira "Lançamentos & Atualizações"; regra de cibersegurança.
+VERSAO = 3
+
+# Temas que só mudaram de nome: histórico e rótulos antigos são convertidos na leitura.
+RENOMEADOS = {"eSports & Brasil": "eSports", "Lançamentos & Remakes": "Lançamentos & Atualizações"}
 
 TEMAS = {
     "geral": {
@@ -14,7 +19,7 @@ TEMAS = {
         "agro": "agricultura, pecuária, safra, preço e produção de alimentos no campo",
         "clima": "previsão do tempo, desastres naturais, desmatamento, queimadas, conservação, política ambiental",
         "cultura": "cinema, música, literatura, TV, festivais, patrimônio, celebridades",
-        "tecnologia": "tecnologia e internet para o público geral, plataformas, telecomunicações",
+        "tecnologia": "tecnologia e internet para o público geral, plataformas, telecomunicações, vazamentos e falhas em serviços populares",
         "saude": "doenças, vacinas, hospitais, SUS, medicamentos, vigilância sanitária",
         "educacao": "escolas, universidades, Enem, professores, políticas de ensino",
         "ciencia": "descobertas e pesquisas científicas que não sejam de dados, IA ou computação",
@@ -24,15 +29,15 @@ TEMAS = {
     },
     "dados_ia": {
         "Mercado & Tendências": "produtos, empresas, carreira, ferramentas e debates sobre dados e IA",
-        "IA & LLMs": "modelos, treinamento, agentes e pesquisa em aprendizado de máquina e IA",
-        "Matemática & Criptografia": "resultados de matemática e criptografia",
+        "IA & LLMs": "modelos, treinamento, agentes, pesquisa em aprendizado de máquina e IA e ataques ao próprio modelo",
+        "Matemática & Criptografia": "resultados teóricos de matemática e criptografia",
         "Ciência de Dados & Estatística": "métodos estatísticos, inferência, análise de dados e dados aplicados à ciência",
-        "Computação & HPC": "hardware, sistemas, linguagens, desempenho e computação de alto desempenho",
+        "Computação & HPC": "hardware, sistemas, linguagens, desempenho, computação de alto desempenho, malware e falhas de software",
     },
     "games": {
         "Comunidade Indie & IA/Devs": "jogos independentes, modding, bastidores e técnicas de desenvolvimento",
-        "Lançamentos & Remakes": "anúncios, lançamentos, atualizações e análises de jogos",
-        "eSports & Brasil": "competições de jogos eletrônicos e o cenário brasileiro de games",
+        "Lançamentos & Atualizações": "o que muda para quem joga: anúncios, lançamentos, análises, versões e atualizações, mesmo de jogos antigos",
+        "eSports": "campeonatos, times, jogadores e ligas de jogos eletrônicos, de qualquer país",
         "Indústria": "empresas de games, vendas, contratações, demissões, aquisições e regulação",
     },
 }

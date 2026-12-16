@@ -312,6 +312,21 @@ class Rotulagem(unittest.TestCase):
                 rotular.gravar({"id": "a", "theme": tema, "alsoTheme": None, "state": "MT"}, arq)
             self.assertEqual([r["theme"] for r in rotular.ler(arq)], ["saude"])
 
+    def test_temas_renomeados_sao_convertidos(self):
+        self.assertLessEqual(set(taxonomia.RENOMEADOS.values()), set(taxonomia.SECAO_DO_TEMA))
+        self.assertTrue(set(taxonomia.RENOMEADOS).isdisjoint(taxonomia.SECAO_DO_TEMA))
+        with tempfile.TemporaryDirectory() as tmp:
+            arq = Path(tmp) / "r.jsonl"
+            arq.write_text(json.dumps({"id": "a", "theme": "eSports & Brasil", "alsoTheme": "Lançamentos & Remakes",
+                                       "state": "Internacional"}) + "\n", encoding="utf-8")
+            rotular.gravar({"id": "b", "unknown": True}, arq)
+            self.assertEqual((rotular.ler(arq)[0]["theme"], rotular.ler(arq)[0]["alsoTheme"]),
+                             ("eSports", "Lançamentos & Atualizações"))
+            n = {**noticia(tema="Lançamentos & Remakes"), "llm": {"theme": "eSports & Brasil"}}
+            historico.salvar(Path(tmp) / "h", {n["id"]: n})
+            lida = historico.carregar(Path(tmp) / "h")[n["id"]]
+            self.assertEqual((lida["theme"], lida["llm"]["theme"]), ("Lançamentos & Atualizações", "eSports"))
+
     def test_pagina_nao_revela_palpites(self):
         dados = rotular.dados_da_pagina()
         self.assertTrue(dados["noticias"])

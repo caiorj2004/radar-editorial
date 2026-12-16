@@ -71,7 +71,7 @@ FEEDS = [
     {
         "nome": "Nintendo Life", "fonte": "Nintendo Life",
         "url": "https://www.nintendolife.com/feeds/latest",
-        "secao": "games", "tema": "Lançamentos & Remakes", "pais": "Global", "local": "Internacional", "limite": 15,
+        "secao": "games", "tema": "Lançamentos & Atualizações", "pais": "Global", "local": "Internacional", "limite": 15,
     },
     {
         "nome": "Game Developer", "fonte": "Game Developer",
