@@ -1,0 +1,30 @@
+# Guia de rotulagem
+
+Rotule pelo **título e trecho** mostrados, que é o que os modelos recebem. Abra a matéria só se não der para entender do que se trata.
+
+## Tema
+
+Pergunte: **se eu tivesse que arquivar esta notícia em uma pasta só, qual seria?** Vale o assunto, não quem fala nem uma palavra solta.
+
+- **Política × Economia:** **Economia** se o centro é o efeito em dinheiro, imposto, emprego ou jornada de trabalho, mesmo decidido pelo STF ou pelo Congresso. **Política** se o centro é a disputa, o cargo, a investigação ou o funcionamento do poder.
+- **Política × tema da lei:** Lei ou decisão sobre saúde, educação ou ambiente vai para o **tema da lei**.
+- **Agro × Economia:** **Agro** se trata de produção, safra ou preço no campo. **Economia** se é gestão, ações ou compra de empresas, mesmo do agro.
+- **Clima × Sociedade:** Enchente, queimada e temporal: **Clima**. Incêndio em prédio, acidente de trânsito: **Sociedade**.
+- **Ciência × outro tema:** **Ciência** se a notícia é a descoberta. Curso e bolsa: **Educação**.
+- **Cultura × Sociedade:** Crime ou processo de artista: **Sociedade**. Carreira e obra: **Cultura**.
+- **IA × Estatística:** **Estatística** se a contribuição é inferência, estimação ou análise de dados. **IA & LLMs** se é treino, arquitetura ou uso de modelos.
+- **IA × Mercado & Tendências:** **Mercado** se é produto, empresa, carreira ou debate. **IA & LLMs** se é técnico.
+- **Games: Lançamentos × Indústria:** **Lançamentos** se fala do jogo (anúncio, atualização, análise). **Indústria** se fala de empresa, vendas, emprego ou aquisição.
+
+Se dois temas couberem mesmo depois da regra, escolha o melhor e marque o outro em **também aceito**. Use pouco.
+
+## Local
+
+- **UF:** o fato é de um estado ou cidade.
+- **Região:** atinge vários estados de uma só região.
+- **Nacional:** Brasil como um todo ou várias regiões. Ato do governo federal, do Congresso ou do STF é Nacional, a não ser que trate de um estado.
+- **Internacional:** de fora do Brasil ou sem ligação com o Brasil no texto.
+
+## Não sei
+
+Use **Não sei** quando nem abrindo a matéria der para decidir. Ela fica fora da medição.

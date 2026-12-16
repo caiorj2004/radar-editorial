@@ -4,7 +4,7 @@ Painel pessoal de notícias com três seções: notícias gerais do Brasil e do 
 
 **Situação:** coleta, painel, classificação e resumo por LLM prontos. A qualidade do LLM **ainda não foi medida**.
 
-**Próximas etapas (ainda não implementadas):** montar o conjunto de avaliação e comparar três abordagens no mesmo conjunto rotulado à mão: palavras-chave, modelo supervisionado leve e LLM com taxonomia fixa. Os critérios são F1 por tema, custo e latência.
+**Próximas etapas (ainda não implementadas):** rotular a amostra de 180 notícias e comparar três abordagens no mesmo conjunto rotulado à mão: palavras-chave, modelo supervisionado leve e LLM com taxonomia fixa. Os critérios são F1 por tema, custo e latência.
 
 ## Como rodar
 
@@ -14,6 +14,7 @@ Precisa só do Python 3.10 ou mais novo, sem instalar pacotes.
 python servidor.py               # coleta e abre o painel em http://127.0.0.1:8000
 python servidor.py --sem-coleta  # abre com os dados já coletados
 python coletar.py                # só coleta
+python rotular.py                # rotular a amostra à mão
 python -m unittest               # testes
 ```
 
@@ -37,6 +38,8 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 | `radar/llm.py` | Classificação e resumo por LLM, em lotes. |
 | `prompts/` | Prompts versionados. Mudança de texto vira arquivo novo. |
 | `dados/llm/chamadas.jsonl` | Tokens e latência de cada chamada ao LLM. |
+| `radar/amostra.py` | Sorteio da amostra para rotular. |
+| `rotular.py` e `avaliacao/` | Página e guia de rotulagem, amostra e rótulos. |
 | `radar/historico.py` | Ids, deduplicação e gravação. |
 | `.github/workflows/coletar.yml` | Coleta a cada 3 horas no GitHub Actions. |
 
