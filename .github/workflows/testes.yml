@@ -2,7 +2,7 @@ name: Testes
 
 on:
   push:
-    paths: ["**.py", ".github/workflows/testes.yml"]
+    paths: ["**.py", "site/**", "painel/**", ".github/workflows/testes.yml"]
   pull_request:
 
 permissions:
@@ -18,3 +18,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r avaliacao/requirements.txt
       - run: python -m unittest -v
+      - name: Estilo do painel está em dia
+        run: |
+          npx --yes tailwindcss@3.4.17 -c painel/tailwind.config.js -i painel/estilo.css -o site/lib/estilo.css --minify
+          git diff --exit-code site/lib/estilo.css

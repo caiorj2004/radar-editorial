@@ -2,6 +2,8 @@
 
 Painel pessoal de notícias com três seções: notícias gerais do Brasil e do mundo, Ciência de Dados & IA, e Games. As notícias vêm de feeds RSS e APIs públicas e sempre levam à fonte original.
 
+**Painel:** https://caiorj2004.github.io/radar-editorial/ (no celular, dá para instalar como aplicativo)
+
 **Situação:** coleta, painel, classificação e resumo por LLM prontos. A qualidade do LLM **ainda não foi medida**.
 
 **Próximas etapas (ainda não implementadas):** rotular a amostra de 180 notícias e comparar três abordagens no mesmo conjunto rotulado à mão: palavras-chave, modelo supervisionado leve e LLM com taxonomia fixa. Os critérios são F1 por tema, custo e latência.
@@ -22,6 +24,12 @@ python -m unittest               # testes
 A classificação por LLM usa a [Groq](https://console.groq.com) e é opcional. Para usar no computador, crie um arquivo `.env` com `GROQ_API_KEY=sua_chave`. No GitHub, cadastre a chave como *repository secret* com o mesmo nome.
 
 O GitHub Actions também grava em `dados/` e `site/dados/`. Para ver os dados de lá sem conflito, use `git pull` e `python servidor.py --sem-coleta`.
+
+## Publicação
+
+O workflow **Publicar painel** coloca a pasta `site/` no GitHub Pages depois de cada coleta e de cada mudança no painel. A página pública mostra título, resumo por IA e link. O trecho fornecido pela fonte fica só no histórico, que alimenta a IA.
+
+O painel é um aplicativo web instalável (PWA) e abre sem internet com a última versão vista. O estilo é gerado pelo Tailwind: depois de mudar classes em `site/index.html`, rode o comando que está em `painel/tailwind.config.js`.
 
 ## Avaliação
 
