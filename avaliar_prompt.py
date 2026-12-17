@@ -63,7 +63,7 @@ def prever(noticias: list[dict]) -> dict:
         "fingerprint": impressao_digital([{k: v for k, v in n.items() if k != "llm"} for n in noticias]),
         "model": llm.MODELO, "prompt": llm.PROMPT, "at": agora.isoformat(timespec="seconds"),
         "tokensPerItem": round(tokens / len(noticias)),
-        "items": {n["id"]: {"theme": n["llm"]["theme"], "state": n["llm"]["state"]} for n in noticias},
+        "items": {n["id"]: {k: n["llm"][k] for k in ("theme", "state", "summary")} for n in noticias},
     }
 
 
@@ -99,8 +99,8 @@ def relatorio(atual: dict, base: dict | None, rotulos: dict, noticias: list[dict
     caiu = quedas(antes, depois)
     L += [f"| Medida | main (`{base['prompt']}`) | Esta PR | Queda aceita | |", "|---|---|---|---|---|"]
     L += [f"| {n} | {num(antes[n])} | {num(depois[n])} | {num(QUEDA_MAXIMA[n])} | {'❌' if n in caiu else '✅'} |" for n in depois]
-    if atual["fingerprint"] == base["fingerprint"]:
-        L += ["", "Nada do que é enviado ao LLM mudou, então nenhuma chamada foi feita."]
+    if atual["items"] == base["items"]:
+        L += ["", "Mesmas previsões da `main`: nada do que é enviado ao LLM mudou."]
     else:
         mudou = {"corrigiu": [], "passou a errar": []}
         for n in noticias:
@@ -123,7 +123,8 @@ def main() -> None:
     noticias = [n for n in ler(AMOSTRA) if n["split"] == "ajuste" and n["id"] in rotulos]
     rotulos = {n["id"]: rotulos[n["id"]] for n in noticias}
     atual = json.loads(PREVISOES.read_text(encoding="utf-8")) if PREVISOES.exists() else None
-    if not atual or atual["fingerprint"] != impressao_digital(noticias):
+    sem_resumo = atual and any("summary" not in x for x in atual["items"].values())  # formato antigo
+    if not atual or sem_resumo or atual["fingerprint"] != impressao_digital(noticias):
         print("O que é enviado ao LLM mudou: avaliando de novo.")
         try:
             atual = prever(noticias)

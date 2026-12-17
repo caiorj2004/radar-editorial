@@ -39,6 +39,10 @@ Toda PR roda `avaliar_prompt.py` (workflow **Avaliação do LLM**). Se mudou o p
 
 Ao aceitar um prompt novo, baixe o artefato `previsoes` da execução e atualize esse arquivo na mesma PR.
 
+### Fidelidade dos resumos
+
+Na mesma execução, um segundo modelo (Qwen) compara cada resumo com o título e o trecho da fonte e aponta invenções, distorções e mudanças no grau de certeza. Checagens por código procuram números que não estão na fonte, cópias longas e resumos compridos. Com `python conferir_resumos.py`, 30 decisões são conferidas à mão, sem ver o que o juiz disse, para medir o quanto dá para confiar nele.
+
 O modelo supervisionado treina com notícias fora da amostra, usando o tema dado pela fonte, e com os rótulos manuais da parte de ajuste. Nenhuma notícia da parte de teste entra no treino. O relatório lista os temas com poucos exemplos de treino: o histórico ainda é curto.
 
 ## Como funciona

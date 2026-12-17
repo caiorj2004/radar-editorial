@@ -28,9 +28,11 @@ URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELO = "openai/gpt-oss-120b"
 PROMPT = "classificacao-v4"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
 
-# Plano gratuito da Groq (dez/2026): 100 chamadas por dia e 8 mil tokens por minuto.
-# O número de coletas por dia varia, então o limite é contado nas últimas 24 horas, com folga para testes.
-CHAMADAS_POR_DIA = 85
+# Plano gratuito da Groq (dez/2026), por modelo: 100 chamadas e 200 mil tokens por dia, 8 mil tokens por minuto.
+# O que aperta são os tokens: um lote usa uns 4 mil. A coleta fica com parte da cota, contada nas últimas 24 horas,
+# e o resto sobra para o portão de qualidade, que usa uns 24 mil quando o prompt muda.
+TOKENS_DA_COLETA_POR_DIA = 130_000
+TOKENS_POR_LOTE = 4_000
 POR_LOTE = 10
 LOTES_POR_EXECUCAO = 10
 TOKENS_POR_MINUTO = 7000
@@ -183,8 +185,9 @@ def lotes_disponiveis(registro: Path, agora: datetime) -> int:
     if not registro.exists():
         return LOTES_POR_EXECUCAO
     linhas = (json.loads(linha) for linha in registro.read_text(encoding="utf-8").splitlines() if linha.strip())
-    recentes = sum(agora - datetime.fromisoformat(c["at"]) < timedelta(days=1) for c in linhas)
-    return max(0, min(LOTES_POR_EXECUCAO, CHAMADAS_POR_DIA - recentes))
+    usados = sum((c.get("tokensIn") or 0) + (c.get("tokensOut") or 0) for c in linhas
+                 if agora - datetime.fromisoformat(c["at"]) < timedelta(days=1))
+    return max(0, min(LOTES_POR_EXECUCAO, (TOKENS_DA_COLETA_POR_DIA - usados) // TOKENS_POR_LOTE))
 
 
 def classificar(base: dict, agora: datetime, salvar=lambda: None, registro: Path = REGISTRO) -> int:

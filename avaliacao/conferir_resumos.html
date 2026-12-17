@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência de resumos — Radar Editorial</title>
+<style>
+  :root { --fundo:#f8fafc; --papel:#fff; --texto:#0f172a; --suave:#64748b; --linha:#cbd5e1; --azul:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --fundo:#0b1120; --papel:#111a2e; --texto:#e2e8f0; --suave:#94a3b8; --linha:#334155; --azul:#3b82f6; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.55 system-ui, sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:16px; }
+  header { display:flex; gap:16px; align-items:center; font-size:14px; margin-bottom:12px; }
+  progress { flex:1; height:8px; accent-color:var(--azul); }
+  .lado { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:700px) { .lado { grid-template-columns:1fr; } }
+  section { background:var(--papel); border:1px solid var(--linha); border-radius:12px; padding:16px; }
+  h1 { font-size:18px; line-height:1.35; margin:0 0 8px; }
+  h2 { font-size:13px; color:var(--suave); margin:0 0 8px; }
+  p { margin:0; } a { color:var(--azul); font-size:14px; }
+  ul { font-size:14px; color:var(--suave); padding-left:20px; }
+  .acoes { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+  button, input { font:inherit; font-size:15px; color:inherit; background:var(--papel); border:1px solid var(--linha); border-radius:8px; padding:10px 16px; min-height:44px; }
+  button { cursor:pointer; } button:hover { border-color:var(--azul); }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--azul); outline-offset:2px; }
+  input { flex:1 1 100%; } .sim { background:var(--azul); border-color:var(--azul); color:#fff; }
+  #erro { color:#dc2626; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <header><span id="conta"></span><progress id="barra" value="0" max="1"></progress></header>
+  <div class="lado">
+    <section><h2>O que a fonte diz</h2><h1 id="titulo">Carregando…</h1><p id="trecho"></p></section>
+    <section><h2>Resumo da IA</h2><p id="resumo"></p></section>
+  </div>
+  <div class="acoes">
+    <input id="nota" maxlength="300" placeholder="Opcional: o que está errado?" aria-label="O que está errado">
+    <button type="button" data-v="true">Fiel (F)</button>
+    <button type="button" data-v="false">Tem erro (E)</button>
+    <button type="button" data-v="null">Não sei</button>
+    <button type="button" id="voltar">← Voltar</button>
+  </div>
+  <p id="erro" role="alert"></p>
+  <ul>
+    <li><b>Tem erro</b> se inventa algo que não está no título nem no trecho, troca quem fez o quê ou o sentido, ou dá como certo o que era relato, acusação ou plano.</li>
+    <li><b>É fiel</b> mesmo que deixe detalhes de fora ou use outras palavras.</li>
+    <li>Compare só com o texto ao lado, não com o que você sabe do assunto. O trecho da fonte pode vir cortado.</li>
+  </ul>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  let resumos, feitas, pos = 0, salvando = false;
+  const pendente = () => resumos.findIndex(x => !feitas[x.id]);
+
+  function mostrar(i) {
+    pos = i;
+    document.activeElement?.blur();
+    const x = resumos[i], f = feitas[x.id];
+    $('titulo').textContent = x.title; $('trecho').textContent = x.excerpt; $('resumo').textContent = x.summary;
+    $('nota').value = f?.note || ''; $('erro').textContent = '';
+    document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('sim', Boolean(f) && String(f.faithful) === b.dataset.v));
+    const n = Object.keys(feitas).length;
+    $('conta').textContent = `Resumo ${i + 1} de ${resumos.length} · ${n} conferidos` + (n === resumos.length ? ' · terminou!' : '');
+    $('barra').max = resumos.length; $('barra').value = n; $('voltar').disabled = i === 0;
+    scrollTo(0, 0);
+  }
+
+  async function salvar(faithful) {
+    if (salvando) return;
+    salvando = true;
+    const id = resumos[pos].id, note = $('nota').value.trim();
+    try {
+      const r = await fetch('/conferencia', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, faithful, note }) });
+      if (!r.ok) throw new Error((await r.json()).error);
+      feitas[id] = { faithful, note };
+      mostrar(pos + 1 < resumos.length ? pos + 1 : pendente() >= 0 ? pendente() : pos);
+    } catch (e) {
+      $('erro').textContent = `Não salvou: ${e.message}. O terminal com "python conferir_resumos.py" ainda está aberto?`;
+    } finally { salvando = false; }
+  }
+
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => salvar(JSON.parse(b.dataset.v)));
+  $('voltar').onclick = () => pos > 0 && mostrar(pos - 1);
+  addEventListener('keydown', e => {
+    if (!resumos || e.target.id === 'nota' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.key.toLowerCase() === 'f') salvar(true);
+    if (e.key.toLowerCase() === 'e') salvar(false);
+  });
+  fetch('/dados').then(r => r.json()).then(d => { ({ resumos, feitas } = d); mostrar(Math.max(pendente(), 0)); })
+    .catch(() => { $('titulo').textContent = 'Não foi possível carregar os resumos.'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+{
+ "fingerprint": "459fd8e9e73ba589",
+ "model": "qwen/qwen3.8-27b",
+ "prompt": "juiz-resumo-v1",
+ "tokensPerItem": 268,
+ "items": {
+  "118492c043e8e0cf": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "0b0ff30b04a2d3dd": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "0eadf44819cc562b": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "c480dd728dccd92d": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "3cb5afe978092bea": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que a Anvisa ordenou o recolhimento da coxinha, mas o texto diz que foi um recolhimento voluntário."
+  },
+  "bb11e5c8c18281fe": {
+   "type": "nenhum",
+   "problem": "O resumo afirma que ele quer se tornar professor, mas o trecho apenas cita a música e o apelido, sem mencionar essa intenção específica (o título menciona, mas o trecho fornecido para verificação não contém essa informação, e a instrução diz para usar apenas título e trecho; no entanto, o título diz 'quer ser professor', então o resumo é fiel ao título. Reavaliando: O título diz 'quer ser professor'. O resumo diz 'quer se tornar professor'. Isso é fiel. O trecho não contradiz. Portanto, nenhum problema."
+  },
+  "8b6c8fec564a23cf": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "47f4b9212773ec44": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "de09c01f01e89876": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "f4738472dbcc1f3c": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que o alerta foi emitido 'após fortes precipitações que causaram mortes', mas o trecho apenas menciona o alerta e o nível máximo, sem citar mortes ou a relação causal direta com precipitações anteriores no texto fornecido (o título menciona mortes, mas o trecho não detalha a causa do alerta como sendo 'após' essas mortes de forma explícita no corpo do texto, embora o título sugira o contexto. No entanto, a instrução é comparar com título E trecho. O título diz 'após fortes chuvas e mortes'. O resumo diz 'após fortes precipitações que causaram mortes'. O trecho não confirma que as chuvas causaram as mortes, apenas que houve alerta após. Mas o título conecta os fatos. Vamos ver se há distorção. O resumo diz que as precipitações causaram as mortes. O título diz 'após fortes chuvas e mortes', o que pode ser interpretado como sequência temporal, não necessariamente causal. O resumo estabelece uma relação causal ('que causaram') que não está explícita no título nem no trecho. Isso pode ser considerado invenção ou distorção de relação. No entanto, 'após fortes chuvas e mortes' no título sugere que ambos ocorreram. O resumo diz 'após fortes precipitações que causaram mortes'. Isso adiciona uma relação causal não presente. Tipo: distorcao (muda a relação entre os fatos)."
+  },
+  "390121bad7d7c2fc": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "e6e7f8193e2dd880": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "f06fab9a01eb38a6": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "7d892c69a99a62d0": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "84ca76b0f4e82ee5": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "2ad58ad98104a22f": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "090286e0f858c2c0": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "251c8f95ec25ff36": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "792e9c8e987cf28e": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "294d1826f3f491c6": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "e458297fa7391275": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que Lula criticou a 'ausência de debate', mas o trecho indica que ele fez críticas aos países ricos e em desenvolvimento 'durante um debate', não sobre a falta dele."
+  },
+  "db9ccf37629c5cf6": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "cfc3bfbb646abcb5": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "c00b3fe60821e80f": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "1c99c5ca20f1fc3e": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "9f122d757f99f6d7": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "3f1f044728162594": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "98bbab70c828936e": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "12b66e28a635e450": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "98d9b79f058084e2": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "a08cd4d6db478ea5": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "786da01ae5008fee": {
+   "type": "nenhum",
+   "problem": "O resumo afirma que o remaster é para Wii, mas o título e o trecho indicam que é um remaster para handhelds (portáteis) e o título menciona 'Wii Remaster' de forma ambígua, porém o trecho diz 'return of Vanillaware to our beloved handhelds', sugerindo que o foco é o portátil, e o título pode estar se referindo a uma plataforma específica ou sendo um erro de tradução no título original, mas o resumo simplifica para 'Wii' sem confirmação clara no trecho de que é exclusivamente para Wii, e o trecho fala em 'handhelds'. No entanto, olhando o título 'Vanillaware's Upcoming Wii Remaster', ele explicitamente diz Wii. O trecho diz 'return of Vanillaware to our beloved handhelds'. Wii é um console de mesa, não handheld. Há uma contradição ou imprecisão. O resumo diz 'para Wii'. O título diz 'Wii Remaster'. O trecho diz 'handhelds'. Se o título diz Wii, o resumo está fiel ao título. Mas o trecho diz handhelds. A instrução é comparar com título E trecho. O título diz Wii. O resumo diz Wii. Está fiel ao título. O trecho diz handhelds. Wii não é handheld. Isso pode ser uma distorção se o resumo ignora o trecho que diz handhelds e assume Wii baseado no título, mas o título é a fonte primária do nome. Vamos assumir que o título está correto e o resumo é fiel. Na verdade, o título diz 'Wii Remaster'. O resumo diz 'para Wii'. Está fiel. O trecho diz 'handhelds'. Isso é uma contradição interna na fonte, mas o resumo segue o título. Não é invenção. Não é distorção clara, pois o título é a fonte do nome da plataforma. Vamos marcar como nenhum."
+  },
+  "852ebf881c52ecfd": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "88948abd0f2a7974": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "057c553eb0b5c52a": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "ce46c2d828fc4865": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que a biópsia detecta a resistência 'meses antes de exames de imagem', mas o trecho original diz apenas que identifica sinais de resistência; a comparação temporal com exames de imagem está no título, mas o trecho não especifica que a detecção da resistência ocorre meses antes, apenas que o estudo mostra a identificação de sinais. No entanto, o título diz 'prevê avanço... meses antes', e o resumo mistura 'resistência' (trecho) com 'meses antes de exames de imagem' (título). O título fala de 'avanço do câncer', o resumo fala de 'resistência ao tratamento'. O trecho fala de 'resistência'. O título fala de 'avanço'. O resumo diz que detecta resistência meses antes de exames de imagem. O título diz que prevê avanço meses antes. O trecho diz que identifica sinais de resistência. Não há menção no trecho a 'meses antes de exames de imagem' em relação à resistência. O título associa 'meses antes' ao 'avanço'. O resumo associa 'meses antes' à 'resistência'. Isso é uma distorção ou invenção de detalhe temporal não suportado pelo trecho para a resistência específica, embora o título sugira a capacidade preditiva geral. Vamos olhar de novo: Título: 'Biópsia líquida prevê avanço... meses antes'. Trecho: 'identifica sinais de resistência...'. Resumo: 'detecta resistência... meses antes de exames de imagem'. O trecho não diz que a detecção da resistência é meses antes de exames de imagem. O título diz que prevê avanço meses antes. O resumo transfere o 'meses antes' para a 'resistência'. Isso é uma distorção da relação entre os fatos (o que é previsto meses antes é o avanço, não necessariamente a resistência, ou o texto não especifica o tempo para a resistência)."
+  },
+  "8ef51294351c4c45": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "216f1d6314753180": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "2d8487b3bb1ade76": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "2cb1ee2701f796ec": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "24de49e91968f5f4": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "f23074d8176307c9": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "658ca7ca4c902380": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "3daeec2478dfae87": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "694274f885afd500": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "4b2318918849c445": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "a8c70ae198faeb8e": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "218cccaedc4abc21": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "0f0f0fd5153528c9": {
+   "type": "invencao",
+   "problem": "O resumo afirma que o artigo 'desperta curiosidade entre os fãs', fato que não está presente no título nem no trecho fornecido."
+  },
+  "a64aa1e7036cab04": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "c6f9385a0c46d1b6": {
+   "type": "nenhum",
+   "problem": ""
+  }
+ }
+}
