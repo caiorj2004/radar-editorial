@@ -237,6 +237,17 @@ class Llm(unittest.TestCase):
         with mock.patch.object(llm, "AMOSTRA", arq):
             self.assertEqual(llm.ordenar_pendentes(self.base), [antigas[2], nova, antigas[0], antigas[1]])
 
+    def test_prompt_novo_refaz_so_a_amostra(self):
+        self.classificar(return_value=resposta(item(0), item(1), item(2)))
+        ids = list(self.base)
+        arq = Path(self.tmp.name) / "amostra.jsonl"
+        arq.write_text("".join(json.dumps({"id": i, "split": s}) + "\n" for i, s in ((ids[0], "teste"), (ids[2], "ajuste"))),
+                       encoding="utf-8")
+        with mock.patch.object(llm, "AMOSTRA", arq):
+            self.assertEqual(llm.ordenar_pendentes(self.base), [])
+            with mock.patch.object(llm, "PROMPT", "classificacao-nova"):
+                self.assertEqual([n["id"] for n in llm.ordenar_pendentes(self.base)], [ids[2], ids[0]])
+
     def test_resposta_parcial_ou_invalida_fica_pendente(self):
         feitas, _ = self.classificar(return_value=resposta(
             item(0), item(0, tema="geral/agro"), item(1, tema="inventado"), item(99), item(2, local="Lisboa")))

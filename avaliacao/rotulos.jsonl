@@ -1,0 +1,180 @@
+{"id": "118492c043e8e0cf", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "checked": true, "at": "2026-12-16T23:29:42-03:00"}
+{"id": "0b0ff30b04a2d3dd", "theme": "Ciência de Dados & Estatística", "alsoTheme": null, "state": "Internacional", "checked": true, "at": "2026-12-16T23:29:42-03:00"}
+{"id": "0eadf44819cc562b", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "checked": true, "at": "2026-12-16T23:29:42-03:00"}
+{"id": "c480dd728dccd92d", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T16:57:09-03:00"}
+{"id": "3cb5afe978092bea", "theme": "saude", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:18:23-03:00"}
+{"id": "87733cd60523cd8d", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T16:57:45-03:00"}
+{"id": "bb11e5c8c18281fe", "theme": "sociedade", "alsoTheme": null, "state": "SP", "at": "2026-12-16T17:17:47-03:00"}
+{"id": "8b6c8fec564a23cf", "theme": "clima", "alsoTheme": null, "state": "SP", "at": "2026-12-16T17:18:12-03:00"}
+{"id": "47f4b9212773ec44", "theme": "saude", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:18:24-03:00"}
+{"id": "de09c01f01e89876", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "checked": true, "at": "2026-12-16T23:29:42-03:00"}
+{"id": "f4738472dbcc1f3c", "theme": "clima", "alsoTheme": null, "state": "SP", "at": "2026-12-16T17:01:05-03:00"}
+{"id": "390121bad7d7c2fc", "theme": "saude", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:18:28-03:00"}
+{"id": "e6e7f8193e2dd880", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:01:26-03:00"}
+{"id": "f06fab9a01eb38a6", "theme": "agro", "alsoTheme": null, "state": "AM", "at": "2026-12-16T17:01:38-03:00"}
+{"id": "7d892c69a99a62d0", "theme": "sociedade", "alsoTheme": null, "state": "RJ", "at": "2026-12-16T17:17:53-03:00"}
+{"id": "84ca76b0f4e82ee5", "theme": "politica", "alsoTheme": null, "state": "DF", "at": "2026-12-16T17:02:24-03:00"}
+{"id": "bbafed1ee0da3d8a", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T17:03:13-03:00"}
+{"id": "2ad58ad98104a22f", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:04:35-03:00"}
+{"id": "090286e0f858c2c0", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:18:00-03:00"}
+{"id": "251c8f95ec25ff36", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T17:05:02-03:00"}
+{"id": "792e9c8e987cf28e", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "checked": true, "at": "2026-12-16T23:29:42-03:00"}
+{"id": "294d1826f3f491c6", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:27:07-03:00"}
+{"id": "e458297fa7391275", "theme": "politica", "alsoTheme": "clima", "state": "Nacional", "at": "2026-12-16T17:28:26-03:00"}
+{"id": "db9ccf37629c5cf6", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:28:37-03:00"}
+{"id": "cfc3bfbb646abcb5", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T17:28:47-03:00"}
+{"id": "c00b3fe60821e80f", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:29:15-03:00"}
+{"id": "1c99c5ca20f1fc3e", "theme": "politica", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:31:54-03:00"}
+{"id": "f335d13794f7fca1", "theme": "Computação & HPC", "alsoTheme": "IA & LLMs", "state": "Internacional", "at": "2026-12-16T17:35:10-03:00"}
+{"id": "9f122d757f99f6d7", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T17:38:14-03:00"}
+{"id": "3f1f044728162594", "theme": "economia", "alsoTheme": "tecnologia", "state": "Nacional", "at": "2026-12-16T17:38:44-03:00"}
+{"id": "98bbab70c828936e", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:38:50-03:00"}
+{"id": "12b66e28a635e450", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:38:55-03:00"}
+{"id": "98d9b79f058084e2", "theme": "economia", "alsoTheme": "politica", "state": "Nacional", "at": "2026-12-16T17:39:05-03:00"}
+{"id": "a08cd4d6db478ea5", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:55:31-03:00"}
+{"id": "786da01ae5008fee", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "checked": true, "at": "2026-12-16T23:29:42-03:00"}
+{"id": "852ebf881c52ecfd", "theme": "agro", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:55:47-03:00"}
+{"id": "a782c05ac60fa320", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T17:55:53-03:00"}
+{"id": "13d75d06de6ad5fe", "theme": "Computação & HPC", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T17:56:12-03:00"}
+{"id": "88948abd0f2a7974", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:56:26-03:00"}
+{"id": "057c553eb0b5c52a", "theme": "politica", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:56:36-03:00"}
+{"id": "ce46c2d828fc4865", "theme": "saude", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:56:45-03:00"}
+{"id": "8ef51294351c4c45", "theme": "sociedade", "alsoTheme": "cultura", "state": "Nacional", "at": "2026-12-16T17:58:07-03:00"}
+{"id": "216f1d6314753180", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T17:58:16-03:00"}
+{"id": "2d8487b3bb1ade76", "theme": "agro", "alsoTheme": "politica", "state": "Nacional", "at": "2026-12-16T17:58:45-03:00"}
+{"id": "2cb1ee2701f796ec", "theme": "Lançamentos & Atualizações", "alsoTheme": "Indústria", "state": "Internacional", "at": "2026-12-16T17:58:56-03:00"}
+{"id": "7c6969033a989b6f", "theme": "Mercado & Tendências", "alsoTheme": "IA & LLMs", "state": "Internacional", "at": "2026-12-16T18:01:55-03:00"}
+{"id": "c22cac0f420457dc", "theme": "Ciência de Dados & Estatística", "alsoTheme": "Computação & HPC", "state": "Internacional", "at": "2026-12-16T18:02:30-03:00"}
+{"id": "2dc7dc3aad282490", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:02:48-03:00"}
+{"id": "24de49e91968f5f4", "theme": "politica", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:02:56-03:00"}
+{"id": "f23074d8176307c9", "theme": "saude", "alsoTheme": "clima", "state": "PA", "at": "2026-12-16T18:07:31-03:00"}
+{"id": "b6304dbbc45a63a1", "theme": "Computação & HPC", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:07:51-03:00"}
+{"id": "658ca7ca4c902380", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:08:34-03:00"}
+{"id": "3daeec2478dfae87", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:08:51-03:00"}
+{"id": "694274f885afd500", "theme": "agro", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:08:57-03:00"}
+{"id": "4b2318918849c445", "theme": "agro", "alsoTheme": "politica", "state": "Nacional", "at": "2026-12-16T18:09:06-03:00"}
+{"id": "a8c70ae198faeb8e", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:09:59-03:00"}
+{"id": "218cccaedc4abc21", "theme": "eSports", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:10:37-03:00"}
+{"id": "0f0f0fd5153528c9", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:15:51-03:00"}
+{"id": "a64aa1e7036cab04", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:16:10-03:00"}
+{"id": "c6f9385a0c46d1b6", "theme": "politica", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:16:16-03:00"}
+{"id": "4ca99ff8969728ee", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:16:21-03:00"}
+{"id": "8473f75c43fa6fc7", "theme": "agro", "alsoTheme": null, "state": "SP", "at": "2026-12-16T18:16:36-03:00"}
+{"id": "731d784189c827bf", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:16:44-03:00"}
+{"id": "1fd7574ba500a30c", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:17:02-03:00"}
+{"id": "d17064d66ce65a3c", "theme": "politica", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:17:09-03:00"}
+{"id": "4794b9cff81c7be0", "theme": "economia", "alsoTheme": null, "state": "Nacional", "checked": true, "at": "2026-12-16T23:29:42-03:00"}
+{"id": "e8f87f06cda8c65f", "theme": "sociedade", "alsoTheme": null, "state": "RJ", "at": "2026-12-16T18:41:55-03:00"}
+{"id": "29de1881be6b5d60", "theme": "economia", "alsoTheme": "politica", "state": "Nacional", "at": "2026-12-16T18:42:07-03:00"}
+{"id": "b1f97efb054ad6e3", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:42:14-03:00"}
+{"id": "e64a99819b5dc87e", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:43:01-03:00"}
+{"id": "6da06a624316baeb", "theme": "seguranca", "alsoTheme": null, "state": "RJ", "at": "2026-12-16T18:43:51-03:00"}
+{"id": "34ad219f93f5b744", "theme": "politica", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:44:14-03:00"}
+{"id": "1524990a5bcaaf0e", "theme": "tecnologia", "alsoTheme": "sociedade", "state": "Nacional", "at": "2026-12-16T18:44:43-03:00"}
+{"id": "c14c74f78f45a81a", "theme": "seguranca", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:46:22-03:00"}
+{"id": "68d819e3a204e85a", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:46:47-03:00"}
+{"id": "18a0100be80d023f", "theme": "economia", "alsoTheme": "agro", "state": "Nacional", "at": "2026-12-16T18:47:10-03:00"}
+{"id": "9d44ebe10e5bb5ca", "theme": "IA & LLMs", "alsoTheme": "Ciência de Dados & Estatística", "state": "Internacional", "at": "2026-12-16T18:54:07-03:00"}
+{"id": "d152abc0ed2d4be9", "theme": "Indústria", "alsoTheme": "Lançamentos & Atualizações", "state": "Internacional", "at": "2026-12-16T18:57:51-03:00"}
+{"id": "b4fdd9a55fdc3e41", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:57:58-03:00"}
+{"id": "c11084ecf0ac81cf", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T18:58:03-03:00"}
+{"id": "807395b38e2f3fed", "theme": "Ciência de Dados & Estatística", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:58:20-03:00"}
+{"id": "3b44e28a4966b89a", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T18:58:33-03:00"}
+{"id": "d86db661b96c4a97", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:00:14-03:00"}
+{"id": "d919a57f7c93f46e", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:00:20-03:00"}
+{"id": "59a331656d8d8c6e", "theme": "saude", "alsoTheme": null, "state": "PE", "at": "2026-12-16T19:01:05-03:00"}
+{"id": "4d87b9f0cb5234a0", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:01:21-03:00"}
+{"id": "b74b68f30a31ddd0", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:01:31-03:00"}
+{"id": "ad662e4f99a17d23", "unknown": true, "at": "2026-12-16T19:01:59-03:00"}
+{"id": "0a413cb9495afe96", "theme": "clima", "alsoTheme": null, "state": "SP", "at": "2026-12-16T19:02:16-03:00"}
+{"id": "6b6d3cd739594c33", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:02:25-03:00"}
+{"id": "004adc97f959f6d2", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:02:30-03:00"}
+{"id": "ef2f1776f8215467", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:02:48-03:00"}
+{"id": "f5c1c30760e75a98", "theme": "clima", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:03:03-03:00"}
+{"id": "0a54463e60ae6479", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:03:42-03:00"}
+{"id": "2ba9270b885ef27a", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:03:55-03:00"}
+{"id": "ef63d4af0a7563ac", "theme": "Indústria", "alsoTheme": "Lançamentos & Atualizações", "state": "Internacional", "at": "2026-12-16T19:04:12-03:00"}
+{"id": "dd7e817668670f3a", "theme": "Computação & HPC", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:08:26-03:00"}
+{"id": "ab917dff0cc767ec", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:08:30-03:00"}
+{"id": "16353cf9218e615a", "theme": "IA & LLMs", "alsoTheme": "Ciência de Dados & Estatística", "state": "Internacional", "at": "2026-12-16T19:08:52-03:00"}
+{"id": "ea34c4e58cf8ce03", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:09:24-03:00"}
+{"id": "582adb8739025845", "theme": "economia", "alsoTheme": "tecnologia", "state": "Nacional", "at": "2026-12-16T19:09:55-03:00"}
+{"id": "22d44615eb2d8c2b", "theme": "Ciência de Dados & Estatística", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:10:33-03:00"}
+{"id": "440a842841473bb9", "theme": "educacao", "alsoTheme": "tecnologia", "state": "Nacional", "at": "2026-12-16T19:10:51-03:00"}
+{"id": "64544caff839e9c5", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:11:34-03:00"}
+{"id": "3fa5d01dd74710e1", "theme": "saude", "alsoTheme": null, "state": "SP", "at": "2026-12-16T19:12:07-03:00"}
+{"id": "9d817fa550b99e61", "theme": "Lançamentos & Atualizações", "alsoTheme": "Indústria", "state": "Internacional", "at": "2026-12-16T19:12:26-03:00"}
+{"id": "3c78b07402ecc455", "theme": "clima", "alsoTheme": "saude", "state": "PA", "at": "2026-12-16T19:14:45-03:00"}
+{"id": "8e021ad2072d7b7f", "theme": "Lançamentos & Atualizações", "alsoTheme": "Indústria", "state": "Internacional", "at": "2026-12-16T19:15:10-03:00"}
+{"id": "e7f08e2d3dd75b3b", "theme": "ciencia", "alsoTheme": "clima", "state": "SP", "at": "2026-12-16T19:15:46-03:00"}
+{"id": "4961ee548b67bc4c", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:15:57-03:00"}
+{"id": "d00ad59646b7ddb2", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:16:03-03:00"}
+{"id": "34e4c0b4c6554b22", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:16:12-03:00"}
+{"id": "1651d22764f826e4", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:21:20-03:00"}
+{"id": "06823678bbd728c6", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:21:28-03:00"}
+{"id": "56eeaff0347e2b02", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:21:36-03:00"}
+{"id": "4f4ab5aaf08d9a5c", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:21:49-03:00"}
+{"id": "0f340a40f49828a7", "theme": "Lançamentos & Atualizações", "alsoTheme": "Indústria", "state": "Internacional", "at": "2026-12-16T19:22:31-03:00"}
+{"id": "ab173ca984216cfd", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:22:41-03:00"}
+{"id": "a0d161a02ef35d69", "theme": "politica", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T19:22:51-03:00"}
+{"id": "add0cd5e27350db1", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T19:23:32-03:00"}
+{"id": "2275c91c3a1b92d2", "theme": "cultura", "alsoTheme": null, "state": "RJ", "at": "2026-12-16T21:36:12-03:00"}
+{"id": "3832c8353088a39a", "theme": "cultura", "alsoTheme": null, "state": "RJ", "at": "2026-12-16T21:37:39-03:00"}
+{"id": "c6adb2ba16f73041", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T21:37:48-03:00"}
+{"id": "e6339c011fe10daf", "theme": "Ciência de Dados & Estatística", "alsoTheme": "IA & LLMs", "state": "Internacional", "at": "2026-12-16T21:39:07-03:00"}
+{"id": "5954eb2a895025f1", "theme": "agro", "alsoTheme": null, "state": "BA", "at": "2026-12-16T21:49:02-03:00"}
+{"id": "0d17e68c8c56fb57", "theme": "politica", "alsoTheme": "agro", "state": "Nacional", "at": "2026-12-16T21:49:13-03:00"}
+{"id": "45dbc0920993daa3", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T21:49:19-03:00"}
+{"id": "9b404eea7d43a703", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T21:49:25-03:00"}
+{"id": "8885bcb8688f7828", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T21:49:34-03:00"}
+{"id": "cf5ec8e4197ff3be", "theme": "Indústria", "alsoTheme": "Lançamentos & Atualizações", "state": "Internacional", "at": "2026-12-16T21:49:51-03:00"}
+{"id": "4dcc8e7ca0d88d80", "theme": "clima", "alsoTheme": null, "state": "RS", "at": "2026-12-16T21:50:16-03:00"}
+{"id": "11b1b143deb3c4d6", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T21:52:58-03:00"}
+{"id": "547f4d8067aab8fc", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T21:53:06-03:00"}
+{"id": "b969574f75f93e8d", "theme": "saude", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T21:53:15-03:00"}
+{"id": "d0175017951474b6", "theme": "clima", "alsoTheme": null, "state": "RJ", "at": "2026-12-16T21:53:26-03:00"}
+{"id": "367725d97a1d80de", "theme": "esportes", "alsoTheme": null, "state": "RJ", "at": "2026-12-16T21:53:52-03:00"}
+{"id": "cc931490cb8b737b", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T21:54:03-03:00"}
+{"id": "ff9fc944a2027cfb", "theme": "saude", "alsoTheme": null, "state": "SP", "at": "2026-12-16T21:54:12-03:00"}
+{"id": "e614739d6b6fe0d0", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T21:59:47-03:00"}
+{"id": "4f8153a839f21290", "theme": "politica", "alsoTheme": "agro", "state": "Nacional", "at": "2026-12-16T22:01:23-03:00"}
+{"id": "c2b67de6eec0c6c8", "theme": "clima", "alsoTheme": null, "state": "SP", "at": "2026-12-16T22:02:20-03:00"}
+{"id": "e2ca384cc12b5c08", "theme": "clima", "alsoTheme": "ciencia", "state": "Nacional", "at": "2026-12-16T22:04:46-03:00"}
+{"id": "2d8a291c45a0844f", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:04:55-03:00"}
+{"id": "eabc8a455524abaa", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:05:08-03:00"}
+{"id": "01711490f473ecb6", "theme": "cultura", "alsoTheme": null, "state": "SP", "at": "2026-12-16T22:05:44-03:00"}
+{"id": "7058d3dc1e026f06", "theme": "clima", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:08:09-03:00"}
+{"id": "406c504d3fee7bbd", "theme": "sociedade", "alsoTheme": "educacao", "state": "Nacional", "at": "2026-12-16T22:08:46-03:00"}
+{"id": "9497b20f13dd7f60", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:09:06-03:00"}
+{"id": "d78ccd23c03de6a4", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:09:48-03:00"}
+{"id": "6a06b01745a03ea5", "theme": "Computação & HPC", "alsoTheme": "Matemática & Criptografia", "state": "Internacional", "at": "2026-12-16T22:10:10-03:00"}
+{"id": "5b4285870e045970", "theme": "cultura", "alsoTheme": "sociedade", "state": "RJ", "at": "2026-12-16T22:17:48-03:00"}
+{"id": "cda5dd476cdbb6b9", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:19:43-03:00"}
+{"id": "c8bead2fcc3394ee", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:21:24-03:00"}
+{"id": "c3724df1bb8c2683", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:21:31-03:00"}
+{"id": "89d92a4d00f839e2", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:21:36-03:00"}
+{"id": "48982bc97891d21e", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:21:55-03:00"}
+{"id": "1fbdc665758453bd", "theme": "sociedade", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:22:30-03:00"}
+{"id": "d7fd4281c1cf9b9d", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:23:14-03:00"}
+{"id": "445afcc50e21b6df", "theme": "tecnologia", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:23:50-03:00"}
+{"id": "bc83ee24d929bb8d", "theme": "seguranca", "alsoTheme": "sociedade", "state": "Nacional", "at": "2026-12-16T22:24:10-03:00"}
+{"id": "f9cf13ad1124bd24", "theme": "agro", "alsoTheme": null, "state": "SP", "at": "2026-12-16T22:24:25-03:00"}
+{"id": "a33fd0a3385e4d56", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:24:30-03:00"}
+{"id": "a0bb480824b95588", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:31:05-03:00"}
+{"id": "9be5c78c087a48f5", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:31:16-03:00"}
+{"id": "7b35e724712c12a4", "theme": "IA & LLMs", "alsoTheme": "Ciência de Dados & Estatística", "state": "Internacional", "at": "2026-12-16T22:31:34-03:00"}
+{"id": "c5fc3a4539753c85", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:31:55-03:00"}
+{"id": "06cb22ff74cfe68f", "theme": "Computação & HPC", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:32:55-03:00"}
+{"id": "dec050ca49555d34", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:33:00-03:00"}
+{"id": "fc1babee692865ce", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:33:07-03:00"}
+{"id": "1b501cb31c17f0c8", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:35:19-03:00"}
+{"id": "bac9912c24ba5e64", "theme": "economia", "alsoTheme": "tecnologia", "state": "Nacional", "at": "2026-12-16T22:35:31-03:00"}
+{"id": "f183299ef0ad1356", "theme": "economia", "alsoTheme": "IA & LLMs", "state": "Nacional", "at": "2026-12-16T22:35:49-03:00"}
+{"id": "7ccd5e08c5d3b889", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:35:58-03:00"}
+{"id": "51dfc546f43556e5", "theme": "educacao", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:36:04-03:00"}
+{"id": "14e048d025bdd881", "theme": "saude", "alsoTheme": null, "state": "MG", "at": "2026-12-16T22:36:55-03:00"}
+{"id": "e1a5703ca93db71e", "theme": "saude", "alsoTheme": "tecnologia", "state": "Nacional", "at": "2026-12-16T22:38:21-03:00"}
+{"id": "1d29e4876534ba6d", "theme": "IA & LLMs", "alsoTheme": "Ciência de Dados & Estatística", "state": "Internacional", "at": "2026-12-16T22:38:33-03:00"}
+{"id": "63031b2a695103e6", "theme": "sociedade", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:38:48-03:00"}
+{"id": "2d53aed7c81328b1", "theme": "clima", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:39:02-03:00"}
+{"id": "e401e58aff3c1be0", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:39:14-03:00"}
