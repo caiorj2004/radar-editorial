@@ -4,7 +4,7 @@ Compara as abordagens de classificação com os rótulos manuais.
   python avaliar.py           parte de ajuste: use à vontade para melhorar prompt e regras
   python avaliar.py --teste   parte de teste: só para o resultado final
 
-Grava avaliacao/resultados/<parte>.json e .md. Precisa de: pip install -r avaliacao/requirements.txt
+Grava avaliacao/resultados/<parte>-<prompt>.json e .md. Precisa de: pip install -r avaliacao/requirements.txt
 """
 
 import json
@@ -169,8 +169,9 @@ def main() -> None:
     except ModuleNotFoundError:
         sys.exit("Falta o scikit-learn. Rode: pip install -r avaliacao/requirements.txt")
     RESULTADOS.mkdir(parents=True, exist_ok=True)
-    (RESULTADOS / f"{parte}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-    (RESULTADOS / f"{parte}.md").write_text(relatorio(r), encoding="utf-8", newline="\n")
+    nome = f"{parte}-{r['prompt']}"  # um arquivo por prompt, para acompanhar a evolução
+    (RESULTADOS / f"{nome}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    (RESULTADOS / f"{nome}.md").write_text(relatorio(r), encoding="utf-8", newline="\n")
     print(relatorio(r))
 
 

@@ -2,6 +2,7 @@
 Classificação e resumo por LLM (Groq).
 
 - Processa em lotes o que ainda não passou pelo LLM ou passou com uma lista de temas antiga.
+  Prompt novo só refaz a amostra de avaliação, para ser medido sem gastar a cota com todo o histórico.
   Primeiro a amostra de avaliação, depois as demais, das mais novas para as mais antigas.
 - O resultado fica em n["llm"], com modelo e prompt usados. O tema original (fonte ou palavras-chave)
   continua guardado, para as abordagens poderem ser comparadas depois.
@@ -14,7 +15,7 @@ import os
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import fontes, taxonomia
@@ -25,10 +26,11 @@ AMOSTRA = RAIZ / "avaliacao" / "amostra.jsonl"
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELO = "openai/gpt-oss-120b"
-PROMPT = "classificacao-v3"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
+PROMPT = "classificacao-v4"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
 
 # Plano gratuito da Groq (dez/2026): 100 chamadas por dia e 8 mil tokens por minuto.
-# São 8 coletas por dia, então 10 chamadas por coleta cabem com folga.
+# O número de coletas por dia varia, então o limite é contado nas últimas 24 horas, com folga para testes.
+CHAMADAS_POR_DIA = 85
 POR_LOTE = 10
 LOTES_POR_EXECUCAO = 10
 TOKENS_POR_MINUTO = 7000
@@ -154,17 +156,35 @@ def _registrar(registro: Path, dados: dict) -> None:
         arq.write(json.dumps(dados, ensure_ascii=False) + "\n")
 
 
-def pendente(n: dict) -> bool:
-    return n.get("llm", {}).get("taxonomy") != taxonomia.VERSAO
+def ler_amostra() -> dict:
+    """{id: parte} da amostra de avaliação."""
+    if not AMOSTRA.exists():
+        return {}
+    linhas = (json.loads(linha) for linha in AMOSTRA.read_text(encoding="utf-8").splitlines() if linha.strip())
+    return {n["id"]: n.get("split") for n in linhas}
+
+
+def pendente(n: dict, amostra: dict) -> bool:
+    """Prompt novo só refaz a amostra, para ser medido. Lista de temas nova refaz tudo."""
+    feito = n.get("llm", {})
+    return feito.get("taxonomy") != taxonomia.VERSAO or (n["id"] in amostra and feito.get("prompt") != PROMPT)
 
 
 def ordenar_pendentes(base: dict) -> list[dict]:
-    """Amostra primeiro, depois as nunca classificadas, depois as de lista antiga; em cada grupo, as mais novas antes."""
-    da_amostra = set()
-    if AMOSTRA.exists():
-        da_amostra = {json.loads(linha)["id"] for linha in AMOSTRA.read_text(encoding="utf-8").splitlines() if linha.strip()}
-    novas_antes = sorted((n for n in base.values() if pendente(n)), key=lambda n: n["publishedAt"], reverse=True)
-    return sorted(novas_antes, key=lambda n: (n["id"] not in da_amostra, "llm" in n))
+    """Amostra primeiro (ajuste, depois teste), depois as nunca classificadas, depois as de lista antiga; em cada grupo, as mais novas antes."""
+    amostra = ler_amostra()
+    ordem = {"ajuste": 0, "teste": 1}
+    novas_antes = sorted((n for n in base.values() if pendente(n, amostra)), key=lambda n: n["publishedAt"], reverse=True)
+    return sorted(novas_antes, key=lambda n: (n["id"] not in amostra, ordem.get(amostra.get(n["id"]), 2), "llm" in n))
+
+
+def lotes_disponiveis(registro: Path, agora: datetime) -> int:
+    """Quantas chamadas ainda cabem nesta execução, pelo que foi registrado nas últimas 24 horas."""
+    if not registro.exists():
+        return LOTES_POR_EXECUCAO
+    linhas = (json.loads(linha) for linha in registro.read_text(encoding="utf-8").splitlines() if linha.strip())
+    recentes = sum(agora - datetime.fromisoformat(c["at"]) < timedelta(days=1) for c in linhas)
+    return max(0, min(LOTES_POR_EXECUCAO, CHAMADAS_POR_DIA - recentes))
 
 
 def classificar(base: dict, agora: datetime, salvar=lambda: None, registro: Path = REGISTRO) -> int:
@@ -173,7 +193,7 @@ def classificar(base: dict, agora: datetime, salvar=lambda: None, registro: Path
     if not chave:
         print("LLM: sem GROQ_API_KEY, etapa pulada.")
         return 0
-    pendentes = ordenar_pendentes(base)[:POR_LOTE * LOTES_POR_EXECUCAO]
+    pendentes = ordenar_pendentes(base)[:POR_LOTE * lotes_disponiveis(registro, agora)]
     total = 0
     for inicio in range(0, len(pendentes), POR_LOTE):
         lote = pendentes[inicio:inicio + POR_LOTE]
@@ -199,6 +219,6 @@ def classificar(base: dict, agora: datetime, salvar=lambda: None, registro: Path
         salvar()
         if inicio + POR_LOTE < len(pendentes):
             time.sleep(60 * (uso.get("total_tokens") or 0) / TOKENS_POR_MINUTO)
-    restantes = sum(pendente(n) for n in base.values())
+    restantes = len(ordenar_pendentes(base))
     print(f"LLM: {total} notícias classificadas, {restantes} pendentes.")
     return total
