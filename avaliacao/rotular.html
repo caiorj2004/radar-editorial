@@ -28,6 +28,7 @@
   button:disabled { opacity:.45; cursor:default; }
   .rodape { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0; }
   .rodape .salvar { margin-left:auto; min-width:160px; font-weight:600; }
+  #aviso { color:var(--ambar); font-weight:600; }
   #erro { color:#dc2626; font-weight:600; }
   details { font-size:14px; } summary { cursor:pointer; font-weight:600; }
   #guia div { margin:4px 0; }
@@ -46,6 +47,7 @@
   <div class="grupo"><button id="modo" type="button" aria-pressed="false">Marcar também aceito</button></div>
   <h2>Local</h2>
   <div class="grupo" id="locais"></div>
+  <p id="aviso"></p>
   <p id="erro" role="alert"></p>
   <div class="rodape">
     <button id="voltar" type="button">← Voltar</button>
@@ -104,7 +106,8 @@
   function pintarRever() {
     const usados = dados.temas.flatMap(s => s.temas)
       .map(x => [x, Object.values(dados.rotulos).filter(r => r.theme === x.tema).length]).filter(([, q]) => q);
-    $('rever').replaceChildren(new Option('Rever um tema…', ''), ...usados.map(([x, q]) => new Option(`${x.rotulo} (${q})`, x.tema)));
+    const suspeitos = Object.keys(dados.conferir).length;
+    $('rever').replaceChildren(new Option('Rever um tema…', ''), ...(suspeitos ? [new Option(`Conferir com o guia (${suspeitos})`, '#guia')] : []), ...usados.map(([x, q]) => new Option(`${x.rotulo} (${q})`, x.tema)));
   }
 
   function mostrar(i) {
@@ -117,6 +120,8 @@
     $('trecho').textContent = n.summary || '(sem trecho: decida pelo título)';
     $('link').href = n.url;
     $('erro').textContent = '';
+    $('aviso').textContent = fila.length && dados.conferir[n.id]
+      ? dados.conferir[n.id].map(a => `Pelo guia, o ${a.campo} poderia ser ${nomeDe(a.sugestao)}.`).join(' ') + ' Troque, ou salve como está para confirmar.' : '';
     pintar();
     scrollTo(0, 0);
   }
@@ -129,6 +134,7 @@
       const r = await fetch('/rotulo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...rotulo }) });
       if (!r.ok) throw new Error((await r.json()).error);
       dados.rotulos[id] = rotulo;
+      if (rotulo.checked) delete dados.conferir[id];
       if (fila.length) {
         fila.shift();
         mostrar(fila.length ? fila[0] : Math.max(proximaPendente(0), 0));
@@ -142,8 +148,10 @@
       salvando = false;
     }
   }
+  const nomeDe = t => dados.temas.flatMap(s => s.temas).find(x => x.tema === t)?.rotulo || t;
   const salvarAtual = () => atual.theme && atual.state &&
-    salvar({ theme: atual.theme, alsoTheme: atual.alsoTheme || null, state: atual.state });
+    salvar({ theme: atual.theme, alsoTheme: atual.alsoTheme || null, state: atual.state,
+             ...(atual.checked || (fila.length && dados.conferir[dados.noticias[pos].id]) ? { checked: true } : {}) });
 
   function botao(texto, dado, valor, dica) {
     const b = document.createElement('button');
@@ -186,7 +194,8 @@
   $('modo').onclick = () => { modoTambem = !modoTambem; pintar(); };
   $('voltar').onclick = () => { fila = []; if (pos > 0) mostrar(pos - 1); };
   $('rever').onchange = () => {
-    fila = dados.noticias.map((_, i) => i).filter(i => rotuloDe(i)?.theme === $('rever').value);
+    const alvo = $('rever').value;
+    fila = dados.noticias.map((_, i) => i).filter(i => alvo === '#guia' ? dados.conferir[dados.noticias[i].id] : rotuloDe(i)?.theme === alvo);
     if (fila.length) mostrar(fila[0]);
   };
   $('pendente').onclick = () => { fila = []; const p = proximaPendente(pos + 1); if (p >= 0) mostrar(p); };

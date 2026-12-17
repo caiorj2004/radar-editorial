@@ -13,7 +13,7 @@ from unittest import mock
 from radar import classificacao as cl
 import avaliar
 import rotular
-from radar import amostra, coleta, fontes, historico, llm, metricas, supervisionado, taxonomia
+from radar import amostra, coleta, conferencia, fontes, historico, llm, metricas, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -327,6 +327,18 @@ class Rotulagem(unittest.TestCase):
             lida = historico.carregar(Path(tmp) / "h")[n["id"]]
             self.assertEqual((lida["theme"], lida["llm"]["theme"]), ("Lançamentos & Atualizações", "eSports"))
 
+    def test_conferencia_usa_so_o_guia(self):
+        def avisos(titulo, tema, local="Internacional", fonte="Nintendo Life", **extra):
+            r = {"theme": tema, "state": local, **extra}
+            return [a["sugestao"] for a in conferencia.conferir({"title": titulo, "source": fonte}, r)]
+        lanc = "Lançamentos & Atualizações"
+        self.assertEqual(avisos("Pragmata Hits Another Sales Milestone", lanc), ["Indústria"])
+        self.assertEqual(avisos("Pragmata Hits Another Sales Milestone", lanc, checked=True), [])
+        self.assertEqual(avisos("Review: Novo jogo", lanc), [])
+        self.assertEqual(avisos("Review: Novo jogo", lanc, "Nacional"), ["Internacional"])
+        self.assertEqual(avisos("Influenciadora é condenada por furtos", "sociedade", fonte="G1 Cultura"), ["seguranca"])
+        self.assertEqual(conferencia.conferir({"title": "x", "source": "y"}, {"unknown": True}), [])
+
     def test_pagina_nao_revela_palpites(self):
         dados = rotular.dados_da_pagina()
         self.assertTrue(dados["noticias"])
@@ -380,6 +392,18 @@ class Avaliacao(unittest.TestCase):
             avaliar.avaliar("ajuste", {n["id"]: n}, amostra_, {})
         with self.assertRaisesRegex(ValueError, "não passaram pelo LLM"):
             avaliar.avaliar("ajuste", {n["id"]: n}, amostra_, {n["id"]: {"theme": "agro", "state": "MT"}})
+
+    @unittest.skipUnless(importlib.util.find_spec("sklearn"), "precisa de scikit-learn")
+    def test_parte_de_ajuste_nao_e_medida_com_o_proprio_rotulo(self):
+        # Rótulos sorteados e textos sem relação com eles: só acerta tudo quem viu a resposta.
+        base = {}
+        for i in range(40):
+            n = noticia(f"palavra{i} termo{i} nome{i}", f"https://a.com/{i}", tema_por=cl.VERSAO)
+            base[n["id"]] = n
+        amostra_ = [{**n, "split": "ajuste"} for n in base.values()]
+        rotulos = {k: {"theme": ("agro", "saude")[(i * 7 % 11) % 2]} for i, k in enumerate(base)}
+        previstos = supervisionado.prever(list(base.values()), base, amostra_, rotulos)
+        self.assertLess(metricas.acuracia([r["theme"] for r in rotulos.values()], previstos), 0.8)
 
     @unittest.skipUnless(importlib.util.find_spec("sklearn"), "precisa de scikit-learn")
     def test_avaliacao_completa(self):
