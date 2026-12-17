@@ -33,6 +33,12 @@ python avaliar.py           # parte de ajuste, para melhorar prompt e regras
 python avaliar.py --teste   # parte de teste, só para o resultado final
 ```
 
+### Portão de qualidade
+
+Toda PR roda `avaliar_prompt.py` (workflow **Avaliação do LLM**). Se mudou o prompt, o modelo ou a lista de temas, o LLM classifica de novo as 60 notícias da parte de ajuste, e a PR é reprovada se a qualidade cair além do limite em relação à `main`. Se nada disso mudou, usa as previsões guardadas em `avaliacao/previsoes.json`, sem gastar cota.
+
+Ao aceitar um prompt novo, baixe o artefato `previsoes` da execução e atualize esse arquivo na mesma PR.
+
 O modelo supervisionado treina com notícias fora da amostra, usando o tema dado pela fonte, e com os rótulos manuais da parte de ajuste. Nenhuma notícia da parte de teste entra no treino. O relatório lista os temas com poucos exemplos de treino: o histórico ainda é curto.
 
 ## Como funciona

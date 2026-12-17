@@ -12,6 +12,7 @@ from unittest import mock
 
 from radar import classificacao as cl
 import avaliar
+import avaliar_prompt
 import rotular
 from radar import amostra, coleta, conferencia, fontes, historico, llm, metricas, supervisionado, taxonomia
 
@@ -446,6 +447,57 @@ class Avaliacao(unittest.TestCase):
         texto = avaliar.relatorio(r)
         self.assertIn("sem diferença clara", texto)
         self.assertIn("treinou com 30 notícias", texto)
+
+
+class Portao(unittest.TestCase):
+    def setUp(self):
+        self.noticias = [{"id": str(i), "title": f"T{i}", "summary": "x", "source": "G1 Agro"} for i in range(20)]
+        self.rotulos = {n["id"]: {"theme": "agro" if i % 2 else "saude", "state": "SP"} for i, n in enumerate(self.noticias)}
+
+    def previsoes(self, erros_tema=0, erros_local=0, digital="a"):
+        itens = {i: {"theme": "cultura" if k < erros_tema else r["theme"], "state": "RJ" if k < erros_local else "SP"}
+                 for k, (i, r) in enumerate(self.rotulos.items())}
+        return {"fingerprint": digital, "model": "m", "prompt": "p", "tokensPerItem": 1, "items": itens}
+
+    def aprovado(self, atual, base):
+        return avaliar_prompt.relatorio(atual, base, self.rotulos, self.noticias)
+
+    def test_barra_so_quedas_alem_do_limite(self):
+        base = self.previsoes()
+        self.assertTrue(self.aprovado(self.previsoes(digital="b"), base)[1])
+        self.assertTrue(self.aprovado(self.previsoes(erros_local=1, digital="b"), base)[1])  # queda de 0,05
+        self.assertFalse(self.aprovado(self.previsoes(erros_local=2, digital="b"), base)[1])  # queda de 0,10
+        texto, ok = self.aprovado(self.previsoes(erros_tema=4, digital="b"), base)
+        self.assertFalse(ok)
+        self.assertIn("passou a errar (4)", texto)
+        self.assertTrue(self.aprovado(base, self.previsoes(erros_tema=4, digital="b"))[1])  # melhorar sempre passa
+        self.assertTrue(self.aprovado(base, None)[1])
+
+    def test_impressao_digital_muda_com_prompt_e_modelo(self):
+        antes = avaliar_prompt.impressao_digital(self.noticias)
+        self.assertEqual(antes, avaliar_prompt.impressao_digital(self.noticias))
+        with mock.patch.object(llm, "MODELO", "outro"):
+            self.assertNotEqual(antes, avaliar_prompt.impressao_digital(self.noticias))
+        with mock.patch.object(llm, "montar_prompt", return_value="outro prompt"):
+            self.assertNotEqual(antes, avaliar_prompt.impressao_digital(self.noticias))
+
+    def test_prever_refaz_o_que_faltou_e_nao_aceita_incompleto(self):
+        def responder(pedido, _):
+            pedidas = json.loads(pedido["messages"][1]["content"])
+            return resposta(*(item(n["n"]) for n in pedidas[:ate]))
+        com_chave = mock.patch.object(llm, "ler_chave", return_value="x")
+        for ate, completa in ((8, True), (2, False)):  # de 10 por lote: 8 fecha na segunda volta, 2 não
+            with com_chave, mock.patch.object(llm, "chamar", side_effect=responder):
+                if completa:
+                    p = avaliar_prompt.prever(self.noticias)
+                    self.assertEqual(len(p["items"]), 20)
+                    self.assertEqual(p["fingerprint"], avaliar_prompt.impressao_digital(self.noticias))
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "sem resposta"):
+                        avaliar_prompt.prever(self.noticias)
+        with com_chave, mock.patch.object(llm, "chamar", side_effect=llm.LimiteAtingido("cota")):
+            with self.assertRaisesRegex(RuntimeError, "não concluída"):
+                avaliar_prompt.prever(self.noticias)
 
 
 if __name__ == "__main__":
