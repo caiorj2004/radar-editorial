@@ -10,6 +10,7 @@ import json
 import math
 import random
 import re
+import time
 
 from . import llm
 
@@ -18,6 +19,7 @@ PROMPT = "juiz-resumo-v1"
 TIPOS = ["nenhum", "invencao", "distorcao", "certeza"]
 POR_LOTE = 5  # lotes pequenos: o juiz precisa comparar com atenção
 PARA_CONFERIR = 30
+PAUSA = 35  # segundos entre lotes, para caber em 8 mil tokens por minuto
 
 
 def montar_pedido(lote: list[dict]) -> dict:
@@ -47,6 +49,8 @@ def julgar(resumos: list[dict], chave: str) -> dict:
         faltam = [x for x in resumos if x["id"] not in decisoes]
         for i in range(0, len(faltam), POR_LOTE):
             lote = faltam[i:i + POR_LOTE]
+            if tokens:
+                time.sleep(PAUSA)
             try:
                 resposta = llm.chamar(montar_pedido(lote), chave)
                 tokens += (resposta.get("usage") or {}).get("total_tokens") or 0

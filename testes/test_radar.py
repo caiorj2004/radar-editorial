@@ -521,7 +521,7 @@ class Fidelidade(unittest.TestCase):
             pedidos = json.loads(pedido["messages"][1]["content"])
             itens = [{"n": p["n"], "problema": "", "tipo": "nenhum"} for p in pedidos[:3]]
             return {"choices": [{"message": {"content": json.dumps({"itens": itens})}}], "usage": {"total_tokens": 7}}
-        with mock.patch.object(llm, "chamar", side_effect=responder):
+        with mock.patch.object(llm, "chamar", side_effect=responder), mock.patch.object(juiz.time, "sleep"):
             r = juiz.julgar(resumos, "x")
         self.assertEqual((len(r["items"]), r["tokens"]), (5, 14))
 
