@@ -14,7 +14,7 @@ concurrency:
 jobs:
   avaliar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +30,9 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - name: Fidelidade dos resumos
-        run: python avaliar_resumos.py
+        run: |
+          python avaliar_resumos.py
+          python testar_juiz.py
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - if: always()
@@ -40,4 +42,5 @@ jobs:
           path: |
             avaliacao/previsoes.json
             avaliacao/juiz.json
+            avaliacao/teste_juiz.json
           if-no-files-found: ignore

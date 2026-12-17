@@ -7,8 +7,10 @@ Ele também erra: por isso uma parte das decisões é conferida à mão (conferi
 
 import hashlib
 import json
+import math
 import random
 import re
+import time
 
 from . import llm
 
@@ -17,6 +19,7 @@ PROMPT = "juiz-resumo-v1"
 TIPOS = ["nenhum", "invencao", "distorcao", "certeza"]
 POR_LOTE = 5  # lotes pequenos: o juiz precisa comparar com atenção
 PARA_CONFERIR = 30
+PAUSA = 35  # segundos entre lotes, para caber em 8 mil tokens por minuto
 
 
 def montar_pedido(lote: list[dict]) -> dict:
@@ -46,6 +49,8 @@ def julgar(resumos: list[dict], chave: str) -> dict:
         faltam = [x for x in resumos if x["id"] not in decisoes]
         for i in range(0, len(faltam), POR_LOTE):
             lote = faltam[i:i + POR_LOTE]
+            if tokens:
+                time.sleep(PAUSA)
             try:
                 resposta = llm.chamar(montar_pedido(lote), chave)
                 tokens += (resposta.get("usage") or {}).get("total_tokens") or 0
@@ -100,6 +105,20 @@ def sortear_para_conferir(decisoes: dict) -> list[str]:
     return escolhidos
 
 
+def teto(erros: int, vistos: int, total: int) -> float:
+    """Maior taxa de erro, no total, compatível com ter visto só esses erros (95%, binomial exata)."""
+    if vistos >= total:
+        return erros / total if total else 0.0
+    if not vistos:
+        return 1.0
+    baixo, alto = erros / vistos, 1.0
+    for _ in range(50):
+        p = (baixo + alto) / 2
+        chance = sum(math.comb(vistos, k) * p**k * (1 - p) ** (vistos - k) for k in range(erros + 1))
+        baixo, alto = (p, alto) if chance > 0.05 else (baixo, p)
+    return baixo
+
+
 def comparar(decisoes: dict, humano: dict) -> dict:
     """Acerto do juiz contra a conferência manual. humano: {id: True se o resumo é fiel}."""
     conta = {"certo_infiel": 0, "alarme_falso": 0, "deixou_passar": 0, "certo_fiel": 0}
@@ -116,4 +135,6 @@ def comparar(decisoes: dict, humano: dict) -> dict:
     else:
         infieis = ((apontados * conta["certo_infiel"] / conferidos_ap if conferidos_ap else 0)
                    + ((len(decisoes) - apontados) * conta["deixou_passar"] / conferidos_ok if conferidos_ok else 0)) / len(decisoes)
-    return {**conta, "taxa_infieis": infieis}
+    maximo = (apontados * teto(conta["certo_infiel"], conferidos_ap, apontados)
+              + (len(decisoes) - apontados) * teto(conta["deixou_passar"], conferidos_ok, len(decisoes) - apontados)) / len(decisoes)
+    return {**conta, "taxa_infieis": infieis, "taxa_maxima": maximo}

@@ -16,6 +16,7 @@ import avaliar_prompt
 import avaliar_resumos
 import conferir_resumos
 import rotular
+import testar_juiz
 from radar import amostra, coleta, conferencia, fontes, historico, juiz, llm, metricas, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
@@ -520,7 +521,7 @@ class Fidelidade(unittest.TestCase):
             pedidos = json.loads(pedido["messages"][1]["content"])
             itens = [{"n": p["n"], "problema": "", "tipo": "nenhum"} for p in pedidos[:3]]
             return {"choices": [{"message": {"content": json.dumps({"itens": itens})}}], "usage": {"total_tokens": 7}}
-        with mock.patch.object(llm, "chamar", side_effect=responder):
+        with mock.patch.object(llm, "chamar", side_effect=responder), mock.patch.object(juiz.time, "sleep"):
             r = juiz.julgar(resumos, "x")
         self.assertEqual((len(r["items"]), r["tokens"]), (5, 14))
 
@@ -533,6 +534,18 @@ class Fidelidade(unittest.TestCase):
         self.assertEqual((c["certo_infiel"], c["alarme_falso"], c["deixou_passar"]), (2, 2, 0))
         self.assertAlmostEqual(c["taxa_infieis"], 2 / 104)
         self.assertIsNone(juiz.comparar(decisoes, {"0": False})["taxa_infieis"])
+        self.assertAlmostEqual(juiz.teto(0, 25, 46), 1 - 0.05 ** (1 / 25), places=6)  # zero erros em 25 não prova zero
+        self.assertEqual(juiz.teto(1, 5, 5), 0.2)  # viu todos: não há incerteza
+
+    def test_erros_plantados(self):
+        resumos = [{"id": str(i), "title": "t", "excerpt": "e", "summary": f"vendeu {i} milhões"} for i in range(3)]
+        erros = [{"id": "0", "kind": "número", "right": "0 milhões", "wrong": "9 milhões", "version": avaliar_resumos.versao("vendeu 0 milhões")},
+                 {"id": "1", "kind": "número", "right": "1 milhões", "wrong": "8 milhões", "version": "outra"}]
+        trocados, usados = testar_juiz.plantar(resumos, erros)
+        self.assertEqual([x["summary"] for x in trocados], ["vendeu 9 milhões", "vendeu 1 milhões", "vendeu 2 milhões"])
+        self.assertEqual(usados, erros[:1])
+        decisoes = {"0": {"type": "distorcao"}, "1": {"type": "invencao"}, "2": {"type": "nenhum"}}
+        self.assertIn("**1 de 1** erros. Dos 2 resumos sem alteração, apontou 1.", testar_juiz.relatorio(decisoes, usados))
 
     def test_conferencia_perde_validade_se_o_resumo_muda(self):
         resumos = [{"id": "a", "title": "t", "excerpt": "e", "summary": "um"}]
