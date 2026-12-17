@@ -50,7 +50,10 @@ def relatorio(resumos: list[dict], julgado: dict, humano: dict) -> str:
         if len(humano) < MINIMO_CONFERIDOS:
             L += [f"Faltam conferências para estimar a taxa real (mínimo de {MINIMO_CONFERIDOS})."]
         elif c["taxa_infieis"] is not None:
-            L += [f"Estimativa corrigida de resumos infiéis: **{100 * c['taxa_infieis']:.0f}%**."]
+            L += [f"Estimativa corrigida de resumos infiéis: **{100 * c['taxa_infieis']:.0f}%**, "
+                  f"podendo chegar a {100 * c['taxa_maxima']:.0f}% (95%)."]
+        if not c["certo_infiel"] + c["deixou_passar"]:
+            L += ["Nenhum erro real na conferência: ainda não dá para saber se o juiz pegaria um."]
     else:
         L += ["O juiz ainda não foi validado com conferência manual: trate esse número como provisório."]
     codigo = [(x, a) for x in resumos if (a := juiz.verificar(x))]

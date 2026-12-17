@@ -533,6 +533,8 @@ class Fidelidade(unittest.TestCase):
         self.assertEqual((c["certo_infiel"], c["alarme_falso"], c["deixou_passar"]), (2, 2, 0))
         self.assertAlmostEqual(c["taxa_infieis"], 2 / 104)
         self.assertIsNone(juiz.comparar(decisoes, {"0": False})["taxa_infieis"])
+        self.assertAlmostEqual(juiz.teto(0, 25, 46), 1 - 0.05 ** (1 / 25), places=6)  # zero erros em 25 não prova zero
+        self.assertEqual(juiz.teto(1, 5, 5), 0.2)  # viu todos: não há incerteza
 
     def test_conferencia_perde_validade_se_o_resumo_muda(self):
         resumos = [{"id": "a", "title": "t", "excerpt": "e", "summary": "um"}]
