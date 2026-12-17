@@ -13,8 +13,10 @@ from unittest import mock
 from radar import classificacao as cl
 import avaliar
 import avaliar_prompt
+import avaliar_resumos
+import conferir_resumos
 import rotular
-from radar import amostra, coleta, conferencia, fontes, historico, llm, metricas, supervisionado, taxonomia
+from radar import amostra, coleta, conferencia, fontes, historico, juiz, llm, metricas, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -498,6 +500,48 @@ class Portao(unittest.TestCase):
         with com_chave, mock.patch.object(llm, "chamar", side_effect=llm.LimiteAtingido("cota")):
             with self.assertRaisesRegex(RuntimeError, "não concluída"):
                 avaliar_prompt.prever(self.noticias)
+
+
+class Fidelidade(unittest.TestCase):
+    def test_checagens_por_codigo(self):
+        x = {"title": "Jogo vende 28m", "excerpt": "O estúdio disse nesta terça que o jogo vendeu 28 milhões de cópias em todo o mundo até agora."}
+        self.assertEqual(juiz.verificar({**x, "summary": "Vendas chegam a 28 milhões."}), [])
+        self.assertIn("30", juiz.verificar({**x, "summary": "Vendas chegam a 30 milhões."})[0])
+        self.assertIn("copiadas", juiz.verificar({**x, "summary": x["excerpt"]})[0])
+        self.assertIn("45", juiz.verificar({**x, "summary": "palavra " * 46})[0])
+        self.assertEqual(juiz.maior_copia("a b x c d e", "a b c d e"), 3)
+
+    def test_juiz_refaz_o_que_faltou(self):
+        resumos = [{"id": str(i), "title": "t", "excerpt": "e", "summary": "s"} for i in range(5)]
+
+        def responder(pedido, _):
+            pedidos = json.loads(pedido["messages"][1]["content"])
+            itens = [{"n": p["n"], "problema": "", "tipo": "nenhum"} for p in pedidos[:3]]
+            return {"choices": [{"message": {"content": json.dumps({"itens": itens})}}], "usage": {"total_tokens": 7}}
+        with mock.patch.object(llm, "chamar", side_effect=responder):
+            r = juiz.julgar(resumos, "x")
+        self.assertEqual((len(r["items"]), r["tokens"]), (5, 14))
+
+    def test_sorteio_mistura_e_comparacao_corrige_a_proporcao(self):
+        decisoes = {str(i): {"type": "invencao" if i < 4 else "nenhum", "problem": ""} for i in range(104)}
+        escolhidos = juiz.sortear_para_conferir(decisoes)
+        self.assertEqual((len(escolhidos), sum(int(i) < 4 for i in escolhidos)), (30, 4))
+        # Dos 4 apontados, 2 têm erro mesmo; dos 26 aprovados, nenhum.
+        c = juiz.comparar(decisoes, {i: i not in ("0", "1") for i in escolhidos})
+        self.assertEqual((c["certo_infiel"], c["alarme_falso"], c["deixou_passar"]), (2, 2, 0))
+        self.assertAlmostEqual(c["taxa_infieis"], 2 / 104)
+        self.assertIsNone(juiz.comparar(decisoes, {"0": False})["taxa_infieis"])
+
+    def test_conferencia_perde_validade_se_o_resumo_muda(self):
+        resumos = [{"id": "a", "title": "t", "excerpt": "e", "summary": "um"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            arq = Path(tmp) / "r.jsonl"
+            conferir_resumos.gravar({"id": "a", "faithful": False, "note": "x"}, resumos, arq)
+            with self.assertRaises(ValueError):
+                conferir_resumos.gravar({"id": "b", "faithful": True}, resumos, arq)
+            with mock.patch.object(avaliar_resumos, "REVISADOS", arq):
+                self.assertEqual(avaliar_resumos.conferidos(resumos, {"a": {}}), {"a": False})
+                self.assertEqual(avaliar_resumos.conferidos([{**resumos[0], "summary": "dois"}], {"a": {}}), {})
 
 
 if __name__ == "__main__":

@@ -29,9 +29,15 @@ jobs:
         run: python avaliar_prompt.py --base "$RUNNER_TEMP/base.json"
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - name: Fidelidade dos resumos
+        run: python avaliar_resumos.py
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: previsoes
-          path: avaliacao/previsoes.json
+          path: |
+            avaliacao/previsoes.json
+            avaliacao/juiz.json
           if-no-files-found: ignore
