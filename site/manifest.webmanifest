@@ -1,0 +1,18 @@
+{
+  "name": "Radar Editorial",
+  "short_name": "Radar",
+  "description": "Notícias do Brasil, de Dados & IA e de Games, classificadas e resumidas por IA, com link para a fonte.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "categories": ["news"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-recortavel-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -108,9 +108,12 @@ def salvar(pasta: Path, historico: dict) -> None:
 def para_o_painel(n: dict) -> dict:
     """O que o painel mostra: o resultado do LLM, quando existe; senão, a classificação original."""
     llm = n.get("llm")
-    if not llm:
-        return n
     visivel = {k: v for k, v in n.items() if k != "llm"}
+    # O painel é público: mostra título, resumo próprio e link. O trecho da fonte fica só no histórico, para a IA.
+    if n["source"] != "Hacker News":  # ali o texto é nosso: só a contagem de pontos
+        visivel["summary"] = ""
+    if not llm:
+        return visivel
     visivel.update(
         theme=llm["theme"], section=SECAO_DO_TEMA[llm["theme"]], state=llm["state"],
         country="Global" if llm["state"] == "Internacional" else "Brasil",

@@ -2,6 +2,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -17,7 +18,7 @@ import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import amostra, coleta, conferencia, fontes, historico, juiz, llm, metricas, supervisionado, taxonomia
+from radar import amostra, coleta, conferencia, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -125,6 +126,20 @@ class Historico(unittest.TestCase):
             self.assertEqual(historico.carregar(pasta), base)
             dados = historico.publicar(pasta / "n.json", base, [], AGORA)
             self.assertEqual([i["title"] for i in dados["items"]], ["Nova"])
+
+
+class Painel(unittest.TestCase):
+    def test_arquivos_do_aplicativo_existem_e_nada_vem_de_fora(self):
+        site = coleta.RAIZ / "site"
+        html = (site / "index.html").read_text(encoding="utf-8")
+        locais = re.findall(r'(?:src|href)="((?!https?:|#)[^"$]+)"', html)
+        manifesto = json.loads((site / "manifest.webmanifest").read_text(encoding="utf-8"))
+        locais += [i["src"] for i in manifesto["icons"]]
+        essenciais = re.search(r"ESSENCIAIS = (\[.*?\])", (site / "sw.js").read_text(encoding="utf-8")).group(1)
+        locais += [x for x in json.loads(essenciais.replace("'", '"')) if x != "./"]
+        for arq in locais:
+            self.assertTrue((site / arq).exists(), arq)
+        self.assertNotRegex(html, r'<(?:script|link)[^>]+(?:src|href)="https?:')
 
 
 class Coleta(unittest.TestCase):
@@ -292,6 +307,20 @@ class Llm(unittest.TestCase):
         self.assertEqual((n["section"], n["country"], n["summary"], n["summaryBy"]),
                          ("games", "Global", "Resumo da IA.", "llm"))
         self.assertNotIn("llm", n)
+
+    def test_painel_publico_nao_mostra_o_trecho_da_fonte(self):
+        n = noticia(resumo="Trecho da fonte.")
+        self.assertEqual(historico.para_o_painel(n)["summary"], "")
+        self.assertEqual(n["summary"], "Trecho da fonte.")  # o histórico não muda
+        hn = noticia(resumo="Em discussão (30 pontos).", fonte="Hacker News")
+        self.assertEqual(historico.para_o_painel(hn)["summary"], "Em discussão (30 pontos).")
+
+    def test_republicar_mantem_a_hora_da_coleta(self):
+        pasta = Path(self.tmp.name)
+        historico.salvar(pasta / "h", self.base)
+        historico.publicar(pasta / "n.json", {}, [{"name": "F", "ok": True, "count": 0}], AGORA)
+        dados = republicar.republicar(pasta / "h", pasta / "n.json")
+        self.assertEqual((dados["count"], dados["updatedAt"], len(dados["sources"])), (3, AGORA.isoformat(), 1))
 
     def test_json_invalido_tenta_de_novo_uma_vez(self):
         def erro(*_, **__):
