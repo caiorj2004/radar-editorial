@@ -242,13 +242,15 @@ class Llm(unittest.TestCase):
 
     def test_limite_diario_conta_so_as_ultimas_24_horas(self):
         def registrar(*horas):
-            self.registro.write_text("".join(json.dumps({"at": (AGORA - timedelta(hours=h)).isoformat()}) + "\n" for h in horas),
+            self.registro.write_text("".join(json.dumps({"at": (AGORA - timedelta(hours=h)).isoformat(), "tokensIn": 3000, "tokensOut": 1000})
+                                              + "\n" for h in horas),
                                      encoding="utf-8")
             return llm.lotes_disponiveis(self.registro, AGORA)
         self.assertEqual(llm.lotes_disponiveis(self.registro, AGORA), llm.LOTES_POR_EXECUCAO)
         self.assertEqual(registrar(*[30] * 200), llm.LOTES_POR_EXECUCAO)
-        self.assertEqual(registrar(*[2] * (llm.CHAMADAS_POR_DIA - 3)), 3)
-        self.assertEqual(registrar(*[2] * (llm.CHAMADAS_POR_DIA + 5)), 0)
+        cabem = llm.TOKENS_DA_COLETA_POR_DIA // 4000
+        self.assertEqual(registrar(*[2] * (cabem - 3)), 3)
+        self.assertEqual(registrar(*[2] * (cabem + 5)), 0)
         feitas, chamada = self.classificar(return_value=resposta(item(0)))
         self.assertEqual(feitas, 0)
         chamada.assert_not_called()
