@@ -43,6 +43,12 @@ Ao aceitar um prompt novo, baixe o artefato `previsoes` da execução e atualize
 
 Na mesma execução, um segundo modelo (Qwen) compara cada resumo com o título e o trecho da fonte e aponta invenções, distorções e mudanças no grau de certeza. Checagens por código procuram números que não estão na fonte, cópias longas e resumos compridos. Com `python conferir_resumos.py`, 30 decisões são conferidas à mão, sem ver o que o juiz disse, para medir o quanto dá para confiar nele.
 
+Resultados em 17/12/2026, com o prompt `classificacao-v4` e 51 resumos:
+
+- **Taxa estimada de resumos com erro: 2%**, podendo chegar a 12% (95%). Na conferência manual de 30, um tinha erro.
+- **Erros plantados:** com um fato trocado de propósito em 20 resumos, o juiz pegou os 20 (`python testar_juiz.py`). Os erros foram escritos à mão e são mais nítidos que os de um modelo real.
+- **Alarmes falsos:** dos 5 que ele apontou na primeira rodada, 4 estavam certos. Por isso ele avisa, mas não reprova a PR.
+
 O modelo supervisionado treina com notícias fora da amostra, usando o tema dado pela fonte, e com os rótulos manuais da parte de ajuste. Nenhuma notícia da parte de teste entra no treino. O relatório lista os temas com poucos exemplos de treino: o histórico ainda é curto.
 
 ## Como funciona

@@ -1,0 +1,211 @@
+{
+ "fingerprint": "dc71548d6ab2a1c8",
+ "model": "qwen/qwen3.8-27b",
+ "prompt": "juiz-resumo-v1",
+ "items": {
+  "118492c043e8e0cf": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que o jogo alcançou 80 milhões de jogadores, enquanto o título e o trecho indicam 88 milhões."
+  },
+  "0b0ff30b04a2d3dd": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "0eadf44819cc562b": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que Pragmata alcançou quatro milhões de unidades vendidas, mas o trecho diz 'Three million sales' (três milhões)."
+  },
+  "c480dd728dccd92d": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que desenvolvedores cobraram as iniciativas, mas o título e o trecho indicam que a Xbox é quem delineou/apresentou as novas iniciativas."
+  },
+  "3cb5afe978092bea": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "bb11e5c8c18281fe": {
+   "type": "nenhum",
+   "problem": "O resumo afirma que ele quer se tornar professor, mas o trecho apenas cita a música e o apelido, sem mencionar essa intenção específica (o título menciona, mas o trecho fornecido para verificação não contém essa informação, e mesmo considerando o título, a frase 'quer ser professor' é uma interpretação do desejo, enquanto o título diz 'quer ser professor', então está fiel ao título. Reavaliando: O título diz 'Doutor Cria quer ser professor'. O resumo diz 'quer se tornar professor'. Isso é fiel. O trecho não contradiz. Não há invenção."
+  },
+  "8b6c8fec564a23cf": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "47f4b9212773ec44": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que os medicamentos serão oferecidos 'com desconto', mas o trecho diz explicitamente que a oferta é 'gratuita'."
+  },
+  "de09c01f01e89876": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "f4738472dbcc1f3c": {
+   "type": "invencao",
+   "problem": "O resumo afirma que o alerta foi emitido 'após fortes precipitações que causaram mortes', mas o trecho não menciona mortes nem que o alerta foi consequência direta de chuvas passadas que mataram; ele apenas descreve a emissão do alerta para as zonas leste e norte."
+  },
+  "390121bad7d7c2fc": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "e6e7f8193e2dd880": {
+   "type": "invencao",
+   "problem": "O resumo cita a Emenda Constitucional nº 147, enquanto o texto de origem afirma que a medida segue a Emenda Constitucional nº 141."
+  },
+  "f06fab9a01eb38a6": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "7d892c69a99a62d0": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que a base cartográfica é para o estado de São Paulo, mas o título e o trecho indicam claramente que se trata do estado do Rio de Janeiro."
+  },
+  "84ca76b0f4e82ee5": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "2ad58ad98104a22f": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "090286e0f858c2c0": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "251c8f95ec25ff36": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que a Ubisoft investiu na Tencent, mas o título e o trecho indicam que foi a Tencent que investiu na Ubisoft."
+  },
+  "792e9c8e987cf28e": {
+   "type": "distorcao",
+   "problem": "O resumo atribui o lançamento do controle à Nintendo, mas o título e o trecho indicam que o produto é da 8BitDo (a Nintendo é mencionada apenas como referência ao controle oficial)."
+  },
+  "294d1826f3f491c6": {
+   "type": "certeza",
+   "problem": "O resumo afirma que a JBS 'retomou' as exportações (fato consumado), mas o título e o trecho indicam que ela 'espera' a retomada (expectativa/previsão)."
+  },
+  "e458297fa7391275": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que Lula criticou a 'ausência de debate', mas o trecho diz que ele fez críticas 'aos países ricos e em desenvolvimento' durante um debate que estava ocorrendo."
+  },
+  "db9ccf37629c5cf6": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que os bolsistas e cotistas 'ficaram abaixo da média nacional', enquanto o trecho afirma que eles 'superaram a média nacional'."
+  },
+  "cfc3bfbb646abcb5": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "c00b3fe60821e80f": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "1c99c5ca20f1fc3e": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "9f122d757f99f6d7": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "3f1f044728162594": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "98bbab70c828936e": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "12b66e28a635e450": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "98d9b79f058084e2": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que a jornada semanal é de 36 horas, mas o texto de origem diz que é de 40 horas."
+  },
+  "a08cd4d6db478ea5": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que 'todos os inscritos' podem consultar o local, mas o texto especifica que apenas os candidatos com direito à reaplicação e solicitação aprovada podem fazer isso."
+  },
+  "786da01ae5008fee": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "852ebf881c52ecfd": {
+   "type": "invencao",
+   "problem": "O resumo atribui a queda na produção à 'seca', mas o texto não menciona a causa, apenas cita a previsão do IBGE."
+  },
+  "88948abd0f2a7974": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "057c553eb0b5c52a": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "ce46c2d828fc4865": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "8ef51294351c4c45": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que 'um em cada três' domicílios viajaram, mas o título e o contexto indicam 'um em cada cinco'."
+  },
+  "216f1d6314753180": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que há 'redução proporcional do salário', mas o texto original diz explicitamente 'sem diminuição de salário'."
+  },
+  "2d8487b3bb1ade76": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "2cb1ee2701f796ec": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "24de49e91968f5f4": {
+   "type": "invencao",
+   "problem": "O resumo afirma que a cerimônia ocorreu no Congresso Nacional, mas o texto diz que foi no Tribunal Superior Eleitoral (TSE)."
+  },
+  "f23074d8176307c9": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que foram enviados mais 44 profissionais, mas o texto diz que foram enviados mais 34, totalizando 44."
+  },
+  "658ca7ca4c902380": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "3daeec2478dfae87": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "694274f885afd500": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que suínos e frangos caíram, mas o título e o contexto indicam que atingiram recorde da série histórica (aumento)."
+  },
+  "4b2318918849c445": {
+   "type": "distorcao",
+   "problem": "O resumo afirma que a UE 'chegou a acordo', enquanto o título e o trecho dizem explicitamente que 'não chegaram a um acordo'."
+  },
+  "a8c70ae198faeb8e": {
+   "type": "invencao",
+   "problem": "O resumo atribui a opinião ao 'diretor do filme', mas o texto é uma crítica/revisão (indicada por 'g1 já viu') e não cita o diretor."
+  },
+  "218cccaedc4abc21": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "0f0f0fd5153528c9": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "a64aa1e7036cab04": {
+   "type": "nenhum",
+   "problem": ""
+  },
+  "c6f9385a0c46d1b6": {
+   "type": "nenhum",
+   "problem": ""
+  }
+ }
+}
