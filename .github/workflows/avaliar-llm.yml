@@ -1,0 +1,37 @@
+name: Avaliação do LLM
+
+# Roda em toda PR. Só chama o LLM quando muda prompt, modelo, temas ou amostra.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avaliar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Previsões da main
+        # Numa PR, o HEAD é o merge com a main, e HEAD^1 é a própria main.
+        run: git show HEAD^1:avaliacao/previsoes.json > "$RUNNER_TEMP/base.json" || echo "A main ainda não tem previsões."
+      - name: Avaliar
+        run: python avaliar_prompt.py --base "$RUNNER_TEMP/base.json"
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previsoes
+          path: avaliacao/previsoes.json
+          if-no-files-found: ignore

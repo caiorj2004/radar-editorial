@@ -123,7 +123,7 @@
 {"id": "c6adb2ba16f73041", "theme": "IA & LLMs", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T21:37:48-03:00"}
 {"id": "e6339c011fe10daf", "theme": "Ciência de Dados & Estatística", "alsoTheme": "IA & LLMs", "state": "Internacional", "at": "2026-12-16T21:39:07-03:00"}
 {"id": "5954eb2a895025f1", "theme": "agro", "alsoTheme": null, "state": "BA", "at": "2026-12-16T21:49:02-03:00"}
-{"id": "0d17e68c8c56fb57", "theme": "politica", "alsoTheme": "agro", "state": "Nacional", "at": "2026-12-16T21:49:13-03:00"}
+{"id": "0d17e68c8c56fb57", "theme": "politica", "alsoTheme": "agro", "state": "Nacional", "checked": true, "at": "2026-12-17T15:05:39-03:00"}
 {"id": "45dbc0920993daa3", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T21:49:19-03:00"}
 {"id": "9b404eea7d43a703", "theme": "cultura", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T21:49:25-03:00"}
 {"id": "8885bcb8688f7828", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T21:49:34-03:00"}
@@ -137,7 +137,7 @@
 {"id": "cc931490cb8b737b", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T21:54:03-03:00"}
 {"id": "ff9fc944a2027cfb", "theme": "saude", "alsoTheme": null, "state": "SP", "at": "2026-12-16T21:54:12-03:00"}
 {"id": "e614739d6b6fe0d0", "theme": "sociedade", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T21:59:47-03:00"}
-{"id": "4f8153a839f21290", "theme": "politica", "alsoTheme": "agro", "state": "Nacional", "at": "2026-12-16T22:01:23-03:00"}
+{"id": "4f8153a839f21290", "theme": "economia", "alsoTheme": "agro", "state": "Nacional", "checked": true, "at": "2026-12-17T15:05:39-03:00"}
 {"id": "c2b67de6eec0c6c8", "theme": "clima", "alsoTheme": null, "state": "SP", "at": "2026-12-16T22:02:20-03:00"}
 {"id": "e2ca384cc12b5c08", "theme": "clima", "alsoTheme": "ciencia", "state": "Nacional", "at": "2026-12-16T22:04:46-03:00"}
 {"id": "2d8a291c45a0844f", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:04:55-03:00"}
@@ -156,7 +156,7 @@
 {"id": "48982bc97891d21e", "theme": "esportes", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:21:55-03:00"}
 {"id": "1fbdc665758453bd", "theme": "sociedade", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:22:30-03:00"}
 {"id": "d7fd4281c1cf9b9d", "theme": "economia", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:23:14-03:00"}
-{"id": "445afcc50e21b6df", "theme": "tecnologia", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:23:50-03:00"}
+{"id": "445afcc50e21b6df", "theme": "economia", "alsoTheme": null, "state": "Internacional", "checked": true, "at": "2026-12-17T15:05:39-03:00"}
 {"id": "bc83ee24d929bb8d", "theme": "seguranca", "alsoTheme": "sociedade", "state": "Nacional", "at": "2026-12-16T22:24:10-03:00"}
 {"id": "f9cf13ad1124bd24", "theme": "agro", "alsoTheme": null, "state": "SP", "at": "2026-12-16T22:24:25-03:00"}
 {"id": "a33fd0a3385e4d56", "theme": "Indústria", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:24:30-03:00"}
