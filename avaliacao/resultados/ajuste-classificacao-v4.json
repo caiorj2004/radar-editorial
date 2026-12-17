@@ -1,0 +1,769 @@
+{
+ "split": "ajuste",
+ "n": 60,
+ "model": "openai/gpt-oss-120b",
+ "prompt": "classificacao-v4",
+ "at": "2026-12-17T10:47:36-03:00",
+ "approaches": {
+  "Só palavras-chave": {
+   "f1Macro": 0.32366946778711486,
+   "f1Macro95": [
+    0.19370421245421246,
+    0.421994671994672
+   ],
+   "accuracy": 0.36666666666666664,
+   "accuracyAccepted": 0.4,
+   "perTheme": {
+    "Ciência de Dados & Estatística": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 2
+    },
+    "Computação & HPC": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 3
+    },
+    "IA & LLMs": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 5
+    },
+    "Indústria": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 4
+    },
+    "Lançamentos & Atualizações": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 5
+    },
+    "Mercado & Tendências": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "agro": {
+     "precision": 1.0,
+     "recall": 0.4,
+     "f1": 0.5714285714285715,
+     "support": 5
+    },
+    "clima": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5,
+     "support": 2
+    },
+    "cultura": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 1
+    },
+    "eSports": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "economia": {
+     "precision": 0.5,
+     "recall": 0.16666666666666666,
+     "f1": 0.25,
+     "support": 6
+    },
+    "educacao": {
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "f1": 0.5,
+     "support": 5
+    },
+    "esportes": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5,
+     "support": 3
+    },
+    "politica": {
+     "precision": 0.5,
+     "recall": 0.6666666666666666,
+     "f1": 0.5714285714285715,
+     "support": 6
+    },
+    "saude": {
+     "precision": 0.5555555555555556,
+     "recall": 1.0,
+     "f1": 0.7142857142857143,
+     "support": 5
+    },
+    "seguranca": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "support": 1
+    },
+    "sociedade": {
+     "precision": 0.13333333333333333,
+     "recall": 0.8,
+     "f1": 0.2285714285714286,
+     "support": 5
+    }
+   },
+   "confusion": {
+    "Indústria": {
+     "seguranca": 1,
+     "sociedade": 3
+    },
+    "Ciência de Dados & Estatística": {
+     "sociedade": 2
+    },
+    "saude": {
+     "saude": 5
+    },
+    "IA & LLMs": {
+     "sociedade": 5
+    },
+    "sociedade": {
+     "educacao": 1,
+     "sociedade": 4
+    },
+    "clima": {
+     "sociedade": 1,
+     "clima": 1
+    },
+    "seguranca": {
+     "seguranca": 1
+    },
+    "economia": {
+     "politica": 4,
+     "economia": 1,
+     "sociedade": 1
+    },
+    "agro": {
+     "sociedade": 2,
+     "agro": 2,
+     "economia": 1
+    },
+    "politica": {
+     "saude": 1,
+     "clima": 1,
+     "politica": 4
+    },
+    "Lançamentos & Atualizações": {
+     "sociedade": 5
+    },
+    "educacao": {
+     "saude": 3,
+     "educacao": 2
+    },
+    "esportes": {
+     "esportes": 1,
+     "sociedade": 2
+    },
+    "Computação & HPC": {
+     "sociedade": 3
+    },
+    "Mercado & Tendências": {
+     "sociedade": 1
+    },
+    "cultura": {
+     "cultura": 1
+    },
+    "eSports": {
+     "sociedade": 1
+    }
+   },
+   "cost": {
+    "usdPor1000": 0,
+    "msPorNoticia": 0.1460155499993713
+   }
+  },
+  "Editoria da fonte + palavras-chave": {
+   "f1Macro": 0.4711229946524065,
+   "f1Macro95": [
+    0.3853602994227994,
+    0.6158297258297257
+   ],
+   "accuracy": 0.55,
+   "accuracyAccepted": 0.6,
+   "perTheme": {
+    "Ciência de Dados & Estatística": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666,
+     "support": 2
+    },
+    "Computação & HPC": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 3
+    },
+    "IA & LLMs": {
+     "precision": 0.3333333333333333,
+     "recall": 0.4,
+     "f1": 0.3636363636363636,
+     "support": 5
+    },
+    "Indústria": {
+     "precision": 0.5,
+     "recall": 0.25,
+     "f1": 0.3333333333333333,
+     "support": 4
+    },
+    "Lançamentos & Atualizações": {
+     "precision": 0.8333333333333334,
+     "recall": 1.0,
+     "f1": 0.9090909090909091,
+     "support": 5
+    },
+    "Mercado & Tendências": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "agro": {
+     "precision": 0.8333333333333334,
+     "recall": 1.0,
+     "f1": 0.9090909090909091,
+     "support": 5
+    },
+    "clima": {
+     "precision": 0.6666666666666666,
+     "recall": 1.0,
+     "f1": 0.8,
+     "support": 2
+    },
+    "cultura": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "support": 1
+    },
+    "eSports": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "economia": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333,
+     "support": 6
+    },
+    "educacao": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8000000000000002,
+     "support": 5
+    },
+    "esportes": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 3
+    },
+    "politica": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5,
+     "support": 6
+    },
+    "saude": {
+     "precision": 0.6666666666666666,
+     "recall": 0.8,
+     "f1": 0.7272727272727272,
+     "support": 5
+    },
+    "seguranca": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "sociedade": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 5
+    }
+   },
+   "confusion": {
+    "Indústria": {
+     "Indústria": 1,
+     "Lançamentos & Atualizações": 1,
+     "Comunidade Indie & IA/Devs": 2
+    },
+    "Ciência de Dados & Estatística": {
+     "Ciência de Dados & Estatística": 1,
+     "IA & LLMs": 1
+    },
+    "saude": {
+     "saude": 4,
+     "ciencia": 1
+    },
+    "IA & LLMs": {
+     "Mercado & Tendências": 3,
+     "IA & LLMs": 2
+    },
+    "sociedade": {
+     "educacao": 1,
+     "economia": 4
+    },
+    "clima": {
+     "clima": 2
+    },
+    "seguranca": {
+     "cultura": 1
+    },
+    "economia": {
+     "economia": 2,
+     "politica": 3,
+     "agro": 1
+    },
+    "agro": {
+     "agro": 5
+    },
+    "politica": {
+     "saude": 2,
+     "clima": 1,
+     "politica": 3
+    },
+    "Lançamentos & Atualizações": {
+     "Lançamentos & Atualizações": 5
+    },
+    "educacao": {
+     "educacao": 4,
+     "ciencia": 1
+    },
+    "esportes": {
+     "esportes": 3
+    },
+    "Computação & HPC": {
+     "Mercado & Tendências": 1,
+     "IA & LLMs": 2
+    },
+    "Mercado & Tendências": {
+     "IA & LLMs": 1
+    },
+    "cultura": {
+     "cultura": 1
+    },
+    "eSports": {
+     "Indústria": 1
+    }
+   },
+   "cost": {
+    "usdPor1000": 0,
+    "msPorNoticia": 0.1460155499993713
+   },
+   "stateAccuracy": 0.85
+  },
+  "TF-IDF + regressão logística": {
+   "f1Macro": 0.37164194257619865,
+   "f1Macro95": [
+    0.27493564993564995,
+    0.48306763285024157
+   ],
+   "accuracy": 0.48333333333333334,
+   "accuracyAccepted": 0.5,
+   "perTheme": {
+    "Ciência de Dados & Estatística": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666,
+     "support": 2
+    },
+    "Computação & HPC": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 3
+    },
+    "IA & LLMs": {
+     "precision": 0.6666666666666666,
+     "recall": 0.8,
+     "f1": 0.7272727272727272,
+     "support": 5
+    },
+    "Indústria": {
+     "precision": 0.5714285714285714,
+     "recall": 1.0,
+     "f1": 0.7272727272727273,
+     "support": 4
+    },
+    "Lançamentos & Atualizações": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 5
+    },
+    "Mercado & Tendências": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "agro": {
+     "precision": 0.22727272727272727,
+     "recall": 1.0,
+     "f1": 0.37037037037037035,
+     "support": 5
+    },
+    "clima": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 2
+    },
+    "cultura": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "support": 1
+    },
+    "eSports": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "economia": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 6
+    },
+    "educacao": {
+     "precision": 1.0,
+     "recall": 0.4,
+     "f1": 0.5714285714285715,
+     "support": 5
+    },
+    "esportes": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 3
+    },
+    "politica": {
+     "precision": 0.45454545454545453,
+     "recall": 0.8333333333333334,
+     "f1": 0.5882352941176471,
+     "support": 6
+    },
+    "saude": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 5
+    },
+    "seguranca": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "sociedade": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 5
+    }
+   },
+   "confusion": {
+    "Indústria": {
+     "Indústria": 4
+    },
+    "Ciência de Dados & Estatística": {
+     "IA & LLMs": 1,
+     "Ciência de Dados & Estatística": 1
+    },
+    "saude": {
+     "politica": 1,
+     "agro": 4
+    },
+    "IA & LLMs": {
+     "IA & LLMs": 4,
+     "Comunidade Indie & IA/Devs": 1
+    },
+    "sociedade": {
+     "agro": 5
+    },
+    "clima": {
+     "clima": 2
+    },
+    "seguranca": {
+     "agro": 1
+    },
+    "economia": {
+     "politica": 5,
+     "agro": 1
+    },
+    "agro": {
+     "agro": 5
+    },
+    "politica": {
+     "politica": 5,
+     "agro": 1
+    },
+    "Lançamentos & Atualizações": {
+     "Lançamentos & Atualizações": 5
+    },
+    "educacao": {
+     "agro": 2,
+     "educacao": 2,
+     "ciencia": 1
+    },
+    "esportes": {
+     "agro": 2,
+     "cultura": 1
+    },
+    "Computação & HPC": {
+     "Indústria": 1,
+     "agro": 1,
+     "IA & LLMs": 1
+    },
+    "Mercado & Tendências": {
+     "Indústria": 1
+    },
+    "cultura": {
+     "cultura": 1
+    },
+    "eSports": {
+     "Indústria": 1
+    }
+   },
+   "cost": {
+    "usdPor1000": 0,
+    "msPorNoticia": 0.09043175000063759
+   },
+   "training": {
+    "agro": 70,
+    "cultura": 37,
+    "Indústria": 29,
+    "politica": 24,
+    "IA & LLMs": 21,
+    "Comunidade Indie & IA/Devs": 20,
+    "Lançamentos & Atualizações": 17,
+    "economia": 16,
+    "Ciência de Dados & Estatística": 10,
+    "saude": 7,
+    "clima": 6,
+    "ciencia": 6,
+    "sociedade": 5,
+    "educacao": 5,
+    "esportes": 4,
+    "Computação & HPC": 3,
+    "Mercado & Tendências": 2,
+    "seguranca": 1,
+    "eSports": 1
+   }
+  },
+  "LLM": {
+   "f1Macro": 0.739693313222725,
+   "f1Macro95": [
+    0.6129251700680272,
+    0.8792959491488903
+   ],
+   "accuracy": 0.8,
+   "accuracyAccepted": 0.8666666666666667,
+   "perTheme": {
+    "Ciência de Dados & Estatística": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666,
+     "support": 2
+    },
+    "Computação & HPC": {
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8,
+     "support": 3
+    },
+    "IA & LLMs": {
+     "precision": 0.5714285714285714,
+     "recall": 0.8,
+     "f1": 0.6666666666666666,
+     "support": 5
+    },
+    "Indústria": {
+     "precision": 0.6666666666666666,
+     "recall": 1.0,
+     "f1": 0.8,
+     "support": 4
+    },
+    "Lançamentos & Atualizações": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889,
+     "support": 5
+    },
+    "Mercado & Tendências": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "agro": {
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999,
+     "support": 5
+    },
+    "clima": {
+     "precision": 0.6666666666666666,
+     "recall": 1.0,
+     "f1": 0.8,
+     "support": 2
+    },
+    "cultura": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 1
+    },
+    "eSports": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "economia": {
+     "precision": 0.7142857142857143,
+     "recall": 0.8333333333333334,
+     "f1": 0.7692307692307692,
+     "support": 6
+    },
+    "educacao": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 5
+    },
+    "esportes": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 3
+    },
+    "politica": {
+     "precision": 0.75,
+     "recall": 0.5,
+     "f1": 0.6,
+     "support": 6
+    },
+    "saude": {
+     "precision": 0.7142857142857143,
+     "recall": 1.0,
+     "f1": 0.8333333333333333,
+     "support": 5
+    },
+    "seguranca": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 1
+    },
+    "sociedade": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 5
+    }
+   },
+   "confusion": {
+    "Indústria": {
+     "Indústria": 4
+    },
+    "Ciência de Dados & Estatística": {
+     "Ciência de Dados & Estatística": 1,
+     "IA & LLMs": 1
+    },
+    "saude": {
+     "saude": 5
+    },
+    "IA & LLMs": {
+     "Mercado & Tendências": 1,
+     "IA & LLMs": 4
+    },
+    "sociedade": {
+     "sociedade": 5
+    },
+    "clima": {
+     "clima": 2
+    },
+    "seguranca": {
+     "seguranca": 1
+    },
+    "economia": {
+     "economia": 5,
+     "politica": 1
+    },
+    "agro": {
+     "agro": 3,
+     "economia": 2
+    },
+    "politica": {
+     "saude": 2,
+     "clima": 1,
+     "politica": 3
+    },
+    "Lançamentos & Atualizações": {
+     "Lançamentos & Atualizações": 4,
+     "Indústria": 1
+    },
+    "educacao": {
+     "educacao": 5
+    },
+    "esportes": {
+     "esportes": 3
+    },
+    "Computação & HPC": {
+     "IA & LLMs": 1,
+     "Computação & HPC": 2
+    },
+    "Mercado & Tendências": {
+     "IA & LLMs": 1
+    },
+    "cultura": {
+     "cultura": 1
+    },
+    "eSports": {
+     "Indústria": 1
+    }
+   },
+   "cost": {
+    "usdPor1000": 0.1730792,
+    "msPorNoticia": 256.61090154,
+    "falhas": 0,
+    "chamadas": 40
+   },
+   "stateAccuracy": 0.85
+  }
+ },
+ "llmMinus": {
+  "Só palavras-chave": [
+   0.31717964575107443,
+   0.5727407629718553
+  ],
+  "Editoria da fonte + palavras-chave": [
+   0.14254523254523255,
+   0.3731332159903587
+  ],
+  "TF-IDF + regressão logística": [
+   0.21945181098141625,
+   0.5193542568542568
+  ]
+ }
+}
