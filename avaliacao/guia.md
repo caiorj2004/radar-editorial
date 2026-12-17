@@ -10,7 +10,7 @@ Pergunte: **se eu tivesse que arquivar esta notícia em uma pasta só, qual seri
 - **Autoridade:** Vida pessoal ou saúde de autoridade: **Política**.
 - **Levantamentos do IBGE:** vale o assunto medido. Modo de vida, moradia, cidades, mapas e avisos do instituto: **Sociedade**.
 - **Política × tema da lei:** Lei ou decisão sobre saúde, educação ou ambiente vai para o **tema da lei**.
-- **Agro × Economia:** **Agro** se trata de produção, safra ou preço no campo. **Economia** se é gestão, ações ou compra de empresas, mesmo do agro.
+- **Agro × Economia:** **Agro** se trata de produção, safra ou preço no campo. **Economia** se é exportação, gestão, ações ou compra de empresas, mesmo do agro.
 - **Segurança Pública × Política:** Crime, violência, prisão, facção, golpe e ação policial: **Segurança Pública**. Investigação de autoridade por atos do cargo: **Política**.
 - **Segurança Pública × Sociedade:** Acidente, loteria, religião e direitos humanos sem crime no centro: **Sociedade**.
 - **Clima × Sociedade:** Enchente, queimada e temporal: **Clima**. Incêndio em prédio, acidente de trânsito: **Sociedade**.

@@ -2,8 +2,9 @@ name: Coletar notícias
 
 on:
   schedule:
-    # A cada 3 horas: alguns feeds guardam só as 10 últimas notícias.
-    - cron: "17 */3 * * *"
+    # De hora em hora: alguns feeds guardam só as 10 últimas notícias (cerca de 4 horas), e o GitHub
+    # atrasa ou pula parte dos horários. O limite diário do LLM é controlado em radar/llm.py.
+    - cron: "37 * * * *"
   workflow_dispatch:
 
 permissions:

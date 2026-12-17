@@ -237,6 +237,19 @@ class Llm(unittest.TestCase):
         with mock.patch.object(llm, "AMOSTRA", arq):
             self.assertEqual(llm.ordenar_pendentes(self.base), [antigas[2], nova, antigas[0], antigas[1]])
 
+    def test_limite_diario_conta_so_as_ultimas_24_horas(self):
+        def registrar(*horas):
+            self.registro.write_text("".join(json.dumps({"at": (AGORA - timedelta(hours=h)).isoformat()}) + "\n" for h in horas),
+                                     encoding="utf-8")
+            return llm.lotes_disponiveis(self.registro, AGORA)
+        self.assertEqual(llm.lotes_disponiveis(self.registro, AGORA), llm.LOTES_POR_EXECUCAO)
+        self.assertEqual(registrar(*[30] * 200), llm.LOTES_POR_EXECUCAO)
+        self.assertEqual(registrar(*[2] * (llm.CHAMADAS_POR_DIA - 3)), 3)
+        self.assertEqual(registrar(*[2] * (llm.CHAMADAS_POR_DIA + 5)), 0)
+        feitas, chamada = self.classificar(return_value=resposta(item(0)))
+        self.assertEqual(feitas, 0)
+        chamada.assert_not_called()
+
     def test_prompt_novo_refaz_so_a_amostra(self):
         self.classificar(return_value=resposta(item(0), item(1), item(2)))
         ids = list(self.base)

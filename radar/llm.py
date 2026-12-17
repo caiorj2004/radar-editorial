@@ -15,7 +15,7 @@ import os
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import fontes, taxonomia
@@ -29,7 +29,8 @@ MODELO = "openai/gpt-oss-120b"
 PROMPT = "classificacao-v4"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
 
 # Plano gratuito da Groq (dez/2026): 100 chamadas por dia e 8 mil tokens por minuto.
-# São 8 coletas por dia, então 10 chamadas por coleta cabem com folga.
+# O número de coletas por dia varia, então o limite é contado nas últimas 24 horas, com folga para testes.
+CHAMADAS_POR_DIA = 85
 POR_LOTE = 10
 LOTES_POR_EXECUCAO = 10
 TOKENS_POR_MINUTO = 7000
@@ -177,13 +178,22 @@ def ordenar_pendentes(base: dict) -> list[dict]:
     return sorted(novas_antes, key=lambda n: (n["id"] not in amostra, ordem.get(amostra.get(n["id"]), 2), "llm" in n))
 
 
+def lotes_disponiveis(registro: Path, agora: datetime) -> int:
+    """Quantas chamadas ainda cabem nesta execução, pelo que foi registrado nas últimas 24 horas."""
+    if not registro.exists():
+        return LOTES_POR_EXECUCAO
+    linhas = (json.loads(linha) for linha in registro.read_text(encoding="utf-8").splitlines() if linha.strip())
+    recentes = sum(agora - datetime.fromisoformat(c["at"]) < timedelta(days=1) for c in linhas)
+    return max(0, min(LOTES_POR_EXECUCAO, CHAMADAS_POR_DIA - recentes))
+
+
 def classificar(base: dict, agora: datetime, salvar=lambda: None, registro: Path = REGISTRO) -> int:
     """Classifica as pendentes (altera a base no lugar). salvar() é chamado depois de cada lote."""
     chave = ler_chave()
     if not chave:
         print("LLM: sem GROQ_API_KEY, etapa pulada.")
         return 0
-    pendentes = ordenar_pendentes(base)[:POR_LOTE * LOTES_POR_EXECUCAO]
+    pendentes = ordenar_pendentes(base)[:POR_LOTE * lotes_disponiveis(registro, agora)]
     total = 0
     for inicio in range(0, len(pendentes), POR_LOTE):
         lote = pendentes[inicio:inicio + POR_LOTE]

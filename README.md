@@ -55,7 +55,7 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 | `rotular.py` e `avaliacao/` | Página e guia de rotulagem, amostra e rótulos. |
 | `radar/supervisionado.py`, `radar/metricas.py`, `avaliar.py` | Modelo supervisionado, métricas e comparação. |
 | `radar/historico.py` | Ids, deduplicação e gravação. |
-| `.github/workflows/coletar.yml` | Coleta a cada 3 horas no GitHub Actions. |
+| `.github/workflows/coletar.yml` | Coleta no GitHub Actions, agendada de hora em hora (o GitHub pode pular horários). |
 
 **Decisões**
 
