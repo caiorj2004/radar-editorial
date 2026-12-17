@@ -16,7 +16,7 @@ from rotular import ler
 PREVISOES = AMOSTRA.parent / "previsoes.json"
 JUIZ = AMOSTRA.parent / "juiz.json"
 REVISADOS = AMOSTRA.parent / "resumos_revisados.jsonl"
-NOMES = {"invencao": "Invenção", "distorcao": "Distorção", "certeza": "Grau de certeza"}
+MINIMO_CONFERIDOS = 20
 
 
 def carregar_resumos() -> list[dict]:
@@ -47,7 +47,9 @@ def relatorio(resumos: list[dict], julgado: dict, humano: dict) -> str:
         c = juiz.comparar(decisoes, humano)
         L += [f"Conferência manual de {len(humano)}: o juiz acertou {c['certo_infiel'] + c['certo_fiel']}, "
               f"deu {c['alarme_falso']} alarmes falsos e deixou passar {c['deixou_passar']}."]
-        if c["taxa_infieis"] is not None:
+        if len(humano) < MINIMO_CONFERIDOS:
+            L += [f"Faltam conferências para estimar a taxa real (mínimo de {MINIMO_CONFERIDOS})."]
+        elif c["taxa_infieis"] is not None:
             L += [f"Estimativa corrigida de resumos infiéis: **{100 * c['taxa_infieis']:.0f}%**."]
     else:
         L += ["O juiz ainda não foi validado com conferência manual: trate esse número como provisório."]
