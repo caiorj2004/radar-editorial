@@ -14,7 +14,7 @@ FONTES_DE_FORA.add(fontes.HACKER_NEWS["nome"])
 
 
 def _re(*palavras) -> re.Pattern:
-    return re.compile(rfr"(?<!\w)(?:{'|'.join(palavras)})(?!\w)", re.IGNORECASE)
+    return re.compile(rf"(?<!\w)(?:{'|'.join(palavras)})(?!\w)", re.IGNORECASE)
 
 
 # (temas em que olhar, o que procurar no título, tema que o guia indica)
