@@ -1,0 +1,249 @@
+{
+ "fingerprint": "c26c0cd53f6a393a",
+ "model": "openai/gpt-oss-120b",
+ "prompt": "classificacao-v4",
+ "at": "2026-12-17T15:14:52-03:00",
+ "tokensPerItem": 401,
+ "items": {
+  "118492c043e8e0cf": {
+   "theme": "Indústria",
+   "state": "Internacional"
+  },
+  "0b0ff30b04a2d3dd": {
+   "theme": "Ciência de Dados & Estatística",
+   "state": "Internacional"
+  },
+  "0eadf44819cc562b": {
+   "theme": "Indústria",
+   "state": "Internacional"
+  },
+  "c480dd728dccd92d": {
+   "theme": "Indústria",
+   "state": "Internacional"
+  },
+  "3cb5afe978092bea": {
+   "theme": "saude",
+   "state": "Nacional"
+  },
+  "87733cd60523cd8d": {
+   "theme": "Mercado & Tendências",
+   "state": "Internacional"
+  },
+  "bb11e5c8c18281fe": {
+   "theme": "educacao",
+   "state": "Nacional"
+  },
+  "8b6c8fec564a23cf": {
+   "theme": "clima",
+   "state": "SP"
+  },
+  "47f4b9212773ec44": {
+   "theme": "saude",
+   "state": "Nacional"
+  },
+  "de09c01f01e89876": {
+   "theme": "seguranca",
+   "state": "Internacional"
+  },
+  "f4738472dbcc1f3c": {
+   "theme": "clima",
+   "state": "SP"
+  },
+  "390121bad7d7c2fc": {
+   "theme": "saude",
+   "state": "Nacional"
+  },
+  "e6e7f8193e2dd880": {
+   "theme": "economia",
+   "state": "Nacional"
+  },
+  "f06fab9a01eb38a6": {
+   "theme": "agro",
+   "state": "Norte"
+  },
+  "7d892c69a99a62d0": {
+   "theme": "sociedade",
+   "state": "RJ"
+  },
+  "84ca76b0f4e82ee5": {
+   "theme": "saude",
+   "state": "DF"
+  },
+  "bbafed1ee0da3d8a": {
+   "theme": "tecnologia",
+   "state": "Internacional"
+  },
+  "2ad58ad98104a22f": {
+   "theme": "economia",
+   "state": "Nacional"
+  },
+  "090286e0f858c2c0": {
+   "theme": "sociedade",
+   "state": "Nacional"
+  },
+  "251c8f95ec25ff36": {
+   "theme": "Indústria",
+   "state": "Internacional"
+  },
+  "792e9c8e987cf28e": {
+   "theme": "Lançamentos & Atualizações",
+   "state": "Internacional"
+  },
+  "294d1826f3f491c6": {
+   "theme": "economia",
+   "state": "Nacional"
+  },
+  "e458297fa7391275": {
+   "theme": "clima",
+   "state": "Internacional"
+  },
+  "db9ccf37629c5cf6": {
+   "theme": "educacao",
+   "state": "Nacional"
+  },
+  "cfc3bfbb646abcb5": {
+   "theme": "IA & LLMs",
+   "state": "Internacional"
+  },
+  "c00b3fe60821e80f": {
+   "theme": "esportes",
+   "state": "Nacional"
+  },
+  "1c99c5ca20f1fc3e": {
+   "theme": "politica",
+   "state": "Nacional"
+  },
+  "f335d13794f7fca1": {
+   "theme": "IA & LLMs",
+   "state": "Internacional"
+  },
+  "9f122d757f99f6d7": {
+   "theme": "Lançamentos & Atualizações",
+   "state": "Internacional"
+  },
+  "3f1f044728162594": {
+   "theme": "politica",
+   "state": "Nacional"
+  },
+  "98bbab70c828936e": {
+   "theme": "educacao",
+   "state": "Nacional"
+  },
+  "12b66e28a635e450": {
+   "theme": "esportes",
+   "state": "SP"
+  },
+  "98d9b79f058084e2": {
+   "theme": "economia",
+   "state": "Nacional"
+  },
+  "a08cd4d6db478ea5": {
+   "theme": "educacao",
+   "state": "Nacional"
+  },
+  "786da01ae5008fee": {
+   "theme": "Lançamentos & Atualizações",
+   "state": "Internacional"
+  },
+  "852ebf881c52ecfd": {
+   "theme": "agro",
+   "state": "Nacional"
+  },
+  "a782c05ac60fa320": {
+   "theme": "IA & LLMs",
+   "state": "Internacional"
+  },
+  "13d75d06de6ad5fe": {
+   "theme": "Computação & HPC",
+   "state": "Internacional"
+  },
+  "88948abd0f2a7974": {
+   "theme": "sociedade",
+   "state": "Nacional"
+  },
+  "057c553eb0b5c52a": {
+   "theme": "saude",
+   "state": "DF"
+  },
+  "ce46c2d828fc4865": {
+   "theme": "ciencia",
+   "state": "Nacional"
+  },
+  "8ef51294351c4c45": {
+   "theme": "economia",
+   "state": "Nacional"
+  },
+  "216f1d6314753180": {
+   "theme": "economia",
+   "state": "Nacional"
+  },
+  "2d8487b3bb1ade76": {
+   "theme": "agro",
+   "state": "Nacional"
+  },
+  "2cb1ee2701f796ec": {
+   "theme": "Lançamentos & Atualizações",
+   "state": "Internacional"
+  },
+  "7c6969033a989b6f": {
+   "theme": "Mercado & Tendências",
+   "state": "Internacional"
+  },
+  "c22cac0f420457dc": {
+   "theme": "IA & LLMs",
+   "state": "Internacional"
+  },
+  "2dc7dc3aad282490": {
+   "theme": "IA & LLMs",
+   "state": "Internacional"
+  },
+  "24de49e91968f5f4": {
+   "theme": "politica",
+   "state": "Nacional"
+  },
+  "f23074d8176307c9": {
+   "theme": "saude",
+   "state": "PA"
+  },
+  "b6304dbbc45a63a1": {
+   "theme": "Computação & HPC",
+   "state": "Internacional"
+  },
+  "658ca7ca4c902380": {
+   "theme": "educacao",
+   "state": "Nacional"
+  },
+  "3daeec2478dfae87": {
+   "theme": "esportes",
+   "state": "Sudeste"
+  },
+  "694274f885afd500": {
+   "theme": "agro",
+   "state": "Nacional"
+  },
+  "4b2318918849c445": {
+   "theme": "economia",
+   "state": "Nacional"
+  },
+  "a8c70ae198faeb8e": {
+   "theme": "cultura",
+   "state": "Nacional"
+  },
+  "218cccaedc4abc21": {
+   "theme": "eSports",
+   "state": "Internacional"
+  },
+  "0f0f0fd5153528c9": {
+   "theme": "Lançamentos & Atualizações",
+   "state": "Internacional"
+  },
+  "a64aa1e7036cab04": {
+   "theme": "educacao",
+   "state": "Nacional"
+  },
+  "c6f9385a0c46d1b6": {
+   "theme": "politica",
+   "state": "Nacional"
+  }
+ }
+}

@@ -25,9 +25,10 @@ from rotular import NOMES, ler, ler_rotulos
 
 PREVISOES = AMOSTRA.parent / "previsoes.json"
 
-# Quanto cada medida pode cair em relação à main. Com 60 notícias, 0,05 de acerto são 3 notícias:
-# menos que isso acontece por acaso, porque o modelo não responde sempre igual.
-QUEDA_MAXIMA = {"Acerto de tema": 0.05, "F1 macro": 0.07, "Acerto de local": 0.07}
+# Quanto cada medida pode cair em relação à main. O modelo não responde sempre igual: em 17/12/2026, duas execuções
+# do mesmo prompt, com lotes diferentes, variaram 0,03 no tema, 0,07 no F1 e 0,05 no local. Os limites ficam acima
+# disso. O F1 oscila mais porque vários temas têm só uma notícia entre as 60.
+QUEDA_MAXIMA = {"Acerto de tema": 0.07, "F1 macro": 0.12, "Acerto de local": 0.09}
 
 
 def impressao_digital(noticias: list[dict]) -> str:
