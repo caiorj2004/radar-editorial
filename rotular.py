@@ -10,6 +10,7 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from radar import taxonomia
+from radar.conferencia import conferir
 from radar.amostra import ARQUIVO as AMOSTRA
 from radar.coleta import BRT
 from radar.historico import _gravar
@@ -52,7 +53,8 @@ def validar(r: dict, ids: set) -> dict:
     tambem = r.get("alsoTheme")
     if tambem and (tambem not in taxonomia.SECAO_DO_TEMA or tambem == r["theme"]):
         raise ValueError("segundo tema inválido")
-    return {"id": r["id"], "theme": r["theme"], "alsoTheme": tambem or None, "state": r["state"]}
+    return {"id": r["id"], "theme": r["theme"], "alsoTheme": tambem or None, "state": r["state"],
+            **({"checked": True} if r.get("checked") else {})}
 
 
 def gravar(rotulo: dict, arquivo=None) -> None:
@@ -65,8 +67,10 @@ def gravar(rotulo: dict, arquivo=None) -> None:
 
 def dados_da_pagina() -> dict:
     """Não inclui fonte, divisão ajuste/teste nem palpite de modelo, para não influenciar quem rotula."""
+    amostra = {n["id"]: n for n in ler(AMOSTRA)}
     return {
-        "noticias": [{k: n[k] for k in ("id", "title", "summary", "url")} for n in ler(AMOSTRA)],
+        "conferir": {r["id"]: avisos for r in ler_rotulos() if (avisos := conferir(amostra[r["id"]], r))},
+        "noticias": [{k: n[k] for k in ("id", "title", "summary", "url")} for n in amostra.values()],
         "rotulos": {r["id"]: {k: v for k, v in r.items() if k not in ("id", "at")} for r in ler_rotulos()},
         "temas": [{"nome": SECOES[s], "temas": [{"tema": t, "rotulo": NOMES.get(t, t), "descricao": d}
                                                 for t, d in temas.items()]} for s, temas in taxonomia.TEMAS.items()],

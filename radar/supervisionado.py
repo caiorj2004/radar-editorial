@@ -55,5 +55,26 @@ def treinar(textos: list[str], temas: list[str], pesos: list[float]):
     return modelo.fit(textos, temas, logisticregression__sample_weight=pesos)
 
 
+def prever(noticias: list[dict], base: dict, amostra: list[dict], rotulos: dict, dobras: int = 10) -> list[str]:
+    """
+    Prevê sem que o modelo veja o rótulo da própria notícia. Na parte de ajuste, que também serve de treino,
+    usa validação cruzada: cada dobra é prevista por um modelo treinado sem os rótulos dela.
+    """
+    de_ajuste = {n["id"] for n in amostra if n["split"] == "ajuste"}
+    if not any(n["id"] in de_ajuste for n in noticias):
+        modelo = treinar(*montar_treino(base, amostra, rotulos))
+        return [str(t) for t in modelo.predict([texto(n) for n in noticias])]
+    previstos = [""] * len(noticias)
+    for d in range(dobras):
+        indices = range(d, len(noticias), dobras)
+        fora = {noticias[i]["id"] for i in indices}
+        if not fora:
+            continue
+        modelo = treinar(*montar_treino(base, amostra, {k: v for k, v in rotulos.items() if k not in fora}))
+        for i, tema in zip(indices, modelo.predict([texto(noticias[i]) for i in indices])):
+            previstos[i] = str(tema)
+    return previstos
+
+
 def cobertura(temas: list[str]) -> dict:
     return dict(Counter(temas).most_common())

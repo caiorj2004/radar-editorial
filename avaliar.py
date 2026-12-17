@@ -52,8 +52,8 @@ def prever(noticias: list[dict], base: dict, amostra: list[dict], rotulos: dict)
         lambda ns: [classificacao.detectar_tema(n["title"], n["summary"]) for n in ns], noticias)
     textos, temas, pesos = supervisionado.montar_treino(base, amostra, rotulos)
     modelo = supervisionado.treinar(textos, temas, pesos)
-    do_modelo, ms_modelo = cronometrar(
-        lambda ns: [str(t) for t in modelo.predict([supervisionado.texto(n) for n in ns])], noticias)
+    _, ms_modelo = cronometrar(lambda ns: modelo.predict([supervisionado.texto(n) for n in ns]), noticias)
+    do_modelo = supervisionado.prever(noticias, base, amostra, rotulos)
     locais = [n["state"] for n in noticias]
     return {
         "Só palavras-chave": {"temas": so_palavras, "locais": None,
