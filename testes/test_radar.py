@@ -644,7 +644,7 @@ class Agente(unittest.TestCase):
         self.indice = busca.Busca(self.noticias, lambda ts: [["lar" in t.lower(), "terremoto" in t.lower(), 0.1] for t in ts])
 
     def b(self, consulta="dólar", **kw):
-        return {"consulta": consulta, "secao": "", "tema": "", "local": "", "dias": 31, "ordem": "relevancia", **kw}
+        return {"consulta": consulta, "secao": "", "local": "", "dias": 31, "ordem": "relevancia", **kw}
 
     def titulos(self, **kw):
         return [n["title"] for n in agente.consultar(self.indice, self.b(**kw), AGORA)]
@@ -688,7 +688,9 @@ class Agente(unittest.TestCase):
         nao = {"respondeu": False, "frases": [], "outra_busca": "terremoto"}
         with mock.patch.object(agente, "POR_BUSCA", 1):
             r = self.perguntar({"cotacoes": [], "buscas": [self.b()]}, nao, nao)
-        self.assertEqual((len(self.pedidos), len(r["buscas"]), len(r["noticias"])), (3, 2, 2))
+        self.assertEqual((len(self.pedidos), len(r["buscas"])), (3, 3))
+        self.assertIn("Terremoto na China mata 61", [n["title"] for n in r["noticias"]])
+        self.assertEqual(r["buscas"][0], agente.sem_filtros("preço do dólar?"))
         self.assertEqual(agente.formatar(r), agente.SEM_RESPOSTA)
 
     def test_usa_o_modelo_reserva_quando_a_cota_acaba(self):

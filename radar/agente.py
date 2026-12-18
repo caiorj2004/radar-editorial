@@ -17,14 +17,14 @@ from . import coleta, cotacoes, juiz, llm, taxonomia
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
 MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v2", "agente-resposta-v2"
-POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE = 8, 12, 3
+POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE = 10, 12, 3
 TAMANHO_PERGUNTA = 300
 SEM_RESPOSTA = "Não encontrei isso nas notícias dos últimos 31 dias que o Radar acompanha."
 
 
 def _prompt(nome: str, hoje: datetime) -> str:
     texto = (llm.RAIZ / "prompts" / f"{nome}.md").read_text(encoding="utf-8")
-    return texto.replace("{hoje}", hoje.strftime("%d/%m/%Y")).replace("{temas}", taxonomia.descrever())
+    return texto.replace("{hoje}", hoje.strftime("%d/%m/%Y"))
 
 
 def versao() -> str:
@@ -41,7 +41,6 @@ def _objeto(campos: dict) -> dict:
 ESQUEMA_BUSCAS = _objeto({"cotacoes": {"type": "array", "items": {"type": "string", "enum": list(cotacoes.FONTES)}}, "buscas": {"type": "array", "items": _objeto({
     "consulta": {"type": "string"},
     "secao": {"type": "string", "enum": ["", *taxonomia.TEMAS]},
-    "tema": {"type": "string", "enum": ["", *taxonomia.TEMA_DO_ROTULO]},
     "local": {"type": "string", "enum": ["", *taxonomia.LOCAIS]},
     "dias": {"type": "integer"},
     "ordem": {"type": "string", "enum": ["relevancia", "recentes"]},
@@ -78,42 +77,42 @@ def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, esp
     raise llm.LimiteAtingido(str(ultimo))
 
 
-def _campos(n: dict) -> tuple[str, str, str]:
-    """(seção, tema, local) atuais da notícia: os do LLM, quando existem."""
+def _campos(n: dict) -> tuple[str, str]:
+    """(seção, local) atuais da notícia: os do LLM, quando existem."""
     feito = n.get("llm")
     if feito:
-        return taxonomia.SECAO_DO_TEMA[feito["theme"]], feito["theme"], feito["state"]
-    return n["section"], n["theme"], n["state"]
+        return taxonomia.SECAO_DO_TEMA[feito["theme"]], feito["state"]
+    return n["section"], n["state"]
+
+
+def sem_filtros(consulta: str) -> dict:
+    return {"consulta": consulta, "secao": "", "local": "", "dias": 31, "ordem": "relevancia"}
 
 
 def consultar(indice, b: dict, hoje: datetime) -> list[dict]:
-    """
-    Executa uma busca planejada. O tema só dá preferência: se sobrar espaço, entram outras notícias do mesmo local.
-    O local só é ignorado quando deixa quase nada.
-    """
+    """Executa uma busca planejada. Se o filtro de local deixar quase nada, busca também sem ele."""
     desde = hoje - timedelta(days=min(31, max(1, b["dias"])))
-    tema = taxonomia.TEMA_DO_ROTULO.get(b["tema"], "")
 
-    def filtrar(n, com_tema, com_local):
+    def filtrar(n, com_local):
         if not desde <= datetime.fromisoformat(n["publishedAt"]) <= hoje + timedelta(hours=1):
             return False
-        secao, tema_n, local_n = _campos(n)
+        secao, local_n = _campos(n)
         if b["secao"] and secao != b["secao"]:
             return False
-        return (not com_tema or not tema or tema_n == tema) and (not com_local or not b["local"] or local_n == b["local"])
+        return not com_local or not b["local"] or local_n == b["local"]
 
     achadas = []
-    for com_tema, com_local, bastam in ((True, True, 0), (False, True, POR_BUSCA), (False, False, 3)):
-        if len(achadas) >= bastam > 0:
-            continue
+    for com_local in (True, False):
+        if len(achadas) >= 3:
+            break
 
-        def filtro(n, com_tema=com_tema, com_local=com_local):
-            return filtrar(n, com_tema, com_local)
+        def filtro(n, com_local=com_local):
+            return filtrar(n, com_local)
         if b["consulta"].strip():
             lista = indice.buscar(b["consulta"], 30, "hibrida", filtro)
             if b["ordem"] == "recentes":
                 # Entre as que têm a ver com o assunto, as mais novas primeiro.
-                lista = sorted(lista[:20], key=lambda n: n["publishedAt"], reverse=True)
+                lista = sorted(lista[:12], key=lambda n: n["publishedAt"], reverse=True)
         else:
             lista = sorted(filter(filtro, indice.noticias), key=lambda n: n["publishedAt"], reverse=True)
         achadas += [n for n in lista if n not in achadas]
@@ -129,19 +128,26 @@ def consultar(indice, b: dict, hoje: datetime) -> list[dict]:
 
 
 def intercalar(listas: list[list[dict]], ja: list[dict]) -> list[dict]:
-    """Uma de cada busca por vez, sem repetir, até o máximo."""
-    saida, vistos = list(ja), {n["id"] for n in ja}
+    """Uma de cada busca por vez, sem repetir, até o máximo e sem deixar uma fonte dominar."""
+    saida, vistos, por_fonte = list(ja), {n["id"] for n in ja}, {}
     for posicao in range(POR_BUSCA):
         for lista in listas:
-            if posicao < len(lista) and lista[posicao]["id"] not in vistos and len(saida) < MAXIMO_DE_NOTICIAS + len(ja):
-                vistos.add(lista[posicao]["id"])
-                saida.append(lista[posicao])
+            if posicao >= len(lista) or len(saida) >= MAXIMO_DE_NOTICIAS + len(ja):
+                continue
+            n = lista[posicao]
+            fonte = n["source"].split(" (")[0]
+            if n["id"] in vistos or por_fonte.get(fonte, 0) >= POR_FONTE:
+                continue
+            vistos.add(n["id"])
+            por_fonte[fonte] = por_fonte.get(fonte, 0) + 1
+            saida.append(n)
     return saida
 
 
 def texto_da_fonte(n: dict) -> str:
     data = datetime.fromisoformat(n["publishedAt"]).strftime("%d/%m/%Y")
-    resumo = (n.get("llm") or {}).get("summary") or (n["summary"] if n["source"] != "Hacker News" else "")
+    # O trecho original vem antes do resumo da IA: assim um erro do resumo não passa para a resposta.
+    resumo = (n["summary"] if n["source"] != "Hacker News" else "") or (n.get("llm") or {}).get("summary", "")
     return f"{n['title']} ({n['source']}, {data}). {resumo}".strip()
 
 
@@ -174,8 +180,9 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
     plano = _pedir(_prompt(PROMPT_BUSCAS, hoje), pergunta, "buscas", ESQUEMA_BUSCAS, chave, espera, uso, modelos)
     valores = cotacoes.consultar(plano["cotacoes"])
     buscas = plano["buscas"][:3]
-    if not buscas and not valores:
-        buscas = [{"consulta": pergunta, "secao": "", "tema": "", "local": "", "dias": 31, "ordem": "relevancia"}]
+    if buscas or not valores:
+        # A própria pergunta, sem filtros, sempre entra: garante o acerto já medido da busca quando o plano filtra demais.
+        buscas = [sem_filtros(pergunta), *buscas]
     noticias = intercalar([consultar(indice, b, hoje) for b in buscas], valores)
     resposta = {"respondeu": False, "frases": [], "outra_busca": ""}
     for rodada in range(2):
@@ -187,7 +194,7 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
         outra = resposta["outra_busca"].strip()
         if resposta["respondeu"] or rodada or not outra:
             break
-        nova = {"consulta": outra, "secao": "", "tema": "", "local": "", "dias": 31, "ordem": "relevancia"}
+        nova = sem_filtros(outra)
         mais = intercalar([consultar(indice, nova, hoje)], noticias)
         if len(mais) == len(noticias):
             break

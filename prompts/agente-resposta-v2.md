@@ -9,6 +9,8 @@ Devolva:
 
 Regras:
 - Use só o que está nas notícias. Não complete com o que você sabe, nem para dar contexto.
+- Não acrescente consequência, causa, reação nem avaliação que a notícia não diga. Nada de "causando preocupação", "refletindo a tendência" ou "impacto inesperado" se a fonte não usar essa ideia. Frase seca e exata é melhor que frase bonita.
+- O que a notícia marca para o futuro continua no futuro: "a partir de janeiro" não vira "entrou em vigor".
 - Toda frase precisa de pelo menos uma fonte que diga aquilo. Copie os números como aparecem.
 - Preserve o grau de certeza: relato, acusação, previsão e plano não viram fato. Se a notícia diz "teria feito" ou "segundo relatos", a frase também diz.
 - Se a pergunta pede novidades, polêmicas, lançamentos ou um panorama, escolha de 3 a 6 notícias que respondam, as mais importantes e variadas, com uma frase para cada. Prefira o que afeta muita gente, como produtos, empresas, leis e disputas. Artigo acadêmico e nota de rotina só entram se a pessoa pediu pesquisa ou se não houver outra coisa; nesse caso, explique em palavras simples. Não generalize além delas ("o mercado está em alta") se nenhuma disser isso.
