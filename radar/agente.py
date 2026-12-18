@@ -16,7 +16,7 @@ from . import coleta, juiz, llm, taxonomia
 
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
 MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
-PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v1", "agente-resposta-v1"
+PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v2", "agente-resposta-v2"
 POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE = 8, 12, 3
 TAMANHO_PERGUNTA = 300
 SEM_RESPOSTA = "Não encontrei isso nas notícias dos últimos 31 dias que o Radar acompanha."
@@ -59,7 +59,7 @@ def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, esp
     ultimo = None
     for modelo in MODELOS:
         pedido = {
-            "model": modelo, "temperature": 0, "max_completion_tokens": 2500,
+            "model": modelo, "temperature": 0, "max_completion_tokens": 1500,  # a Groq reserva esse total na cota por minuto
             "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
             "response_format": {"type": "json_schema", "json_schema": {"name": nome, "strict": True, "schema": esquema}},
         }
@@ -87,22 +87,28 @@ def _campos(n: dict) -> tuple[str, str, str]:
 
 
 def consultar(indice, b: dict, hoje: datetime) -> list[dict]:
-    """Executa uma busca planejada. Se os filtros de tema e local deixarem quase nada, tenta sem eles."""
+    """
+    Executa uma busca planejada. O tema só dá preferência: se sobrar espaço, entram outras notícias do mesmo local.
+    O local só é ignorado quando deixa quase nada.
+    """
     desde = hoje - timedelta(days=min(31, max(1, b["dias"])))
     tema = taxonomia.TEMA_DO_ROTULO.get(b["tema"], "")
 
-    def filtrar(n, com_tudo=True):
+    def filtrar(n, com_tema, com_local):
         if not desde <= datetime.fromisoformat(n["publishedAt"]) <= hoje + timedelta(hours=1):
             return False
         secao, tema_n, local_n = _campos(n)
         if b["secao"] and secao != b["secao"]:
             return False
-        return not com_tudo or ((not tema or tema_n == tema) and (not b["local"] or local_n == b["local"]))
+        return (not com_tema or not tema or tema_n == tema) and (not com_local or not b["local"] or local_n == b["local"])
 
     achadas = []
-    for com_tudo in (True, False):
-        def filtro(n, com_tudo=com_tudo):
-            return filtrar(n, com_tudo)
+    for com_tema, com_local, bastam in ((True, True, 0), (False, True, POR_BUSCA), (False, False, 3)):
+        if len(achadas) >= bastam > 0:
+            continue
+
+        def filtro(n, com_tema=com_tema, com_local=com_local):
+            return filtrar(n, com_tema, com_local)
         if b["consulta"].strip():
             lista = indice.buscar(b["consulta"], 30, "hibrida", filtro)
             if b["ordem"] == "recentes":
@@ -111,14 +117,13 @@ def consultar(indice, b: dict, hoje: datetime) -> list[dict]:
         else:
             lista = sorted(filter(filtro, indice.noticias), key=lambda n: n["publishedAt"], reverse=True)
         achadas += [n for n in lista if n not in achadas]
-        if len(achadas) >= 3:
-            break
     # Poucas por fonte, senão os artigos do arXiv ou uma editoria ocupam tudo.
     por_fonte, saida = {}, []
     for n in achadas:
-        if b["ordem"] == "recentes" and por_fonte.get(n["source"], 0) >= POR_FONTE:
+        fonte = n["source"].split(" (")[0]  # arXiv (cs.LG) e arXiv (stat.ML) contam juntos
+        if b["ordem"] == "recentes" and por_fonte.get(fonte, 0) >= POR_FONTE:
             continue
-        por_fonte[n["source"]] = por_fonte.get(n["source"], 0) + 1
+        por_fonte[fonte] = por_fonte.get(fonte, 0) + 1
         saida.append(n)
     return saida[:POR_BUSCA]
 

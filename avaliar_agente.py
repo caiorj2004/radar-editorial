@@ -19,7 +19,7 @@ from radar.amostra import ARQUIVO as AMOSTRA
 from rotular import ler
 
 RESPOSTAS = AMOSTRA.parent / "respostas.json"
-PAUSA = 30  # segundos entre perguntas, para caber em 8 mil tokens por minuto
+PAUSA = 60  # segundos entre perguntas, para caber em 8 mil tokens por minuto
 ORDEM = {"real": 0, "sem resposta": 1}
 
 
