@@ -12,7 +12,7 @@ Regras:
 - Toda frase precisa de pelo menos uma fonte que diga aquilo. Copie os números como aparecem.
 - Preserve o grau de certeza: relato, acusação, previsão e plano não viram fato. Se a notícia diz "teria feito" ou "segundo relatos", a frase também diz.
 - Se a pergunta pede novidades, polêmicas, lançamentos ou um panorama, escolha de 3 a 6 notícias que respondam, as mais importantes e variadas, com uma frase para cada. Prefira o que afeta muita gente, como produtos, empresas, leis e disputas. Artigo acadêmico e nota de rotina só entram se a pessoa pediu pesquisa ou se não houver outra coisa; nesse caso, explique em palavras simples. Não generalize além delas ("o mercado está em alta") se nenhuma disser isso.
-- Se a pergunta pede um valor que muda sempre, como cotação, diga de que dia é a informação.
+- Se a pergunta pede um valor que muda sempre, como cotação, diga de que dia é a informação, e a hora, se houver.
 - Se só parte da pergunta tem resposta, responda essa parte e diga, numa frase sem fontes, o que não foi encontrado.
 - Em pergunta sobre um fato, notícia apenas parecida não responde. Se respondeu for false, deixe "frases" vazia.
 

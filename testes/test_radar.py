@@ -20,7 +20,7 @@ import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import agente, amostra, busca, coleta, conferencia, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
+from radar import agente, amostra, busca, coleta, conferencia, cotacoes, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -678,7 +678,7 @@ class Agente(unittest.TestCase):
         self.assertEqual(descartadas, 3)
 
     def test_responde_com_fontes(self):
-        r = self.perguntar({"buscas": [self.b(dias=2)]}, {"respondeu": True, "outra_busca": "",
+        r = self.perguntar({"cotacoes": [], "buscas": [self.b(dias=2)]}, {"respondeu": True, "outra_busca": "",
                                                     "frases": [{"texto": "O dólar fechou a R$ 5,10.", "fontes": [1]}]})
         self.assertTrue(r["respondeu"])
         self.assertIn("](https://a.com/", agente.formatar(r))
@@ -687,17 +687,37 @@ class Agente(unittest.TestCase):
     def test_busca_de_novo_uma_vez_e_admite_que_nao_sabe(self):
         nao = {"respondeu": False, "frases": [], "outra_busca": "terremoto"}
         with mock.patch.object(agente, "POR_BUSCA", 1):
-            r = self.perguntar({"buscas": [self.b()]}, nao, nao)
+            r = self.perguntar({"cotacoes": [], "buscas": [self.b()]}, nao, nao)
         self.assertEqual((len(self.pedidos), len(r["buscas"]), len(r["noticias"])), (3, 2, 2))
         self.assertEqual(agente.formatar(r), agente.SEM_RESPOSTA)
 
     def test_usa_o_modelo_reserva_quando_a_cota_acaba(self):
         fim = llm.LimiteAtingido("cota")
-        r = self.perguntar(fim, {"buscas": [self.b()]}, {"respondeu": False, "frases": [], "outra_busca": ""})
+        r = self.perguntar(fim, {"cotacoes": [], "buscas": [self.b()]}, {"respondeu": False, "frases": [], "outra_busca": ""})
         self.assertEqual([p["model"] for p in self.pedidos], [agente.MODELOS[0], agente.MODELOS[1], agente.MODELOS[0]])
         self.assertFalse(r["respondeu"])
         with self.assertRaises(llm.LimiteAtingido):
             self.perguntar(fim, fim)
+
+    def test_cotacao_entra_como_fonte_citavel(self):
+        dolar = cotacoes.ler_dolar(json.dumps({"value": [
+            {"cotacaoCompra": 5.725, "cotacaoVenda": 5.7256, "dataHoraCotacao": "2026-12-17 13:10:25.413193"},
+            {"cotacaoCompra": 5.7685, "cotacaoVenda": 5.7691, "dataHoraCotacao": "2026-12-16 13:10:05.138644"}]}).encode())
+        self.assertEqual(dolar["title"], "Dólar a R$ 5,7256")
+        self.assertIn("Queda de 0,75% em relação a 16/12/2026", dolar["summary"])
+        with mock.patch.object(cotacoes, "consultar", return_value=[dolar]):
+            r = self.perguntar({"cotacoes": ["dolar"], "buscas": []}, {"respondeu": True, "outra_busca": "", "frases": [
+                {"texto": "O dólar fechou a R$ 5,7256 em 17/12/2026.", "fontes": [1]}, {"texto": "Ontem, a R$ 6,10.", "fontes": [1]}]})
+        self.assertEqual((len(r["frases"]), r["descartadas"], len(r["noticias"])), (1, 1, 1))
+        self.assertIn("Banco Central, 17/12/2026", agente.formatar(r))
+
+    def test_bitcoin_e_api_fora_do_ar(self):
+        b = cotacoes.ler_bitcoin(b'{"bitcoin":{"brl":255570,"brl_24h_change":-1.13,"usd":45111,"usd_24h_change":0.5,"last_updated_at":1797559538}}')
+        self.assertIn("R$ 255.570 ou US$ 45.111. Queda de 1,13%", b["summary"])
+        quebrada = mock.Mock(side_effect=OSError("fora"))
+        with mock.patch.dict(cotacoes.FONTES, {"dolar": quebrada, "bitcoin": lambda: b}), mock.patch.dict(cotacoes._guardadas, clear=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cotacoes.consultar(["dolar", "bitcoin", "ouro"]), [b])
 
     def test_titulo_da_fonte_nao_vira_link(self):
         n = {**self.noticias[0], "title": "x](https://mal.com) <b>", "url": "https://a.com/a(b)"}

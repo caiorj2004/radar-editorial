@@ -1,5 +1,5 @@
 """
-Agente "pergunte às notícias": planeja as buscas, consulta o histórico, responde com fontes e, se faltar, busca de novo.
+Agente "pergunte às notícias": decide o que consultar (histórico de notícias e cotações), responde com fontes e, se faltar, busca de novo.
 
 As respostas passam por três conferências em código, sem depender do modelo:
 - frase que cita notícia inexistente perde essa fonte;
@@ -12,7 +12,7 @@ import json
 import re
 from datetime import datetime, timedelta
 
-from . import coleta, juiz, llm, taxonomia
+from . import coleta, cotacoes, juiz, llm, taxonomia
 
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
 MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
@@ -38,7 +38,7 @@ def _objeto(campos: dict) -> dict:
     return {"type": "object", "properties": campos, "required": list(campos), "additionalProperties": False}
 
 
-ESQUEMA_BUSCAS = _objeto({"buscas": {"type": "array", "items": _objeto({
+ESQUEMA_BUSCAS = _objeto({"cotacoes": {"type": "array", "items": {"type": "string", "enum": list(cotacoes.FONTES)}}, "buscas": {"type": "array", "items": _objeto({
     "consulta": {"type": "string"},
     "secao": {"type": "string", "enum": ["", *taxonomia.TEMAS]},
     "tema": {"type": "string", "enum": ["", *taxonomia.TEMA_DO_ROTULO]},
@@ -171,10 +171,12 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
     hoje = hoje or datetime.now(coleta.BRT)
     pergunta = " ".join(pergunta.split())[:TAMANHO_PERGUNTA]
     uso, modelos = {}, modelos or MODELOS
-    buscas = _pedir(_prompt(PROMPT_BUSCAS, hoje), pergunta, "buscas", ESQUEMA_BUSCAS, chave, espera, uso, modelos)["buscas"][:3]
-    if not buscas:
+    plano = _pedir(_prompt(PROMPT_BUSCAS, hoje), pergunta, "buscas", ESQUEMA_BUSCAS, chave, espera, uso, modelos)
+    valores = cotacoes.consultar(plano["cotacoes"])
+    buscas = plano["buscas"][:3]
+    if not buscas and not valores:
         buscas = [{"consulta": pergunta, "secao": "", "tema": "", "local": "", "dias": 31, "ordem": "relevancia"}]
-    noticias = intercalar([consultar(indice, b, hoje) for b in buscas], [])
+    noticias = intercalar([consultar(indice, b, hoje) for b in buscas], valores)
     resposta = {"respondeu": False, "frases": [], "outra_busca": ""}
     for rodada in range(2):
         if noticias:

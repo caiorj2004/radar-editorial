@@ -14,9 +14,10 @@ continua de onde parou. Mudar prompt ou modelo do agente invalida as respostas g
 import json
 import os
 import time
+from datetime import datetime
 
 import avaliar_busca
-from radar import agente, busca, juiz, llm
+from radar import agente, busca, coleta, historico, juiz, llm
 from radar.amostra import ARQUIVO as AMOSTRA
 from rotular import ler
 
@@ -33,10 +34,15 @@ def coletar_respostas(perguntas: list[dict], dados: dict, chave: str) -> None:
     faltam = sorted((p for p in perguntas if p["id"] not in dados["answers"]), key=lambda p: ORDEM.get(p["kind"], 2))
     if not faltam:
         return
-    indice = busca.Busca(avaliar_busca.base_congelada(), busca.carregar_modelo())
+    # Fatos: base congelada, para o gabarito continuar valendo. Perguntas reais: base de agora, como no uso de verdade.
+    modelo, atuais = busca.carregar_modelo(), list(historico.carregar(coleta.PASTA_HISTORICO).values())
+    congelada = busca.Busca(avaliar_busca.base_congelada(), modelo)
+    recente = busca.Busca(atuais, modelo)
+    agora = max(datetime.fromisoformat(n["collectedAt"]) for n in atuais)
     for p in faltam:
+        indice, hoje = (recente, agora) if p["kind"] == "real" else (congelada, avaliar_busca.CORTE)
         try:
-            r = agente.perguntar(p["question"], indice, chave, avaliar_busca.CORTE, espera=90,
+            r = agente.perguntar(p["question"], indice, chave, hoje, espera=90,
                                   modelos=agente.MODELOS[:1])
         except (llm.LimiteAtingido, llm.ChaveInvalida) as erro:
             print(f"Parou em {p['id']}: {erro}")

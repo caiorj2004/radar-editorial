@@ -31,7 +31,7 @@
 {"id": "p31", "question": "O Estado reconheceu a culpa pela morte de meninos no Rio nos anos 90?", "kind": "paráfrase", "relevant": ["bc83ee24d929bb8d"]}
 {"id": "p32", "question": "Quem assumiu o comando da JBS?", "kind": "nome", "relevant": ["445afcc50e21b6df"]}
 {"id": "p33", "question": "Quem ganhou o Nobel de Física deste ano?", "kind": "sem resposta", "relevant": []}
-{"id": "p34", "question": "Qual é a cotação do bitcoin hoje?", "kind": "sem resposta", "relevant": []}
+{"id": "p34", "question": "Qual é a cotação do ouro hoje?", "kind": "sem resposta", "relevant": []}
 {"id": "p35", "question": "Quando sai o próximo iPhone?", "kind": "sem resposta", "relevant": []}
 {"id": "p36", "question": "Quem foi campeão da Fórmula 1 em 2026?", "kind": "sem resposta", "relevant": []}
 {"id": "p37", "question": "Qual foi o placar do último jogo do Flamengo?", "kind": "sem resposta", "relevant": []}
