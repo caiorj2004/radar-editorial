@@ -13,12 +13,13 @@ from unittest import mock
 
 from radar import classificacao as cl
 import avaliar
+import avaliar_busca
 import avaliar_prompt
 import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import amostra, coleta, conferencia, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
+from radar import amostra, busca, coleta, conferencia, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -586,6 +587,50 @@ class Fidelidade(unittest.TestCase):
             with mock.patch.object(avaliar_resumos, "REVISADOS", arq):
                 self.assertEqual(avaliar_resumos.conferidos(resumos, {"a": {}}), {"a": False})
                 self.assertEqual(avaliar_resumos.conferidos([{**resumos[0], "summary": "dois"}], {"a": {}}), {})
+
+
+class TesteBusca(unittest.TestCase):
+    def setUp(self):
+        self.noticias = [noticia(t, f"https://a.com/{i}", resumo=r) for i, (t, r) in enumerate([
+            ("Terremoto na China danifica casas", ""), ("Safra de soja bate recorde", ""),
+            ("Hitman reaches 88m players", "Read more"), ("Feira de casas usadas", "")])]
+        # Vetores de mentira: cada assunto é um eixo.
+        eixos = ("terremoto tremor", "safra colheita", "hitman players jogadores", "feira")
+        self.vetorizar = lambda textos: [[sum(p in t.lower() for p in e.split()) + 0.01 for e in eixos] for t in textos]
+
+    def titulos(self, pergunta, metodo, **kw):
+        return [n["title"] for n in busca.Busca(self.noticias, self.vetorizar).buscar(pergunta, 1, metodo, **kw)]
+
+    def test_termos(self):
+        self.assertEqual(busca.termos("As Eleições DO Pará e os preços"), ["eleicoe", "para", "preco"])
+
+    def test_palavras_e_significado(self):
+        self.assertEqual(self.titulos("recorde da soja", "palavras"), ["Safra de soja bate recorde"])
+        self.assertEqual(self.titulos("tremor na Ásia", "palavras"), [])
+        self.assertEqual(self.titulos("tremor na Ásia", "significado"), ["Terremoto na China danifica casas"])
+        self.assertEqual(self.titulos("tremor na Ásia", "hibrida"), ["Terremoto na China danifica casas"])
+
+    def test_palavras_genericas_nao_atrapalham_a_combinacao(self):
+        # "casas" aparece na feira, mas é só um pedaço da pergunta.
+        self.assertEqual(self.titulos("quantos jogadores compraram casas no hitman", "hibrida"), ["Hitman reaches 88m players"])
+
+    def test_filtro(self):
+        self.assertEqual(self.titulos("terremoto", "hibrida", filtro=lambda n: "China" not in n["title"])[0] == "Terremoto na China danifica casas", False)
+
+    def test_medida(self):
+        perguntas = [{"id": "a", "question": "x", "relevant": ["1"]}, {"id": "b", "question": "y", "relevant": ["9"]},
+                     {"id": "c", "question": "z", "relevant": ["2"]}]
+        m = avaliar_busca.medir(perguntas, lambda q: ["1", "2", "3"])
+        self.assertAlmostEqual(m["mrr"], (1 + 0.5) / 3)
+        self.assertEqual((m["top1"], m["top5"], m["missed"]), (1 / 3, 2 / 3, ["b"]))
+
+    def test_perguntas_apontam_para_noticias_que_existem(self):
+        base = {n["id"] for n in avaliar_busca.base_congelada()}
+        perguntas = rotular.ler(avaliar_busca.PERGUNTAS)
+        self.assertEqual(len({p["id"] for p in perguntas}), len(perguntas))
+        for p in perguntas:
+            self.assertLessEqual(set(p["relevant"]), base, p["question"])
+            self.assertEqual(bool(p["relevant"]), p["kind"] != "sem resposta")
 
 
 if __name__ == "__main__":

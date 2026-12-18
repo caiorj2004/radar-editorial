@@ -1,0 +1,42 @@
+{
+ "model": "minishlab/potion-multilingual-128M",
+ "documents": 500,
+ "questions": 32,
+ "methods": {
+  "palavras": {
+   "top1": 0.4375,
+   "top5": 0.75,
+   "mrr": 0.5572916666666666,
+   "missed": [
+    "p06",
+    "p08",
+    "p11",
+    "p26",
+    "p28",
+    "p29",
+    "p30",
+    "p31"
+   ]
+  },
+  "significado": {
+   "top1": 0.5,
+   "top5": 0.90625,
+   "mrr": 0.6809895833333334,
+   "missed": [
+    "p05",
+    "p08",
+    "p11"
+   ]
+  },
+  "hibrida": {
+   "top1": 0.5625,
+   "top5": 0.90625,
+   "mrr": 0.71328125,
+   "missed": [
+    "p05",
+    "p08",
+    "p11"
+   ]
+  }
+ }
+}

@@ -60,6 +60,18 @@ Resultados em 17/12/2026, com o prompt `classificacao-v4` e 51 resumos:
 
 O modelo supervisionado treina com notícias fora da amostra, usando o tema dado pela fonte, e com os rótulos manuais da parte de ajuste. Nenhuma notícia da parte de teste entra no treino. O relatório lista os temas com poucos exemplos de treino: o histórico ainda é curto.
 
+## Busca para o agente (em construção)
+
+`radar/busca.py` procura no histórico por palavras (BM25), por significado (embeddings multilíngues) ou combinando os dois. `python avaliar_busca.py` mede com 32 perguntas escritas com palavras diferentes das dos títulos, muitas em português sobre notícias em inglês. Resultado em 17/12/2026, com 500 notícias:
+
+| Método | Em 1º | Entre as 5 primeiras | MRR |
+|---|---|---|---|
+| palavras | 44% | 75% | 0,56 |
+| significado | 50% | 91% | 0,68 |
+| hibrida | 56% | 91% | 0,71 |
+
+As perguntas foram escritas por quem desenvolveu a busca, com ajuda de IA, e o mesmo conjunto serviu para escolher o método. É um número para comparar métodos, não uma previsão de uso real.
+
 ## Como funciona
 
 ```
