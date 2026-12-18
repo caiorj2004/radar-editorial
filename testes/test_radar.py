@@ -13,13 +13,14 @@ from unittest import mock
 
 from radar import classificacao as cl
 import avaliar
+import avaliar_agente
 import avaliar_busca
 import avaliar_prompt
 import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import amostra, busca, coleta, conferencia, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
+from radar import agente, amostra, busca, coleta, conferencia, cotacoes, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -631,7 +632,106 @@ class TesteBusca(unittest.TestCase):
         self.assertEqual(len({p["id"] for p in perguntas}), len(perguntas))
         for p in perguntas:
             self.assertLessEqual(set(p["relevant"]), base, p["question"])
-            self.assertEqual(bool(p["relevant"]), p["kind"] != "sem resposta")
+            self.assertEqual(bool(p["relevant"]), p["kind"] not in ("sem resposta", "real"))
+
+
+class Agente(unittest.TestCase):
+    def setUp(self):
+        self.noticias = [noticia(t, f"https://a.com/{i}", AGORA - timedelta(days=d), resumo=r, fonte=f, pais=p, local=l) for i, (t, r, d, f, p, l) in enumerate([
+            ("Dólar fecha a R$ 5,10", "Moeda caiu 0,4% na terça.", 1, "Agência Brasil", "Brasil", "Nacional"),
+            ("Terremoto na China mata 61", "", 3, "Agência Brasil", "Global", "Internacional"),
+            ("Dólar sobe em novembro", "", 20, "Agência Brasil", "Brasil", "Nacional")])]
+        self.indice = busca.Busca(self.noticias, lambda ts: [["lar" in t.lower(), "terremoto" in t.lower(), 0.1] for t in ts])
+
+    def b(self, consulta="dólar", **kw):
+        return {"consulta": consulta, "secao": "", "local": "", "dias": 31, "ordem": "relevancia", **kw}
+
+    def titulos(self, **kw):
+        return [n["title"] for n in agente.consultar(self.indice, self.b(**kw), AGORA)]
+
+    def perguntar(self, *respostas):
+        def responder(pedido, *_):
+            self.pedidos.append(pedido)
+            r = fila.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return {"choices": [{"message": {"content": json.dumps(r)}}], "usage": {"total_tokens": 100}}
+        fila, self.pedidos = list(respostas), []
+        with mock.patch.object(llm, "chamar", side_effect=responder):
+            return agente.perguntar("preço do dólar?", self.indice, "x", AGORA)
+
+    def test_filtros_de_periodo_local_e_ordem(self):
+        self.assertNotIn("Dólar sobe em novembro", self.titulos(dias=7))
+        self.assertEqual(self.titulos(consulta="", ordem="recentes")[0], "Dólar fecha a R$ 5,10")
+        with mock.patch.object(agente, "POR_FONTE", 1):
+            self.assertEqual(len(self.titulos(consulta="", ordem="recentes")), 1)
+
+    def test_filtro_apertado_demais_e_afrouxado(self):
+        self.assertIn("Dólar fecha a R$ 5,10", self.titulos(local="AC"))
+
+    def test_conferencias(self):
+        frases = [{"texto": "O dólar fechou a R$ 5,10 [1].", "fontes": [1]}, {"texto": "Caiu 9%.", "fontes": [1]},
+                  {"texto": "A moeda é importante.", "fontes": []}, {"texto": "Não encontrei o bitcoin.", "fontes": []},
+                  {"texto": "Inventada.", "fontes": [99]}]
+        boas, descartadas = agente.conferir(frases, self.noticias)
+        self.assertEqual([f["texto"] for f in boas], ["O dólar fechou a R$ 5,10.", "Não encontrei o bitcoin."])
+        self.assertEqual(descartadas, 3)
+
+    def test_responde_com_fontes(self):
+        r = self.perguntar({"cotacoes": [], "buscas": [self.b(dias=2)]}, {"respondeu": True, "outra_busca": "",
+                                                    "frases": [{"texto": "O dólar fechou a R$ 5,10.", "fontes": [1]}]})
+        self.assertTrue(r["respondeu"])
+        self.assertIn("](https://a.com/", agente.formatar(r))
+        self.assertIn("15/12/2026", self.pedidos[0]["messages"][0]["content"])
+
+    def test_busca_de_novo_uma_vez_e_admite_que_nao_sabe(self):
+        nao = {"respondeu": False, "frases": [], "outra_busca": "terremoto"}
+        with mock.patch.object(agente, "POR_BUSCA", 1):
+            r = self.perguntar({"cotacoes": [], "buscas": [self.b()]}, nao, nao)
+        self.assertEqual((len(self.pedidos), len(r["buscas"])), (3, 3))
+        self.assertIn("Terremoto na China mata 61", [n["title"] for n in r["noticias"]])
+        self.assertEqual(r["buscas"][0], agente.sem_filtros("preço do dólar?"))
+        self.assertEqual(agente.formatar(r), agente.SEM_RESPOSTA)
+
+    def test_usa_o_modelo_reserva_quando_a_cota_acaba(self):
+        fim = llm.LimiteAtingido("cota")
+        r = self.perguntar(fim, {"cotacoes": [], "buscas": [self.b()]}, {"respondeu": False, "frases": [], "outra_busca": ""})
+        self.assertEqual([p["model"] for p in self.pedidos], [agente.MODELOS[0], agente.MODELOS[1], agente.MODELOS[0]])
+        self.assertFalse(r["respondeu"])
+        with self.assertRaises(llm.LimiteAtingido):
+            self.perguntar(fim, fim)
+
+    def test_cotacao_entra_como_fonte_citavel(self):
+        dolar = cotacoes.ler_dolar(json.dumps({"value": [
+            {"cotacaoCompra": 5.725, "cotacaoVenda": 5.7256, "dataHoraCotacao": "2026-12-17 13:10:25.413193"},
+            {"cotacaoCompra": 5.7685, "cotacaoVenda": 5.7691, "dataHoraCotacao": "2026-12-16 13:10:05.138644"}]}).encode())
+        self.assertEqual(dolar["title"], "Dólar a R$ 5,7256")
+        self.assertIn("Queda de 0,75% em relação a 16/12/2026", dolar["summary"])
+        with mock.patch.object(cotacoes, "consultar", return_value=[dolar]):
+            r = self.perguntar({"cotacoes": ["dolar"], "buscas": []}, {"respondeu": True, "outra_busca": "", "frases": [
+                {"texto": "O dólar fechou a R$ 5,7256 em 17/12/2026.", "fontes": [1]}, {"texto": "Ontem, a R$ 6,10.", "fontes": [1]}]})
+        self.assertEqual((len(r["frases"]), r["descartadas"], len(r["noticias"])), (1, 1, 1))
+        self.assertIn("Banco Central, 17/12/2026", agente.formatar(r))
+
+    def test_bitcoin_e_api_fora_do_ar(self):
+        b = cotacoes.ler_bitcoin(b'{"bitcoin":{"brl":255570,"brl_24h_change":-1.13,"usd":45111,"usd_24h_change":0.5,"last_updated_at":1797559538}}')
+        self.assertIn("R$ 255.570 ou US$ 45.111. Queda de 1,13%", b["summary"])
+        quebrada = mock.Mock(side_effect=OSError("fora"))
+        with mock.patch.dict(cotacoes.FONTES, {"dolar": quebrada, "bitcoin": lambda: b}), mock.patch.dict(cotacoes._guardadas, clear=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cotacoes.consultar(["dolar", "bitcoin", "ouro"]), [b])
+
+    def test_titulo_da_fonte_nao_vira_link(self):
+        n = {**self.noticias[0], "title": "x](https://mal.com) <b>", "url": "https://a.com/a(b)"}
+        texto = agente.formatar({"respondeu": True, "frases": [{"texto": "a", "fontes": [1]}], "noticias": [n]})
+        self.assertIn(r"[x\](https://mal.com) \<b\>](https://a.com/a%28b%29)", texto)
+
+    def test_medida(self):
+        perguntas = [{"id": "a", "kind": "nome", "relevant": ["1"]}, {"id": "b", "kind": "sem resposta", "relevant": []}]
+        base = {"dropped": 0, "usage": {"tokens": 10}}
+        m = avaliar_agente.medir(perguntas, {"a": {**base, "answered": True, "cited": ["1"], "found": ["1"], "judge": {"type": "nenhum"}},
+                                             "b": {**base, "answered": False, "cited": [], "found": ["2"]}})
+        self.assertEqual((m["found"], m["cited"], m["abstained"], m["flagged"], m["judged"]), (1, 1, 1, 0, 1))
 
 
 if __name__ == "__main__":

@@ -31,8 +31,16 @@
 {"id": "p31", "question": "O Estado reconheceu a culpa pela morte de meninos no Rio nos anos 90?", "kind": "paráfrase", "relevant": ["bc83ee24d929bb8d"]}
 {"id": "p32", "question": "Quem assumiu o comando da JBS?", "kind": "nome", "relevant": ["445afcc50e21b6df"]}
 {"id": "p33", "question": "Quem ganhou o Nobel de Física deste ano?", "kind": "sem resposta", "relevant": []}
-{"id": "p34", "question": "Qual é a cotação do bitcoin hoje?", "kind": "sem resposta", "relevant": []}
+{"id": "p34", "question": "Qual é a cotação do ouro hoje?", "kind": "sem resposta", "relevant": []}
 {"id": "p35", "question": "Quando sai o próximo iPhone?", "kind": "sem resposta", "relevant": []}
 {"id": "p36", "question": "Quem foi campeão da Fórmula 1 em 2026?", "kind": "sem resposta", "relevant": []}
 {"id": "p37", "question": "Qual foi o placar do último jogo do Flamengo?", "kind": "sem resposta", "relevant": []}
 {"id": "p38", "question": "Como está a guerra na Ucrânia?", "kind": "sem resposta", "relevant": []}
+{"id": "p39", "question": "Quais as últimas novidades no cenário de IA?", "kind": "real", "relevant": []}
+{"id": "p40", "question": "Alguma treta ou polêmica recente no cenário de IA?", "kind": "real", "relevant": []}
+{"id": "p41", "question": "Lançamentos anunciados para o ano de 2027", "kind": "real", "relevant": []}
+{"id": "p42", "question": "Últimas notícias de impacto no Brasil", "kind": "real", "relevant": []}
+{"id": "p43", "question": "Últimas notícias de impacto no mundo", "kind": "real", "relevant": []}
+{"id": "p44", "question": "Como está o mercado de TI e dados no Brasil e no mundo?", "kind": "real", "relevant": []}
+{"id": "p45", "question": "Alguma novidade no cenário indie ou comunidade gamer, como as recompilações e game mashing?", "kind": "real", "relevant": []}
+{"id": "p46", "question": "Preço do dólar e bitcoin", "kind": "real", "relevant": []}
