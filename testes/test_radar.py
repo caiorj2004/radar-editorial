@@ -197,7 +197,8 @@ class Coleta(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dados = self._coletar(tmp, baixar)
             self.assertEqual(dados["count"], 1)
-            self.assertEqual(sum(s["ok"] for s in dados["sources"]), 2)
+            do_g1 = sum("g1.globo.com" in f["url"] for f in fontes.FEEDS)
+            self.assertEqual(sum(s["ok"] for s in dados["sources"]), do_g1)
 
     def test_sem_internet_mantem_os_dados(self):
         with tempfile.TemporaryDirectory() as tmp:
