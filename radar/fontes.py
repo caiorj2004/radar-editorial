@@ -45,6 +45,38 @@ FEEDS = [
         "url": "https://g1.globo.com/rss/g1/pop-arte/",
         "secao": "geral", "tema": "cultura", "pais": "Brasil", "local": "Nacional", "limite": 30,
     },
+    # Economia, mundo e tecnologia: acrescentados em 12/2026, porque perguntas reais sobre câmbio,
+    # acontecimentos internacionais e mercado de TI ficavam sem resposta.
+    {
+        "nome": "G1 Economia", "fonte": "G1 Economia",
+        "url": "https://g1.globo.com/rss/g1/economia/",
+        "secao": "geral", "tema": "economia", "pais": "Brasil", "local": "Nacional", "limite": 30,
+    },
+    {
+        "nome": "G1 Mundo", "fonte": "G1 Mundo",
+        "url": "https://g1.globo.com/rss/g1/mundo/",
+        "secao": "geral", "tema": None, "pais": "Global", "local": "Internacional", "limite": 30,
+    },
+    {
+        "nome": "G1 Tecnologia", "fonte": "G1 Tecnologia",
+        "url": "https://g1.globo.com/rss/g1/tecnologia/",
+        "secao": "geral", "tema": "tecnologia", "pais": "Brasil", "local": "Nacional", "limite": 30,
+    },
+    {
+        "nome": "TI Inside", "fonte": "TI Inside",
+        "url": "https://tiinside.com.br/feed/",
+        "secao": "dados_ia", "tema": "Mercado & Tendências", "pais": "Brasil", "local": "Nacional", "limite": 30,
+    },
+    {
+        "nome": "TechCrunch IA", "fonte": "TechCrunch",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "secao": "dados_ia", "tema": "Mercado & Tendências", "pais": "Global", "local": "Internacional", "limite": 20,
+    },
+    {
+        "nome": "The Verge IA", "fonte": "The Verge",
+        "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "secao": "dados_ia", "tema": "Mercado & Tendências", "pais": "Global", "local": "Internacional", "limite": 10,
+    },
     # A FAPESP cobre toda a ciência. Só vai para Dados & IA o que fala de dados ou IA;
     # o restante fica em Notícias Gerais, tema Ciência.
     {
@@ -72,6 +104,17 @@ FEEDS = [
         "nome": "Nintendo Life", "fonte": "Nintendo Life",
         "url": "https://www.nintendolife.com/feeds/latest",
         "secao": "games", "tema": "Lançamentos & Atualizações", "pais": "Global", "local": "Internacional", "limite": 15,
+    },
+    {
+        # Jogos antigos, recompilações, modding e jogos novos para consoles antigos.
+        "nome": "Time Extension", "fonte": "Time Extension",
+        "url": "https://www.timeextension.com/feeds/latest",
+        "secao": "games", "tema": "Comunidade Indie & IA/Devs", "pais": "Global", "local": "Internacional", "limite": 25,
+    },
+    {
+        "nome": "Indie Games Plus", "fonte": "Indie Games Plus",
+        "url": "https://indiegamesplus.com/feed/",
+        "secao": "games", "tema": "Comunidade Indie & IA/Devs", "pais": "Global", "local": "Internacional", "limite": 10,
     },
     {
         "nome": "Game Developer", "fonte": "Game Developer",
