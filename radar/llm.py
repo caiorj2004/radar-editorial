@@ -96,7 +96,7 @@ def montar_pedido(lote: list[dict]) -> dict:
     }
 
 
-def chamar(pedido: dict, chave: str) -> dict:
+def chamar(pedido: dict, chave: str, espera_maxima: int = ESPERA_MAXIMA) -> dict:
     cabecalhos = {"Authorization": f"Bearer {chave}", "Content-Type": "application/json",
                   "User-Agent": f"RadarEditorial/1.0 (+{fontes.REPOSITORIO})"}
     refez = False
@@ -110,7 +110,7 @@ def chamar(pedido: dict, chave: str) -> dict:
                 raise ChaveInvalida(f"A Groq recusou a chave (HTTP {erro.code}).") from None
             if erro.code == 429:
                 espera = float(erro.headers.get("retry-after") or 30)
-                if espera > ESPERA_MAXIMA:
+                if espera > espera_maxima:
                     raise LimiteAtingido(f"nova tentativa só em {espera / 60:.0f} min") from None
                 time.sleep(espera + 1)
             elif erro.code >= 500:
