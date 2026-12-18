@@ -54,10 +54,10 @@ ESQUEMA_RESPOSTA = _objeto({
 })
 
 
-def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, espera: int, uso: dict) -> dict:
+def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, espera: int, uso: dict, modelos: list) -> dict:
     """Pergunta ao primeiro modelo com cota. Levanta LimiteAtingido se nenhum tiver."""
     ultimo = None
-    for modelo in MODELOS:
+    for modelo in modelos:
         pedido = {
             "model": modelo, "temperature": 0, "max_completion_tokens": 1500,  # a Groq reserva esse total na cota por minuto
             "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
@@ -166,12 +166,12 @@ def conferir(frases: list[dict], noticias: list[dict]) -> tuple[list[dict], int]
     return boas, descartadas
 
 
-def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, espera: int = 15) -> dict:
+def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, espera: int = 15, modelos=None) -> dict:
     """{"respondeu", "frases": [{"texto", "fontes"}], "noticias": [...], "buscas", "descartadas", "uso"}"""
     hoje = hoje or datetime.now(coleta.BRT)
     pergunta = " ".join(pergunta.split())[:TAMANHO_PERGUNTA]
-    uso = {}
-    buscas = _pedir(_prompt(PROMPT_BUSCAS, hoje), pergunta, "buscas", ESQUEMA_BUSCAS, chave, espera, uso)["buscas"][:3]
+    uso, modelos = {}, modelos or MODELOS
+    buscas = _pedir(_prompt(PROMPT_BUSCAS, hoje), pergunta, "buscas", ESQUEMA_BUSCAS, chave, espera, uso, modelos)["buscas"][:3]
     if not buscas:
         buscas = [{"consulta": pergunta, "secao": "", "tema": "", "local": "", "dias": 31, "ordem": "relevancia"}]
     noticias = intercalar([consultar(indice, b, hoje) for b in buscas], [])
@@ -181,7 +181,7 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
             material = {"pergunta": pergunta,
                         "noticias": [{"n": i, "texto": texto_da_fonte(n)} for i, n in enumerate(noticias, 1)]}
             resposta = _pedir(_prompt(PROMPT_RESPOSTA, hoje), json.dumps(material, ensure_ascii=False), "resposta",
-                              ESQUEMA_RESPOSTA, chave, espera, uso)
+                              ESQUEMA_RESPOSTA, chave, espera, uso, modelos)
         outra = resposta["outra_busca"].strip()
         if resposta["respondeu"] or rodada or not outra:
             break

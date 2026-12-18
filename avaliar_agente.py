@@ -5,6 +5,8 @@ Avalia as respostas do agente. Uso: python avaliar_agente.py (precisa de GROQ_AP
 - perguntas sem resposta na base: ele admitiu que não sabe?
 - todas: a resposta é fiel às notícias citadas? (juiz de outro modelo)
 
+Mede só o modelo principal: o reserva se comporta de outro jeito, e misturar os dois esconderia o efeito de uma mudança.
+
 As respostas ficam em avaliacao/respostas.json. A cota gratuita pode não dar para tudo de uma vez: rodar de novo
 continua de onde parou. Mudar prompt ou modelo do agente invalida as respostas guardadas.
 """
@@ -19,7 +21,7 @@ from radar.amostra import ARQUIVO as AMOSTRA
 from rotular import ler
 
 RESPOSTAS = AMOSTRA.parent / "respostas.json"
-PAUSA = 60  # segundos entre perguntas, para caber em 8 mil tokens por minuto
+PAUSA = 75  # segundos entre perguntas, para caber em 8 mil tokens por minuto
 ORDEM = {"real": 0, "sem resposta": 1}
 
 
@@ -34,7 +36,8 @@ def coletar_respostas(perguntas: list[dict], dados: dict, chave: str) -> None:
     indice = busca.Busca(avaliar_busca.base_congelada(), busca.carregar_modelo())
     for p in faltam:
         try:
-            r = agente.perguntar(p["question"], indice, chave, avaliar_busca.CORTE, espera=90)
+            r = agente.perguntar(p["question"], indice, chave, avaliar_busca.CORTE, espera=90,
+                                  modelos=agente.MODELOS[:1])
         except (llm.LimiteAtingido, llm.ChaveInvalida) as erro:
             print(f"Parou em {p['id']}: {erro}")
             return
@@ -89,7 +92,7 @@ def main() -> None:
     perguntas = ler(avaliar_busca.PERGUNTAS)
     dados = json.loads(RESPOSTAS.read_text(encoding="utf-8")) if RESPOSTAS.exists() else {}
     if dados.get("version") != agente.versao():
-        dados = {"version": agente.versao(), "models": agente.MODELOS, "answers": {}}
+        dados = {"version": agente.versao(), "model": agente.MODELOS[0], "answers": {}}
     chave = llm.ler_chave()
     if chave:
         coletar_respostas(perguntas, dados, chave)
