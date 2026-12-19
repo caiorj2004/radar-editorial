@@ -634,5 +634,24 @@ class TesteBusca(unittest.TestCase):
             self.assertEqual(bool(p["relevant"]), p["kind"] != "sem resposta")
 
 
+class Catalogo(unittest.TestCase):
+    def test_so_versao_nova_de_projeto_com_publico(self):
+        def p(i, **kw):
+            return {"id": i, "title": f"Jogo {i}", "type": "static-recomp", "platform": "N64", "repo": f"a/{i}", "stars": 900, "releases": 5,
+                    "release": "v1.2", "release_date": "2026-12-14T10:00:00Z", "description": "Port to PC.", **kw}
+        jogos = [p("ok"), p("poucas", stars=200), p("estreia", stars=200, releases=1), p("velha", release_date="2026-12-01T10:00:00Z"), p("sem", release_date=None),
+                 p("auto", release="continuous"), p("emu", description="A PS1 emulator"), p("ferramenta", type="tool")]
+        mods = [p("skycraft", type="mod", stars=150, guest="Minecraft", host="Skyrim")]
+        itens = coleta.ler_catalogo(json.dumps({"games": jogos, "mods": mods}).encode(), AGORA)
+        self.assertEqual([n["title"] for n in itens], ["Jogo ok: nova versão da recompilação", "Jogo estreia: nova versão da recompilação", "Jogo skycraft: nova versão do mod"])
+        self.assertEqual(itens[0]["summary"], "Port to PC. Plataforma de origem: N64. Versão v1.2.")
+        self.assertIn("a única publicada até agora", itens[1]["summary"])
+        self.assertIn("Junta Minecraft e Skyrim", itens[2]["summary"])
+        self.assertEqual(itens[0]["url"], "https://github.com/a/ok/releases")
+        # Outra versão no mesmo mês é a mesma notícia.
+        outra = coleta.ler_catalogo(json.dumps({"games": [p("ok", release="v1.3", release_date="2026-12-15T10:00:00Z")]}).encode(), AGORA)
+        self.assertEqual(outra[0]["id"], itens[0]["id"])
+
+
 if __name__ == "__main__":
     unittest.main()

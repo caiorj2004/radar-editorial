@@ -66,9 +66,10 @@ def ler_data(texto: str | None) -> datetime | None:
 
 
 def montar(*, titulo, resumo, url, data, agora, fonte, secao, tema, pais, local,
-           tema_padrao="sociedade", tema_por="fonte") -> dict | None:
+           tema_padrao="sociedade", tema_por="fonte", chave=None) -> dict | None:
     """
     Formato único de uma notícia. Devolve None se faltar o essencial ou se for antiga demais.
+    chave: identidade da notícia, quando a mesma página pode render mais de uma.
     tema=None: as palavras-chave decidem, e tema_padrao vale quando nenhuma aparece.
     """
     url = (url or "").strip()
@@ -83,7 +84,7 @@ def montar(*, titulo, resumo, url, data, agora, fonte, secao, tema, pais, local,
     if tema is None:
         tema, tema_por = classificacao.detectar_tema(titulo, resumo, tema_padrao), classificacao.VERSAO
     return {
-        "id": historico.gerar_id(url),
+        "id": historico.gerar_id(chave or url),
         "section": secao,
         "title": titulo,
         "summary": resumo,
@@ -145,8 +146,8 @@ def ler_ibge(bruto: bytes, agora: datetime) -> list[dict]:
     return [i for i in itens if i]
 
 
-def ler_hacker_news(bruto: bytes, agora: datetime) -> list[dict]:
-    cfg, itens = fontes.HACKER_NEWS, []
+def ler_hacker_news(bruto: bytes, agora: datetime, cfg: dict = fontes.HACKER_NEWS) -> list[dict]:
+    itens = []
     for h in json.loads(bruto).get("hits", []):
         discussao = f"https://news.ycombinator.com/item?id={h.get('objectID')}"
         itens.append(montar(
@@ -157,8 +158,8 @@ def ler_hacker_news(bruto: bytes, agora: datetime) -> list[dict]:
     return [i for i in itens if i]
 
 
-def coletar_hacker_news(agora: datetime) -> list[dict]:
-    cfg, itens = fontes.HACKER_NEWS, []
+def coletar_hacker_news(agora: datetime, cfg: dict = fontes.HACKER_NEWS) -> list[dict]:
+    itens = []
     desde = int((agora - timedelta(days=cfg["dias"])).timestamp())
     for termo in cfg["termos"]:
         consulta = urllib.parse.urlencode({
@@ -166,8 +167,34 @@ def coletar_hacker_news(agora: datetime) -> list[dict]:
             "restrictSearchableAttributes": "title", "typoTolerance": "false", "advancedSyntax": "true",
             "numericFilters": f"points>={cfg['pontos_minimos']},created_at_i>{desde}",
         })
-        itens += ler_hacker_news(baixar(f"https://hn.algolia.com/api/v1/search_by_date?{consulta}"), agora)
+        itens += ler_hacker_news(baixar(f"https://hn.algolia.com/api/v1/search_by_date?{consulta}"), agora, cfg)
     return itens
+
+
+def ler_catalogo(bruto: bytes, agora: datetime, cfg: dict = fontes.CATALOGO) -> list[dict]:
+    """Projetos de recompilação, decompilação e mods com versão nova. Os de mais estrelas primeiro."""
+    dados, itens = json.loads(bruto), []
+    projetos = {p["id"]: p for p in [*dados.get("games", []), *dados.get("mods", [])]}.values()
+    for p in sorted(projetos, key=lambda p: -(p.get("stars") or 0)):
+        tipo, data, descricao = cfg["tipos"].get(p.get("type")), ler_data(p.get("release_date")), limpar(p.get("description"), 180)
+        versao, estreia = limpar(p.get("release"), 40), p.get("releases") == 1
+        minimo = cfg["estrelas_estreia"] if estreia or p.get("type") == "mod" else cfg["estrelas"]
+        if (not tipo or not data or not timedelta(0) <= agora - data <= timedelta(days=cfg["dias"])
+                or (p.get("stars") or 0) < minimo or "emulator" in descricao.lower()
+                # Versões automáticas, refeitas a cada mudança no código, não são lançamento.
+                or re.match(r"(continuous|latest|nightly|weekly|digest)", versao, re.IGNORECASE)):
+            continue
+        origem = f"Junta {p['guest']} e {p['host']}" if p.get("guest") and p.get("host") else f"Plataforma de origem: {p.get('platform') or 'não informada'}"
+        pagina = f"https://github.com/{p['repo']}/releases" if p.get("repo") else p.get("url")
+        # A descrição e o número da versão podem mudar na página; título e data ficam os da primeira vez no mês.
+        itens.append(montar(
+            titulo=f"{limpar(p.get('title'))}: nova versão {'do' if tipo in ('mod', 'port nativo') else 'da'} {tipo}",
+            resumo=f"{descricao.rstrip('.')}{'' if descricao.endswith('…') else '.'} {limpar(origem)}. Versão {versao}{', a única publicada até agora' if estreia else ''}.".lstrip(". "),
+            url=pagina, chave=f"{pagina}?mes={data.astimezone(BRT):%Y-%m}", data=data, agora=agora, fonte=cfg["fonte"],
+            secao=cfg["secao"], tema=cfg["tema"], pais="Global", local="Internacional"))
+        if len(itens) >= cfg["limite"]:
+            break
+    return [i for i in itens if i]
 
 
 def coletar(pasta: Path = PASTA_HISTORICO, arquivo: Path = ARQUIVO_PAINEL) -> dict:
@@ -176,6 +203,8 @@ def coletar(pasta: Path = PASTA_HISTORICO, arquivo: Path = ARQUIVO_PAINEL) -> di
     tarefas = [(cfg["nome"], lambda c=cfg: ler_feed(baixar(c["url"]), c, agora)) for cfg in fontes.FEEDS]
     tarefas.append((fontes.IBGE["nome"], lambda: ler_ibge(baixar(fontes.IBGE["url"]), agora)))
     tarefas.append((fontes.HACKER_NEWS["nome"], lambda: coletar_hacker_news(agora)))
+    tarefas.append((fontes.HACKER_NEWS_JOGOS["nome"], lambda: coletar_hacker_news(agora, fontes.HACKER_NEWS_JOGOS)))
+    tarefas.append((fontes.CATALOGO["nome"], lambda: ler_catalogo(baixar(fontes.CATALOGO["url"]), agora)))
 
     recebidas, situacao = [], []
     for nome, tarefa in tarefas:
