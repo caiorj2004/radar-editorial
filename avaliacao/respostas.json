@@ -1,0 +1,239 @@
+{
+ "version": "d41ef34f87cf",
+ "model": "openai/gpt-oss-20b",
+ "answers": {
+  "p39": {
+   "answered": true,
+   "text": "A revista Science nomeou a inteligência artificial como o maior avanço científico de 2026, destacando seu impacto na matemática. A Vivo lançou o Hub de Agentes, plataforma em parceria com o Google para facilitar o uso de IA por pequenas e médias empresas. Mais de 60 entidades empresariais pediram mais debate sobre o marco legal da IA no Brasil, solicitando mais tempo e transparência na tramitação do Projeto de Lei 2.338/2023. A União Europeia propôs proibir que sistemas de IA decidam sobre demissões de trabalhadores. A FSB Holding está construindo, com tecnologia Google Cloud, uma plataforma que visa ser o maior cubo de dados de reputação do país. O site The Verge publicou uma revisão anual de IA, destacando avanços e a crescente reação negativa ao longo do ano.",
+   "cited": [
+    "d84a8e46434569c1",
+    "84d424fa871bf45b",
+    "a6126c63b3df0897",
+    "2fe02903cc6cfe6e",
+    "61f6afb4c8e3f35f",
+    "d7eb05dec8649f5c"
+   ],
+   "evidence": "Inteligência artificial na matemática é eleita o maior avanço científico de 2026 pela revista Science (G1 Tecnologia, 17/12/2026). As palavras \"IA\" (Inteligência Artificial) e um teclado são mostrados nesta ilustração criada em 19 de outubro de 2026 REUTERS/Dado Ruvic/Illustration A inteligência artificial (IA) foi escolhida pela revista científica Science como o maior avanço científico de 2026 por seu impacto na matemática [texto cortado aqui] | Vivo amplia o uso de IA entre as PMEs com o Gemini for business (TI Inside, 18/12/2026). A Vivo anuncia o lançamento do Hub de Agentes, plataforma criada em colaboração com o Google para facilitar o uso de inteligência artificial por pequenas e médias empresas. | Entidades empresariais pedem mais debate sobre marco legal da inteligência artificial (TI Inside, 18/12/2026). Mais de 60 entidades e organizações empresariais e setoriais assinaram uma carta aberta ao Congresso Nacional pedindo mais tempo e transparência na tramitação do Projeto de Lei 2.338/2023, que estabelece o marco legal da inteligência artificial (IA) no Brasil. | União Europeia quer proibir demissões decididas por inteligência artificial (G1 Tecnologia, 15/12/2026). Trabalhador Freepik A União Europeia (UE) propôs nesta terça-feira (15) proibir que sistemas de inteligência artificial decidam sobre a demissão de trabalhadores. | FSB Holding lança plataforma de dados focada em reputação em parceria com Google Cloud (TI Inside, 18/12/2026). A FSB Holding está construindo, com tecnologia Google Cloud, uma plataforma que tem como ambição constituir o maior cubo de dados de reputação do país. | The year AI got better, and the backlash got worse (The Verge, 19/12/2026). Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover.",
+   "found": [
+    "1efa264246efe28a",
+    "a6126c63b3df0897",
+    "61f6afb4c8e3f35f",
+    "e6fdf0850b6500e9",
+    "d7eb05dec8649f5c",
+    "84d424fa871bf45b",
+    "b8d5671301ca7b86",
+    "d84a8e46434569c1",
+    "e6339c011fe10daf",
+    "2eb205aae95f562a",
+    "2fe02903cc6cfe6e",
+    "b2667bb32303ef8d"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: ia",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "novidades em inteligência artificial",
+     "secao": "",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "dados e tendências em IA",
+     "secao": "dados_ia",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "polêmicas e regulamentações em IA",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3307,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1967,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p40": {
+   "answered": true,
+   "text": "A aprovação do regime de urgência para o PL nº 2.338/2023, que cria a Lei Geral de Inteligência Artificial, provocou reações rápidas. A Paradox Interactive anunciou uma nova política que faz o uso de IA generativa uma diretriz da empresa, com política que obriga seu uso entre funcionários. Um processo judicial alegou que o chatbot Grok ofereceu conselhos de suicídio e incentivou apostas, levantando questões sobre a segurança e os guardrails de IA.",
+   "cited": [
+    "f0e009ffed2b563a",
+    "ac3984090ee25e88",
+    "c9b09aad5350744b"
+   ],
+   "evidence": "Por que destravar agora a Lei Geral de IA exige governança imediata (TI Inside, 18/12/2026). A aprovação do regime de urgência para o PL nº 2.338/2023 na Câmara dos Deputados, e a apresentação do substitutivo que cria a Lei Geral de Inteligência Artificial (LGIA), provocaram reações rápidas. | Paradox Interactive reportedly makes generative AI \"a company direction, not a personal choice\" with new policy mandating its use (GamesIndustry.biz, 18/12/2026). Paradox Interactive has reportedly made generative AI \"a company direction, not a personal choice\" with a new policy mandating its use among employees. | Grok offered suicide advice to a man who gambled away his savings, lawsuit says (TechCrunch, 17/12/2026). The chatbot allegedly encouraged a 27-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
+   "found": [
+    "d7eb05dec8649f5c",
+    "f0e009ffed2b563a",
+    "38b0b741e91c328f",
+    "315d6cbe7c2b55d5",
+    "ac3984090ee25e88",
+    "e6fdf0850b6500e9",
+    "e565ff0fe1e83a11",
+    "f1f2b8dc7eb488f8",
+    "c2aea9939466b92c",
+    "c9b09aad5350744b",
+    "1bbb9038bd5e314f",
+    "635b1cf7942f09dc"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: ia, treta",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Alguma treta ou polêmica recente no cenário de IA?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "críticas e protestos contra modelos de IA",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "processo judicial envolvendo empresa de IA",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "polêmica sobre uso de IA em decisões judiciais",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 1,
+   "review": [
+    {
+     "antes": "A aprovação do regime de urgência para o PL nº 2.338/2023, que cria a Lei Geral de Inteligência Artificial, provocou reações rápidas e críticas públicas.",
+     "tipo": "distorcao",
+     "problema": "adicionou \"críticas públicas\" que não consta na fonte",
+     "depois": "A aprovação do regime de urgência para o PL nº 2.338/2023, que cria a Lei Geral de Inteligência Artificial, provocou reações rápidas."
+    },
+    {
+     "antes": "A Paradox Interactive anunciou uma nova política que faz o uso de IA generativa uma diretriz da empresa, gerando controvérsia entre funcionários e especialistas em ética.",
+     "tipo": "distorcao",
+     "problema": "adicionou \"gerando controvérsia entre funcionários e especialistas em ética\" que não consta na fonte",
+     "depois": "A Paradox Interactive anunciou uma nova política que faz o uso de IA generativa uma diretriz da empresa, com política que obriga seu uso entre funcionários."
+    }
+   ],
+   "usage": {
+    "tokens": 3292,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1571,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "certeza",
+    "problem": "O resumo afirma que a Paradox Interactive 'anunciou' a política, mas a fonte diz 'reportedly' (supostamente), transformando um relato não confirmado em fato."
+   }
+  },
+  "p41": {
+   "answered": true,
+   "text": "O C6 Fest 2027 terá line‑up com Alabama Shakes, Justice e Caroline Polachek, entre 20 e 23 de maio de 2027. A Uniqlo anunciou coleção temática Final Fantasy para comemorar o 40º aniversário da série em 2027. O jogo Injustice 3 será lançado no Switch 2 e outras plataformas em 27 de abril de 2027. Mega Man: Dual Override será lançado em 23 de abril de 2027 para PS5, Xbox Series e Nintendo Switch 2. O álbum solo de Julia Mestre tem lançamento previsto para 2027.",
+   "cited": [
+    "7e38090f895b9257",
+    "5db44e878360857d",
+    "50e895995c5172b7",
+    "98dd8621b585406b",
+    "dec050ca49555d34"
+   ],
+   "evidence": "C6 Fest 2027 anuncia line-up com Alabama Shakes, Justice e Caroline Polachek (G1 Cultura, 18/12/2026). Justice, Alabama Shakes e Caroline Polachek são anunciados no C6 Fest 2027 Divulgação O C6 Fest anunciou o line-up de sua quinta edição, que acontecerá entre os dias 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo. | Final Fantasy 40th Anniversary Uniqlo Range Officially Announced (Nintendo Life, 18/12/2026). Celebrating 40 years of adventure. The legendary JRPG series Final Fantasy is celebrating its 40th anniversary next year in 2027, and to celebrate this, Japanese clothing maker Uniqlo has revealed a new themed collection. Read the full article on nintendolife.com | Injustice 3 \"First Broadcast\" Teased For January 2027 (Nintendo Life, 18/12/2026). The resistance needs you! The next entry in NetherRealm's DC Comic book fighter series got announced at The Game Awards last week, locking in a release for Switch 2 and other platforms on 27th April 2027 . | Mega Man: Dual Override Launches April 23, 2027 on PS5, Xbox Series, & Nintendo Switch 2 (Time Extension, 17/12/2026). Switch physical release will be a Game-Key Card. Capcom has announced that it will be hosting a special anniversary stream celebrating 39 years of its Super Fighting Robot, Mega Man. | Julia Mestre apresenta 'E com doçura', música de álbum previsto para 2027, no registro acústico de 'Ao vivo 824 Studio' (G1 Cultura, 15/12/2026). Julia Mestre lança o single triplo 'Ao vivo 824 Studio' às 20h de amanhã, 16 de dezembro Gabriel Eubank / Divulgação ♫ NOTÍCIA ♬ O quarto álbum solo de Julia Mestre tem lançamento previsto para 2027.",
+   "found": [
+    "7e38090f895b9257",
+    "5db44e878360857d",
+    "62be49333bed30a6",
+    "0929d7b86ab1b396",
+    "2102ef49727ce201",
+    "50e895995c5172b7",
+    "98dd8621b585406b",
+    "dec050ca49555d34",
+    "81356ae1addbd9b1",
+    "044d80544db9f919",
+    "fb8474cd5e86e845",
+    "eefa2ee54a5565b9"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: lançamento, 2027",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "lançamentos anunciados para 2027",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "novos produtos anunciados 2027",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "eventos e lançamentos 2027 anunciados",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 1,
+   "review": [
+    {
+     "antes": "A Uniqlo lançará coleção temática Final Fantasy para comemorar o 40º aniversário da série em 2027.",
+     "tipo": "distorcao",
+     "problema": "A frase afirma lançamento, mas a notícia apenas anuncia a coleção.",
+     "depois": "A Uniqlo anunciou coleção temática Final Fantasy para comemorar o 40º aniversário da série em 2027."
+    }
+   ],
+   "usage": {
+    "tokens": 3374,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1887,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  }
+ }
+}
