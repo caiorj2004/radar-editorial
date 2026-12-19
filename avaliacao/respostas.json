@@ -1832,6 +1832,179 @@
     "type": "nenhum",
     "problem": ""
    }
+  },
+  "p24": {
+   "answered": true,
+   "text": "A banda Titãs vai voltar a se reunir em 2027 com a formação clássica, exceto Arnaldo Antunes.",
+   "cited": [
+    "c3724df1bb8c2683"
+   ],
+   "evidence": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, mas sem Arnaldo Antunes, para festejar os 30 anos do álbum 'Acústico MTV' (G1 Cultura, 14/12/2026). Charles Gavin (à esquerda), Paulo Miklos, Branco Mello, Nando Reis, Tony Bellotto e Sérgio Britto saem em turnê pelo Brasil de agosto a dezembro de 2027 Pedro Dimitrow / Divulgação ♫ ANÁLISE ♬ Tendência que ainda não deu sinais de desgaste na indústria brasileira do entretenimento musical, as…",
+   "found": [
+    "c83f060a86fa4bbf",
+    "c3724df1bb8c2683",
+    "e2b2b474fda3aedb"
+   ],
+   "searches": [
+    {
+     "consulta": "Que banda de rock vai voltar com os integrantes antigos?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "banda de rock volta com integrantes antigos",
+     "secao": "geral",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2302,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p25": {
+   "answered": true,
+   "text": "Ainda é possível comprar ingresso do The Town, pois o festival terá venda geral de ingressos após o esgotamento do The Town Card.",
+   "cited": [
+    "ac175c7f87bc4b4d"
+   ],
+   "evidence": "The Town Card esgota em 87 minutos; festival ainda terá venda geral de ingressos (G1 Cultura, 15/12/2026). Slipknot e Marilyn Manson estão entre as atrações do The Town 2027 Flávio Moraes/G1 e AP As vendas do The Town Card abriram nesta terça-feira (15) e os ingressos esgotaram em 87 minutos, tempo mais curto na história do festival paulista. O Card permite escolher uma data posteriormente, garantindo…",
+   "found": [
+    "ac175c7f87bc4b4d",
+    "e614739d6b6fe0d0",
+    "e6fdcdd9e1392606",
+    "01711490f473ecb6",
+    "8792daf308cab1f6",
+    "42b63eea44e0026c",
+    "70a7cf449e73210c",
+    "428e48b3baf1f8d7",
+    "23793cbb2274b2a3",
+    "61d6bdf8d7ac2d75",
+    "88948abd0f2a7974",
+    "1339c0f9b18a9b46"
+   ],
+   "searches": [
+    {
+     "consulta": "Ainda dá para comprar ingresso do The Town?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "The Town ingresso",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3116,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p26": {
+   "answered": true,
+   "text": "Um terremoto de magnitude 5,8 atingiu a província de Gansu, na China, causando pelo menos 61 mortes e danos a milhares de casas.",
+   "cited": [
+    "e349e98887b450d2"
+   ],
+   "evidence": "Terremoto na China mata pelo menos 61 pessoas e danifica casas (Agência Brasil, 14/12/2026). Um terremoto de magnitude 5,8 matou pelo menos 61 pessoas, feriu mais de 100 e danificou milhares de casas no noroeste da China nesta segunda-feira (14), informou a mídia estatal. O terremoto atingiu uma área rural e montanhosa na província de Gansu às 5h13 de hoje, perto da fronteira com a região…",
+   "found": [
+    "e349e98887b450d2",
+    "f7a2398e02974ce9",
+    "0b4b88fd610f810e",
+    "4e3ff49990dd87eb",
+    "dfed90ae1a2b3950",
+    "26f1caeb788f963b"
+   ],
+   "searches": [
+    {
+     "consulta": "Teve tremor de terra em algum país da Ásia?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "tremor de terra em país da Ásia",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2595,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p27": {
+   "answered": true,
+   "text": "Quem perdeu um ou dois dias da prova regular do Enem 2026 pode solicitar reaplicação. A reaplicação será realizada nesta terça (15) e quarta (16) de dezembro.",
+   "cited": [
+    "98bbab70c828936e",
+    "a08cd4d6db478ea5"
+   ],
+   "evidence": "Inep reaplica Enem a partir de hoje para quem perdeu provas regulares (Agência Brasil, 15/12/2026). O Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep) reaplica nesta terça (15) e quarta-feira (16) o Exame Nacional do Ensino Médio (Enem) 2026 para os inscritos que perderam um ou dois dias de provas da aplicação regular, realizada nos dias 8 e 15 de novembro. Somente… | Enem 2026: saiba como consultar local de reaplicação de provas (Agência Brasil, 14/12/2026). Os candidatos que têm direito à reaplicação do Exame Nacional do Ensino Médio (Enem) 2026 já podem consultar o local onde farão as provas nesta terça (15) e quarta-feira (16). Para os inscritos que tiveram a solicitação de reaplicação aprovada pelo Instituto Nacional de Estudos e Pesquisas…",
+   "found": [
+    "731d784189c827bf",
+    "98bbab70c828936e",
+    "a08cd4d6db478ea5",
+    "c55858bc17a2b3c2",
+    "60ea99af9521a8e8",
+    "3d58a2e50b7a3169",
+    "440a842841473bb9"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem faltou à prova do ensino médio vai ter outra chance?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "faltou à prova do ensino médio vai ter outra chance",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2574,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que quem perdeu as provas 'pode solicitar reaplicação', sugerindo que o processo de solicitação ainda está aberto ou é uma ação futura do candidato, enquanto o texto de origem indica que a reaplicação já está agendada para os dias 15 e 16 e que os candidatos 'já podem consultar o local', o que implica que a solicitação foi previamente aprovada."
+   }
   }
  }
 }

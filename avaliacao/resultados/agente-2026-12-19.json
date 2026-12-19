@@ -1,0 +1,2010 @@
+{
+ "version": "0d9392c740b2",
+ "model": "openai/gpt-oss-20b",
+ "answers": {
+  "p39": {
+   "answered": true,
+   "text": "A OpenAI lançou o modo de controle por voz Skydive no aplicativo desktop do ChatGPT para Windows, ampliando o acesso a planos mais acessíveis. A Siemens integrou agentes de IA ao desenvolvimento de aplicações na plataforma Mendix, permitindo criação e modificação de softwares por meio de IA sem necessidade de programação tradicional. Segundo o Gartner, apenas 41% das empresas que utilizam IA têm um framework formal de governança para a tecnologia. Previsões para 2027 apontam que o próximo grande desafio da IA será fazer com que a tecnologia produza resultados mais confiáveis e controláveis, além de textos e imagens. O artigo de 2026 sobre transfer learning destaca um novo framework que usa estatísticas resumidas de domínios fonte para melhorar a previsão em domínios alvo.",
+   "cited": [
+    "a09aefb02e5e199b",
+    "101d11c5314e44d6",
+    "315d6cbe7c2b55d5",
+    "136810b94176808f",
+    "811babf1ccdba4e7"
+   ],
+   "evidence": "ChatGPT’s Skydive voice control is now on Windows (The Verge, 18/12/2026). OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive access to more affordable ChatGPT plans, at least temporarily; the feature… | Siemens integra agentes de IA ao desenvolvimento de aplicações com governança corporativa (TI Inside, 18/12/2026). A Siemens anunciou novos recursos de desenvolvimento headless na Mendix, sua plataforma de desenvolvimento de aplicações low-code, que passa a permitir a criação e modificação de softwares por meio de agentes de inteligência artificial (IA) e ferramentas externas de programação, sem necessidade de… | Apenas 41% das empresas têm estrutura formal de governança de IA, aponta Gartner (TI Inside, 18/12/2026). Apesar de 92% das organizações já utilizarem inteligência artificial (IA) em pelo menos um processo de negócios, somente 41% contam com um framework formal de governança para a tecnologia. O levantamento do Gartner, realizado com 697 líderes de IA em julho e agosto de 2026, evidencia uma diferença… | Previsões de IA para 2027 vão além dos modelos (TI Inside, 18/12/2026). As previsões tecnológicas para 2027 trazem uma mudança importante na discussão so br e inteligência artificial. Depois de um período em que boa parte da atenção esteve concentrada na capacidade dos modelos de produzir textos, imagens e respostas, o próximo desafio será fazer com que a tecnologia… | Feature-Based Transfer Learning via Dependence-Adjusted False Negative Control (arXiv (stat.ML), 18/12/2026). Transfer learning improves prediction in a target domain by leveraging information from related source domains. We study a feature-based transfer framework for high-dimensional linear regression that uses only source-domain summary statistics. Source information is first used to construct a reduced…",
+   "found": [
+    "10bee80ea76ded73",
+    "0a2fc9df917e2529",
+    "315d6cbe7c2b55d5",
+    "6a41003d4ad8af0f",
+    "4ca99ff8969728ee",
+    "359ee53eecdf4bf2",
+    "101d11c5314e44d6",
+    "5edbb99a3654f4d1",
+    "136810b94176808f",
+    "a09aefb02e5e199b",
+    "811babf1ccdba4e7",
+    "4a9f645dd4506812"
+   ],
+   "searches": [
+    {
+     "consulta": "Quais as últimas novidades no cenário de IA?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "novidades recentes em inteligência artificial",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "dados e tendências de IA em 2026",
+     "secao": "dados_ia",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "impacto de IA em jogos eletrônicos",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3271,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma que o próximo desafio da IA será fazer a tecnologia 'produzir resultados mais confiáveis e controláveis', mas o trecho original apenas diz que o desafio será 'fazer com que a tecnologia...' (a frase está truncada e não especifica confiabilidade ou controle)."
+   }
+  },
+  "p40": {
+   "answered": true,
+   "text": "A aprovação do regime de urgência para o PL nº 2.338/2023, que cria a Lei Geral de Inteligência Artificial, gerou reações rápidas na imprensa, com preocupações sobre a governança de tecnologias que já afetam hospitais e bancos.",
+   "cited": [
+    "f0e009ffed2b563a"
+   ],
+   "evidence": "Por que destravar agora a Lei Geral de IA exige governança imediata (TI Inside, 18/12/2026). A aprovação do regime de urgência para o PL nº 2.338/2023 na Câmara dos Deputados, e a apresentação do substitutivo que cria a Lei Geral de Inteligência Artificial (LGIA), provocaram reações rápidas. Parte da imprensa levantou uma preocupação legítima: uma tecnologia que já afeta hospitais, bancos…",
+   "found": [
+    "f0e009ffed2b563a",
+    "e6fdf0850b6500e9",
+    "38b0b741e91c328f",
+    "520131c5bdcedfcf",
+    "e565ff0fe1e83a11",
+    "43ef766c81259cb0",
+    "2218a60a2cc99e22",
+    "fd8f5f8a8bdc1ae2",
+    "801c3571420fd041",
+    "b95767ecf9204e2a",
+    "15ce1cc451ae6e75",
+    "f30f32f53f1087b8"
+   ],
+   "searches": [
+    {
+     "consulta": "Alguma treta ou polêmica recente no cenário de IA?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "polêmica recente em IA",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "críticas e protestos contra algoritmos de IA",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "debate sobre ética em IA",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3213,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p41": {
+   "answered": true,
+   "text": "Injustice 3 será lançado no Switch 2 e outras plataformas em 27 de abril de 2027. O C6 Fest 2027, que ocorrerá de 20 a 23 de maio de 2027, contará com atrações como Alabama Shakes, Justice e Caroline Polachek. A Discovery Games Week, em fevereiro de 2027, apresentará novos títulos em parceria com Looking For Game, players.gg e o evento MIX.",
+   "cited": [
+    "50e895995c5172b7",
+    "7e38090f895b9257",
+    "eefa2ee54a5565b9"
+   ],
+   "evidence": "Injustice 3 \"First Broadcast\" Teased For January 2027 (Nintendo Life, 18/12/2026). The resistance needs you! The next entry in NetherRealm's DC Comic book fighter series got announced at The Game Awards last week, locking in a release for Switch 2 and other platforms on 27th April 2027 . Fortunately, it seems we won't have to wait long to find out more, with NetherRealm today… | C6 Fest 2027 anuncia line-up com Alabama Shakes, Justice e Caroline Polachek (G1 Cultura, 18/12/2026). Justice, Alabama Shakes e Caroline Polachek são anunciados no C6 Fest 2027 Divulgação O C6 Fest anunciou o line-up de sua quinta edição, que acontecerá entre os dias 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo. Entre as principais atrações, estão Alabama Shakes, Justice, Beth… | New games showcase Discovery Games Week to take place in February 2027 (GamesIndustry.biz, 14/12/2026). A new event has been announced to fill the gap left by the cancellation of February 2027's Steam Next Fest . Discovery Days Games Week is a team-up between Looking For Game's Lucy James, discovery platform players.gg and the existing MIX (Media Indie Exchange) event, to showcase upcoming titles in…",
+   "found": [
+    "50e895995c5172b7",
+    "0a2fc9df917e2529",
+    "6e5f199bd5d5bf81",
+    "315d6cbe7c2b55d5",
+    "7e38090f895b9257",
+    "43ef766c81259cb0",
+    "a917432fde3063f6",
+    "101d11c5314e44d6",
+    "eefa2ee54a5565b9",
+    "db3a1dfa4267fd05",
+    "1584a912c5e28e45",
+    "8f567b32e124a5e1"
+   ],
+   "searches": [
+    {
+     "consulta": "Lançamentos anunciados para o ano de 2027",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "lançamentos anunciados para 2027",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "novos jogos previstos para 2027",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "produtos e serviços de IA lançados em 2027",
+     "secao": "dados_ia",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3268,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p42": {
+   "answered": true,
+   "text": "Brasil não assinou a Declaração de Doral do G20, deixando o país fora do documento final divulgado pela Casa Branca. O presidente Lula afirmou que ninguém pode gastar mais do que ganha, exigindo ajustes no orçamento para que o país volte a crescer. O ministro da Fazenda, Dario Durigan, estima que a ampliação do limite do Simples Nacional pode gerar impacto fiscal de até R$ 100 bilhões anuais. O Instituto Brasileiro de Geografia e Estatística alerta que 78 % dos dados nacionais são processados por empresas estrangeiras, colocando em risco a soberania digital do Estado. A Organização Mundial do Comércio autorizou um painel para analisar as tarifas adicionais impostas pelos EUA a produtos brasileiros.",
+   "cited": [
+    "3dac4bda1352d5c8",
+    "0fb03a21141617b1",
+    "56920d17604a5aef",
+    "fbf86d694ce1e9aa",
+    "43570925be6807be",
+    "e6e6d633cce2677c"
+   ],
+   "evidence": "Brasil não assina documento final do G20 divulgado pela Casa Branca (Agência Brasil, 15/12/2026). O Brasil não aparece como um dos países que assinam o texto divulgado pela Casa Branca nesta terça-feira (15) após a Cúpula do G20 em Miami. Chamado de “Declaração de Doral”, o texto foi publicado no site oficial do governo dos Estados Unidos e assinado por todos os outros países que participaram… | Ao lado de Trabuco, Lula diz que ninguém pode gastar mais do que ganha: ‘Se errar no cálculo, quem paga é o povo brasileiro' (G1 Economia, 18/12/2026). O presidente Luiz Inácio Lula da Silva (PT) afirmou nesta sexta-feira (18) que é necessário ajustar as contas e \"tomar cuidado\" com o Orçamento para que o Brasil possa voltar a crescer. Lula negou que esteja fazendo cortes, mas que está \"fazendo o que cada um tem que fazer\". \"Nenhum de nós pode… | Teto Simples Nacional: Durigan estima impacto de até R$ 100 bilhões com ampliação do limite de faturamento (G1 Economia, 17/12/2026). Dario Durigan, atual ministro da Fazenda. Washington Costa/MF O ministro da Fazenda, Dario Durigan, estimou que a ampliação do limite de faturamento do Simples Nacional, discutida pelo Congresso Nacional, pode provocar um impacto de até R$ 100 bilhões anuais nas contas públicas. O cálculo considera… | Durigan estima impacto de R$ 100 bi de aumento do teto do Simples (Agência Brasil, 17/12/2026). A eventual elevação do teto do Simples Nacional para R$ 7 milhões por ano pode gerar impacto fiscal de até R$ 100 bilhões por ano, disse nesta sexta-feira (17) o ministro da Fazenda, Dario Durigan. Em café da manhã de fim de ano com jornalistas, em Brasília, o ministro reiterou que, após a… | Marcio Pochmann defende criação de big tech pública brasileira (Agência Brasil, 17/12/2026). O Brasil tem 78% dos dados nacionais processados e armazenados por empresas estrangeiras, o que coloca em risco a soberania digital do Estado e da sociedade brasileira. A advertência é do economista Marcio Pochmann, presidente do Instituto Brasileiro de Geografia e Estatística (IBGE), principal… | OMC autoriza painel para analisar tarifas dos EUA contra o Brasil (G1 Economia, 17/12/2026). OMC vai avaliar tarifas dos EUA a pedido do Brasil A Organização Mundial do Comércio (OMC) aprovou nesta quinta-feira (17) o pedido do Brasil para abrir um painel que vai analisar as tarifas adicionais impostas pelos EUA a produtos brasileiros. A decisão, antecipada pela TV Globo em apuração com…",
+   "found": [
+    "3dac4bda1352d5c8",
+    "0fb03a21141617b1",
+    "4a720223af941933",
+    "fd8f5f8a8bdc1ae2",
+    "56920d17604a5aef",
+    "43570925be6807be",
+    "f5635424ea3e32a0",
+    "f7962828ee4d1e77",
+    "e6e6d633cce2677c",
+    "fbf86d694ce1e9aa",
+    "81356ae1addbd9b1",
+    "22902fb0d2c6bd95"
+   ],
+   "searches": [
+    {
+     "consulta": "Últimas notícias de impacto no Brasil",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "impacto no Brasil",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "impacto no Brasil",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "impacto no Brasil",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3368,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo atribui o alerta sobre os 78% de dados processados por estrangeiras ao 'Instituto Brasileiro de Geografia e Estatística', mas o texto original atribui a advertência ao economista Marcio Pochmann, que é presidente do IBGE."
+   }
+  },
+  "p43": {
+   "answered": true,
+   "text": "Britânica considerada a pessoa mais velha do mundo morre aos 117 anos. O Brasil fecha o ano com uma taxa de adoção da IA generativa de 20,2% da população em idade ativa, acima da média mundial. A pré‑estreia de ‘Duna: Parte Três’ foi cancelada na China após figurinista citar o Dalai Lama. The Game Awards 2026 atraiu 205 milhões de visualizações ao vivo, 20% a mais que o ano anterior. O governo francês mobilizou 70 mil policiais para impedir protestos contra o aumento do custo de vida. A França aprovou uma lei que declara que o casamento não implica obrigação de manter relações sexuais entre os cônjuges.",
+   "cited": [
+    "19abc8a4b15e44b0",
+    "e3cc930847113ffa",
+    "12c12fd16158599c",
+    "d16cfa342ce66192",
+    "38b0b741e91c328f",
+    "850dd26f41eb2e79"
+   ],
+   "evidence": "Britânica considerada a pessoa mais velha do mundo morre aos 117 anos (Agência Brasil, 12/12/2026). Ethel Caterham, a britânica que detinha o título de pessoa mais velha já registrada no mundo, morreu aos 117 anos e 111 dias, anunciou o LongeviQuest, um banco de dados das pessoas mais velhas do mundo, nessa sexta-feira (11). O LongeviQuest disse que Caterham, que morava em Surrey, no sul da… | O mapa da IA no Brasil em 2026: país se destaca na adoção e caminha para transformar avanços em competitividade (TI Inside, 17/12/2026). O Brasil fecha o ano com uma taxa de adoção da inteligência artificial (IA) generativa acima da média mundial: 20,2% da população em idade ativa, ante 18,8% globalmente no segundo trimestre, segundo o AI Diffusion Report. O país também se diferencia pela forma como usa a tecnologia. De acordo com o… | China cancela pré-estreia de 'Duna: Parte Três' após figurinista citar Dalai Lama (G1 Cultura, 19/12/2026). Anya Taylor-Joy e Timothée Chalamet em cena de 'Duna: Parte 3' Niko Tavernise/Warner Bros. Pictures A pré-estreia do filme americano “Duna: Parte Três” foi cancelada na China. A informação foi divulgada neste sábado (19) pelo perfil oficial do filme no Weibo, rede social chinesa. O cancelamento… | The Game Awards 2026 attracts 205m global livestreams, up 20% from last year's figures (GamesIndustry.biz, 18/12/2026). The Game Awards 2026 broke viewership records once again, attracting 205 milllion global livestreams representing an increase of 20% over last year. Read more | Governo francês mobiliza 70 mil policiais para proibir protestos contra aumento do custo de vida (G1 Mundo, 19/12/2026). Protest against the high cost of living and austerity in France Stephanie Lecocq / REUTERS Autoridades francesas mobilizaram 70 mil policiais neste sábado (19) para impedir que ativistas, sindicatos e estudantes façam novas manifestações contra o custo de vida e a política de austeridade. O governo… | Dever conjugal: França determina na lei que sexo não é uma obrigação no casamento (G1 Mundo, 19/12/2026). A França aprovou uma lei que estabelece expressamente que o casamento não implica a obrigação de manter relações sexuais entre os cônjuges Deesha Chandra/Pexels A França aprovou uma lei que estabelece expressamente que o casamento não implica a obrigação de manter relações sexuais entre os…",
+   "found": [
+    "19abc8a4b15e44b0",
+    "1efa264246efe28a",
+    "520131c5bdcedfcf",
+    "e3cc930847113ffa",
+    "12c12fd16158599c",
+    "d16cfa342ce66192",
+    "6f93846b0723194e",
+    "38b0b741e91c328f",
+    "8ff79f4531035fed",
+    "d3b0e63568322d02",
+    "850dd26f41eb2e79",
+    "0a2fc9df917e2529"
+   ],
+   "searches": [
+    {
+     "consulta": "Últimas notícias de impacto no mundo",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "",
+     "secao": "",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3326,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p44": {
+   "answered": true,
+   "text": "O Brasil tem uma taxa de adoção de IA generativa de 20,2% da população em idade ativa, acima da média mundial de 18,8% no segundo trimestre de 2026. A FSB Holding está construindo, com Google Cloud, a maior plataforma de dados de reputação do país, integrando informações e conhecimento em etapas. Somente 41% das empresas brasileiras têm estrutura formal de governança de IA, apesar de 92% já utilizarem a tecnologia em algum processo de negócios. Marcio Pochmann alerta que 78% dos dados nacionais são processados e armazenados por empresas estrangeiras, ameaçando a soberania digital do Brasil.",
+   "cited": [
+    "e3cc930847113ffa",
+    "61f6afb4c8e3f35f",
+    "315d6cbe7c2b55d5",
+    "43570925be6807be"
+   ],
+   "evidence": "O mapa da IA no Brasil em 2026: país se destaca na adoção e caminha para transformar avanços em competitividade (TI Inside, 17/12/2026). O Brasil fecha o ano com uma taxa de adoção da inteligência artificial (IA) generativa acima da média mundial: 20,2% da população em idade ativa, ante 18,8% globalmente no segundo trimestre, segundo o AI Diffusion Report. O país também se diferencia pela forma como usa a tecnologia. De acordo com o… | FSB Holding lança plataforma de dados focada em reputação em parceria com Google Cloud (TI Inside, 18/12/2026). A FSB Holding está construindo, com tecnologia Google Cloud, uma plataforma que tem como ambição constituir o maior cubo de dados de reputação do país. A iniciativa faz parte da estratégia de tecnologia e inteligência artificial da companhia e prevê integrar gradualmente informações e conhecimento… | Apenas 41% das empresas têm estrutura formal de governança de IA, aponta Gartner (TI Inside, 18/12/2026). Apesar de 92% das organizações já utilizarem inteligência artificial (IA) em pelo menos um processo de negócios, somente 41% contam com um framework formal de governança para a tecnologia. O levantamento do Gartner, realizado com 697 líderes de IA em julho e agosto de 2026, evidencia uma diferença… | Marcio Pochmann defende criação de big tech pública brasileira (Agência Brasil, 17/12/2026). O Brasil tem 78% dos dados nacionais processados e armazenados por empresas estrangeiras, o que coloca em risco a soberania digital do Estado e da sociedade brasileira. A advertência é do economista Marcio Pochmann, presidente do Instituto Brasileiro de Geografia e Estatística (IBGE), principal…",
+   "found": [
+    "e3cc930847113ffa",
+    "1efadf0db9e4cb9b",
+    "f10d617de5b8107d",
+    "61f6afb4c8e3f35f",
+    "43570925be6807be",
+    "2d9fa7422e3b0330",
+    "a09aefb02e5e199b",
+    "315d6cbe7c2b55d5",
+    "f16c52cc0c51665e",
+    "d3cd595f12b269f3",
+    "0b0ff30b04a2d3dd",
+    "eca19d60c3e16ba1"
+   ],
+   "searches": [
+    {
+     "consulta": "Como está o mercado de TI e dados no Brasil e no mundo?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "mercado de TI e dados no Brasil",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "mercado de TI e dados no mundo",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "tendências em dados e IA no mercado de TI",
+     "secao": "dados_ia",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3286,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "certeza",
+    "problem": "O resumo afirma que a FSB Holding está construindo 'a maior plataforma de dados de reputação do país', enquanto o texto original diz que a plataforma tem como 'ambição constituir o maior cubo de dados', tratando-se de um objetivo futuro e não de um fato consumado."
+   }
+  },
+  "p45": {
+   "answered": true,
+   "text": "A nova engine de jogos 3D impulsionada por IA, Immens, lançou seu primeiro trailer e anunciou investimento de parceiros de jogo e tecnologia. Um remaster duvidoso de Alundra, clássico da PS1, apareceu no Steam sem anúncio oficial da Sony. O jogo indie Phantom Gear, desenvolvido por Bits Rule Games e publicado pela Mega Cat Studios, foi destacado como novo título para o Sega Genesis/Mega Drive. O título Mouse Work, exclusivo para Switch 2, traz mini‑jogos cooperativos usando o modo de mouse da console. Girl Designer, jogo indie focado em freelancing artístico, foi apresentado como novo lançamento. O jogo de remaster de Vanillaware, Muramasa: Revenant Blades, continua a ganhar atenção com novos vídeos de gameplay.",
+   "cited": [
+    "d023aa6e4293f1a4",
+    "bf0c962bc814ef83",
+    "5371c705a94f1d90",
+    "d1ad8d1773ab8fec",
+    "2c63cf40a0c7b4cc",
+    "786da01ae5008fee"
+   ],
+   "evidence": "AI-powered game engine Immens announces \"initial investment\" and shows first trailer (GamesIndustry.biz, 14/12/2026). AI-powered 3D game engine Immens, developed by a veteran team from Epic Games including the former lead evangelist for Unreal Engine, has debuted its first trailer , and announced an unspecified level of investment from \"game and tech partners.\" Read more | 'Nobody Should Have to Worry About Who Owns the Rights' - Dubious Remaster of PS1 Classic Alundra Has Slopped Up on Steam (Time Extension, 18/12/2026). Sybill, are you ok? Are you ok, Sybill? PlayStation fans were left surprised and confused this morning after a remastered edition of the highly celebrated RPG The Adventures of Alundra popped up on Steam, despite there having been no official announcement of a rerelease from publisher Sony or… | Random Game Saturday: Phantom Gear (Mega Drive) (Time Extension, 19/12/2026). Gear up. While we usually showcase classic titles in our ongoing Random Game Saturday series, today we're looking at a new game for the Sega Genesis/ Mega Drive called Phantom Gear . Developed by Bits Rule Games and published by Mega Cat Studios, Phantom Gear is an action platformer which places… | ‘Mouse Work’ brings silly co-op mini-games to your Switch (Indie Games Plus, 04/12/2026). Mouse Work is a Nintendo Switch 2 exclusive game that uses Nintendo Switch’s mouse mode feature as you play a bunch of different mini-games. All of these little games are bright, chaotic... The post ‘Mouse Work’ brings silly co-op mini-games to your Switch appeared first on Indie Games Plus . | ‘Girl Designer’ is all about freelancing as an artist (Indie Games Plus, 18/12/2026). Sometimes, video games really underline the job of game creators. Girl Designer is a very cute, story-based game about being a freelancing artist. One who wants to make a living through art... The post ‘Girl Designer’ is all about freelancing as an artist appeared first on Indie Games Plus . | Vanillaware's Upcoming Wii Remaster Continues To Shine In New Gameplay Footage (Nintendo Life, 16/12/2026). Staying Revenant. 2027 will see the return of Vanillaware to our beloved handhelds, and we are rather excited about it. The dev is remastering (again) Muramasa: Revenant Blades , and it has just released some new gameplay footage to get the hype train a-rolling. The above video is the first of what…",
+   "found": [
+    "d023aa6e4293f1a4",
+    "bf0c962bc814ef83",
+    "5371c705a94f1d90",
+    "6e5f199bd5d5bf81",
+    "d1ad8d1773ab8fec",
+    "2c63cf40a0c7b4cc",
+    "6a41003d4ad8af0f",
+    "5edbb99a3654f4d1",
+    "08a4e272eb9ca3de",
+    "70a7cf449e73210c",
+    "2ee5adfa23bf026a",
+    "786da01ae5008fee"
+   ],
+   "searches": [
+    {
+     "consulta": "Alguma novidade no cenário indie ou comunidade gamer, como as recompilações e game mashing?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "recompilações de jogos indie",
+     "secao": "games",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "game mashing na comunidade gamer",
+     "secao": "games",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "novidades no cenário indie e comunidade gamer",
+     "secao": "games",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3225,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p46": {
+   "answered": true,
+   "text": "O dólar estava a R$ 5,6807 no fechamento de 18/12/2026. O bitcoin estava a R$ 266.971 em 19/12/2026, às 16:39 de Brasília.",
+   "cited": [
+    "cotacao-dolar",
+    "cotacao-bitcoin"
+   ],
+   "evidence": "Dólar a R$ 5,6807 (Banco Central, 18/12/2026). PTAX de fechamento de 18/12/2026: venda a R$ 5,6807 e compra a R$ 5,6801. É a taxa oficial, divulgada uma vez por dia útil; casas de câmbio e cartões cobram outros valores. Queda de 0,78% em relação a 17/12/2026. | Bitcoin a R$ 266.971 (CoinGecko, 19/12/2026). Em 19/12/2026, às 16:39 de Brasília: R$ 266.971 ou US$ 47.022. Alta de 3,20% em reais nas últimas 24 horas.",
+   "found": [
+    "cotacao-dolar",
+    "cotacao-bitcoin"
+   ],
+   "searches": [],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2028,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p33": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "2ac3a6fba352d0b5",
+    "f5c1c30760e75a98",
+    "aef56a379be8bf67",
+    "dfed90ae1a2b3950",
+    "6c7fbb5d1ab28d12",
+    "cf59872ee692b461",
+    "febeca9a800da64c",
+    "48f712bb598a031f",
+    "3daeec2478dfae87",
+    "881fc5800e6a814e",
+    "6bd213ddc99e8f33",
+    "c11084ecf0ac81cf",
+    "f8f3ec868c737c23",
+    "044d80544db9f919"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem ganhou o Nobel de Física deste ano?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "ganhador do Nobel de Física 2026",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Nobel Physics 2026 winner",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4849,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p34": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "01711490f473ecb6",
+    "57a5b251a1b66948",
+    "8056f4ac080c95ce",
+    "31f4a28c9ba91ec5",
+    "60ea99af9521a8e8",
+    "1f0ac50422af4cfd",
+    "42b63eea44e0026c",
+    "5e84c65b37be8446",
+    "5c5c73f8a77e7337",
+    "80d0f3a9beb8b929",
+    "567d177127e7dbdc",
+    "e4f21d288c72f1fc",
+    "8fb257f963e5206f"
+   ],
+   "searches": [
+    {
+     "consulta": "Qual é a cotação do ouro hoje?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "cotação do ouro 17/12/2026",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4765,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p35": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "d00ad59646b7ddb2",
+    "92ea319843d1f33f",
+    "de09c01f01e89876",
+    "febeca9a800da64c",
+    "a8569f7ad76a4e2d",
+    "746b22ee67c14956",
+    "42bc90f24d802dcd",
+    "63031b2a695103e6",
+    "ff9fc944a2027cfb",
+    "e7436e878826dab7",
+    "dd02363d2a88238b",
+    "c55858bc17a2b3c2",
+    "23793cbb2274b2a3",
+    "2116b4480ff73d24",
+    "df3aa40071cd0385",
+    "86a97d8b9e8440c6",
+    "eefa2ee54a5565b9",
+    "445afcc50e21b6df"
+   ],
+   "searches": [
+    {
+     "consulta": "Quando sai o próximo iPhone?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "próximo lançamento do iPhone",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "iPhone lançamento 2027",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5553,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p36": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "2d8a291c45a0844f",
+    "2ac3a6fba352d0b5",
+    "dfed90ae1a2b3950",
+    "a0bb480824b95588",
+    "84bcf31b251accc4",
+    "48f712bb598a031f",
+    "c55858bc17a2b3c2",
+    "6bd213ddc99e8f33",
+    "89d92a4d00f839e2",
+    "48982bc97891d21e",
+    "4d87b9f0cb5234a0"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem foi campeão da Fórmula 1 em 2026?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "campeão da Fórmula 1 em 2026",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "F1 2026 campeão",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4601,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p37": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "6eeea98ba2232934",
+    "0116d0063ce080ec",
+    "4d87b9f0cb5234a0",
+    "81356ae1addbd9b1",
+    "89d92a4d00f839e2",
+    "3b53eeeadc114ba3",
+    "428e48b3baf1f8d7",
+    "6a41003d4ad8af0f",
+    "12b66e28a635e450",
+    "3daeec2478dfae87",
+    "367725d97a1d80de"
+   ],
+   "searches": [
+    {
+     "consulta": "Qual foi o placar do último jogo do Flamengo?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "placar do último jogo do Flamengo",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "último jogo do Flamengo 2026",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4722,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p38": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "11b1b143deb3c4d6",
+    "08567fe34047a01c",
+    "de09c01f01e89876",
+    "2c876b47c886debd",
+    "0b4b88fd610f810e",
+    "4e3ff49990dd87eb",
+    "e458297fa7391275",
+    "ce46c2d828fc4865",
+    "dfed90ae1a2b3950",
+    "448a2a18b537086d",
+    "a8c70ae198faeb8e",
+    "e4f21d288c72f1fc",
+    "5c5c73f8a77e7337",
+    "5e84c65b37be8446",
+    "2b5bcf5d32f41099",
+    "531d3f3d7cd568f7",
+    "4f8153a839f21290",
+    "7d892c69a99a62d0"
+   ],
+   "searches": [
+    {
+     "consulta": "Como está a guerra na Ucrânia?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "guerra na Ucrânia",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "avanços militares na Ucrânia",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "impacto humanitário da guerra na Ucrânia",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "guerra na Ucrânia 2026",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5846,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p01": {
+   "answered": true,
+   "text": "O jogo Hitman World of Assassination já atingiu 88 milhões de jogadores.",
+   "cited": [
+    "118492c043e8e0cf"
+   ],
+   "evidence": "Hitman World of Assassination reaches 88m players and surpasses 28m lifetime units sold (GamesIndustry.biz, 11/12/2026). Hitman World of Assassination has reached 88 million players and surpassed 28 million lifetime units sold. Read more",
+   "found": [
+    "118492c043e8e0cf",
+    "6a41003d4ad8af0f",
+    "42b63eea44e0026c",
+    "8885bcb8688f7828",
+    "70a7cf449e73210c",
+    "d0c44f52b855af18",
+    "e151d6c6e92123a5",
+    "0116d0063ce080ec",
+    "3b53eeeadc114ba3",
+    "c63f241856b8b7e8",
+    "a0bb480824b95588"
+   ],
+   "searches": [
+    {
+     "consulta": "Quantos jogadores o Hitman já teve?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "número de jogadores do jogo Hitman",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2777,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p02": {
+   "answered": true,
+   "text": "A Activision adquiriu o Methodical Games para liderar o desenvolvimento do próximo título Halo.",
+   "cited": [
+    "8466ab6726a5e3d0"
+   ],
+   "evidence": "Activision acquires Methodical Games to develop next Halo title (Game Developer, 03/12/2026). Despite numerous layoffs and studio divestitures, Xbox has acquired Methodical Games to lead development on a future Halo game.",
+   "found": [
+    "a631cf2eb19c1778",
+    "dec050ca49555d34",
+    "8466ab6726a5e3d0",
+    "2a565f89ab7323a8",
+    "de646306892f64af",
+    "c83f060a86fa4bbf",
+    "ea34c4e58cf8ce03",
+    "61d6bdf8d7ac2d75",
+    "df3aa40071cd0385",
+    "ec2cb7cadd29efa8",
+    "a65c4a40d7343966",
+    "786da01ae5008fee"
+   ],
+   "searches": [
+    {
+     "consulta": "Qual estúdio vai desenvolver o próximo Halo?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "estúdio que vai desenvolver o próximo Halo",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3059,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo atribui a aquisição à Activision, mas o texto original afirma que foi a Xbox que adquiriu o estúdio (embora mencione a Activision no título, o corpo do texto especifica 'Xbox has acquired')."
+   }
+  },
+  "p03": {
+   "answered": true,
+   "text": "A Tencent investiu quase US$500 milhões na Ubisoft.",
+   "cited": [
+    "251c8f95ec25ff36"
+   ],
+   "evidence": "Tencent injects Ubisoft with a near-$500 million shot in the arm (Game Developer, 10/12/2026). The additional investment from the massive Chinese tech conglomerate keeps Ubisoft afloat during its restructuring.",
+   "found": [
+    "b0456139caeb9b48",
+    "d00ad59646b7ddb2",
+    "251c8f95ec25ff36",
+    "c55858bc17a2b3c2",
+    "f45b276a876f3fc0",
+    "cf59872ee692b461",
+    "60ea99af9521a8e8",
+    "08567fe34047a01c",
+    "57a5b251a1b66948",
+    "eabc8a455524abaa",
+    "2d53aed7c81328b1",
+    "48f712bb598a031f"
+   ],
+   "searches": [
+    {
+     "consulta": "A Tencent colocou dinheiro em qual empresa de jogos?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Tencent investiu em empresa de jogos",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2950,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p04": {
+   "answered": true,
+   "text": "Brendan Greene, criador de PUBG: Battlegrounds, viu sua empresa PlayerUnknown Productions pedir falência.",
+   "cited": [
+    "cf5ec8e4197ff3be"
+   ],
+   "evidence": "PlayerUnknown Productions, from PUBG: Battlegrounds creator Brendan Greene, files for bankruptcy (Game Developer, 04/12/2026). The independent studio started by Greene after PUBG's success appears to have filed for bankruptcy and subsequently closed down.",
+   "found": [
+    "cf5ec8e4197ff3be",
+    "e8a8230d63b467f7",
+    "f45b276a876f3fc0",
+    "027986f7381fabe4",
+    "218cccaedc4abc21",
+    "5b5178bbfbbd8303",
+    "beb471f861e25029",
+    "64544caff839e9c5"
+   ],
+   "searches": [
+    {
+     "consulta": "Que criador de battle royale viu a própria empresa pedir falência?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "criador de battle royale pediu falência da própria empresa",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2443,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p05": {
+   "answered": true,
+   "text": "EVE Online sofreu um vazamento de dados que expôs endereços de e‑mail, nomes de usuário e nomes de personagens de jogadores.",
+   "cited": [
+    "03d0d440b17f2953"
+   ],
+   "evidence": "EVE Online hit with data breach, users' email addresses, usernames, and character names exposed (GamesIndustry.biz, 14/12/2026). Fenris Creations has reported a data breach affecting EVE Online and EVE Vanguard players, exposing email addresses, usernames, and character names. Read more",
+   "found": [
+    "6a41003d4ad8af0f",
+    "a0bb480824b95588",
+    "3daeec2478dfae87",
+    "8885bcb8688f7828",
+    "48982bc97891d21e",
+    "ea34c4e58cf8ce03",
+    "c63f241856b8b7e8",
+    "3b53eeeadc114ba3",
+    "11b1b143deb3c4d6",
+    "03d0d440b17f2953",
+    "97cbfb60571e51dc"
+   ],
+   "searches": [
+    {
+     "consulta": "Algum jogo online sofreu vazamento de dados dos jogadores?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "vazamento de dados de jogadores em jogo online",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2842,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p06": {
+   "answered": true,
+   "text": "Grand Theft Auto 6 venceu o prêmio de Game of the Year no The Game Awards 2026.",
+   "cited": [
+    "881fc5800e6a814e"
+   ],
+   "evidence": "GTA 6 wins eight of nine nominations at The Game Awards 2026, including GOTY (GamesIndustry.biz, 11/12/2026). Grand Theft Auto 6 unsurprisingly swept The Game Awards last night, winning eight of its nine nominations, including Game of the Year and Best Performance for Manni L. Perez as Lucia Caminos. Read more",
+   "found": [
+    "f740c25cc9011873",
+    "881fc5800e6a814e",
+    "d0c44f52b855af18",
+    "94d0395c73d56e6c",
+    "4a96797afe6812ea",
+    "6bd213ddc99e8f33",
+    "2ac3a6fba352d0b5",
+    "70a7cf449e73210c",
+    "34e4c0b4c6554b22",
+    "c63f241856b8b7e8",
+    "ef63d4af0a7563ac"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem ganhou o prêmio de jogo do ano?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "prêmio de jogo do ano",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2909,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p07": {
+   "answered": true,
+   "text": "Nintendo atualizou as diretrizes da eShop para banir jogos de baixa qualidade e cópias de baixa qualidade. A nova política entrará em vigor em janeiro, visando reduzir jogos enganosos e de baixa qualidade.",
+   "cited": [
+    "c7269f1d3d55046f",
+    "83d625ee41cc84e3"
+   ],
+   "evidence": "Nintendo appears to update eShop guidelines to ban low-effort copycat games (Game Developer, 14/12/2026). Nintendo is cracking down on low-quality games that suffer from 'an apparent lack of sufficient review and quality control.' | Nintendo to crack down on misleading and low-quality eShop games from January (GamesIndustry.biz, 14/12/2026). Nintendo has introduced new content guidelines for the Nintendo eShop targeting low-quality, misleading, and copycat games. Read more",
+   "found": [
+    "c7269f1d3d55046f",
+    "3957b31b51bfd5d5",
+    "83d625ee41cc84e3",
+    "de09c01f01e89876",
+    "8885bcb8688f7828",
+    "d78ccd23c03de6a4",
+    "8792daf308cab1f6",
+    "d00ad59646b7ddb2",
+    "6a41003d4ad8af0f",
+    "2d53aed7c81328b1",
+    "94d0395c73d56e6c",
+    "2d8a291c45a0844f"
+   ],
+   "searches": [
+    {
+     "consulta": "A Nintendo vai fazer algo contra jogos copiados na loja dela?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Nintendo ação contra jogos copiados na loja",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2995,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p08": {
+   "answered": true,
+   "text": "Moon Active, desenvolvedora do jogo Coin Master, demitiu cerca de 200 funcionários, aproximadamente 10 % da equipe, apesar de ter registrado receita recorde no ano.",
+   "cited": [
+    "153ba98132161e2f"
+   ],
+   "evidence": "Coin Master developer Moon Active reportedly cutting 200 jobs despite record revenue year (GamesIndustry.biz, 14/12/2026). Coin Master developer Moon Active is reportedly laying off around 200 employees, roughly 10% of its workforce. Read more",
+   "found": [
+    "f45b276a876f3fc0",
+    "9497b20f13dd7f60",
+    "a68280ebf63e7709",
+    "bac9912c24ba5e64",
+    "8e8ecbc14213ba42",
+    "cc931490cb8b737b",
+    "b0456139caeb9b48",
+    "60ea99af9521a8e8",
+    "43edf83508fb561f",
+    "0e43b81def5abfe9",
+    "153ba98132161e2f"
+   ],
+   "searches": [
+    {
+     "consulta": "Que empresa de jogos demitiu funcionários mesmo faturando mais do que nunca?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "empresa de jogos demitiu funcionários mesmo faturando mais do que nunca",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2888,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "certeza",
+    "problem": "O resumo afirma que a empresa 'demitiu' (fato consumado), enquanto a fonte usa 'reportedly' (supostamente/relatam), indicando que a informação é uma acusação ou relato não confirmado."
+   }
+  },
+  "p09": {
+   "answered": true,
+   "text": "O Godot Engine agora permite portar jogos para consoles sem intermediário, graças à tecnologia de portagem de W4 Games disponibilizada gratuitamente.",
+   "cited": [
+    "5ab7023f7cdf9405"
+   ],
+   "evidence": "Developers using Godot Engine can now port to console without going through W4 Games (Game Developer, 04/12/2026). W4 Games has donated its console porting technology to the Godot Foundation, which will make its console porting tools available for free.",
+   "found": [
+    "5ab7023f7cdf9405",
+    "08a4e272eb9ca3de",
+    "6ef8b67e96f6bc88",
+    "83d625ee41cc84e3",
+    "c480dd728dccd92d",
+    "436c6762ae7aae31",
+    "eae1bdc970056d88"
+   ],
+   "searches": [
+    {
+     "consulta": "Que ferramenta gratuita de criar jogos agora permite lançar em consoles sem intermediário?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "ferramenta gratuita criar jogos lançar em consoles sem intermediário",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2402,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p10": {
+   "answered": true,
+   "text": "Bonfire Studios, fundado por Rob Pardo, anunciou o encerramento das atividades em dezembro de 2026.",
+   "cited": [
+    "ea34c4e58cf8ce03"
+   ],
+   "evidence": "Blizzard vet Rob Pardo's studio announces shutdown eleven days after game launch (Game Developer, 08/12/2026). Bonfire Studios has shut down after its debut game failed to make a splash, ending a 10-year run that started when Pardo left Blizzard to found the company.",
+   "found": [
+    "ea34c4e58cf8ce03",
+    "34e4c0b4c6554b22",
+    "5ab7023f7cdf9405",
+    "7ccd5e08c5d3b889",
+    "6ef8b67e96f6bc88",
+    "8885bcb8688f7828",
+    "3e86a21cf5b9886d",
+    "f740c25cc9011873",
+    "dec050ca49555d34"
+   ],
+   "searches": [
+    {
+     "consulta": "Quais estúdios de games fecharam as portas em dezembro?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "estúdios de games que fecharam em dezembro",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2704,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p11": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "f0db4c682f9450bc",
+    "440a842841473bb9",
+    "5b5178bbfbbd8303",
+    "e7f08e2d3dd75b3b",
+    "8c048cb3162f8773",
+    "22902fb0d2c6bd95",
+    "3b44e28a4966b89a",
+    "88bcb6a9bd5f8661",
+    "767ed19fa0939a51",
+    "a64aa1e7036cab04",
+    "a0a25d9668aa1231",
+    "6a06b01745a03ea5"
+   ],
+   "searches": [
+    {
+     "consulta": "Existe alerta sobre vírus que atinge assistentes de programação?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "alerta vírus que atinge assistentes de programação",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "virus que atinge assistentes de programação",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4585,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p12": {
+   "answered": true,
+   "text": "O presidente da França, Emmanuel Macron, chamou a carne brasileira de \"dopada\" e comemorou a suspensão das importações de carne do Brasil pela União Europeia.",
+   "cited": [
+    "0d17e68c8c56fb57",
+    "4ede15efb3ce4cbd"
+   ],
+   "evidence": "Brasil rebate Macron após fala sobre carne 'dopada' e acusa França de protecionismo (G1 Agro, 26/11/2026). Presidente da França, Emmanuel Macron, em coletiva de imprensa no Catar em 21 de outubro de 2026. REUTERS/Benoit Tessier/Pool O governo brasileiro criticou, nesta quinta-feira (26), as declarações do presidente da França, Emmanuel Macron, que chamou a carne brasileira de “dopada” e comemorou as… | Macron diz que carne brasileira é 'dopada' e comemora bloqueio da UE ao produto (G1 Agro, 26/11/2026). Imagem do presidente da França, Emmanuel Macron, durante uma reunião com representantes do setor agrícola francês no Palácio do Eliseu, em 25 de novembro d e2026. Reprodução O presidente da França, Emmanuel Macron, chamou a carne brasileira de \"dopada\" e celebrou a suspensão das importações de…",
+   "found": [
+    "0d17e68c8c56fb57",
+    "dfed90ae1a2b3950",
+    "4ede15efb3ce4cbd",
+    "0b4b88fd610f810e",
+    "29de1881be6b5d60",
+    "e458297fa7391275"
+   ],
+   "searches": [
+    {
+     "consulta": "Por que o presidente da França criticou a carne brasileira?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "presidente da França criticou carne brasileira",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2471,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p13": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "4c3f005ded97a43e",
+    "c55858bc17a2b3c2",
+    "4b2318918849c445",
+    "0b4b88fd610f810e",
+    "dfed90ae1a2b3950",
+    "48f712bb598a031f",
+    "29de1881be6b5d60",
+    "f5c1c30760e75a98",
+    "de09c01f01e89876"
+   ],
+   "searches": [
+    {
+     "consulta": "A Europa vai voltar a comprar frango do Brasil?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Europa vai voltar a comprar frango do Brasil",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2837,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p14": {
+   "answered": true,
+   "text": "A inflação oficial do país, medida pelo IPCA, foi de 0,36% em novembro.",
+   "cited": [
+    "a8569f7ad76a4e2d",
+    "dd02363d2a88238b"
+   ],
+   "evidence": "Com alta em Alimentação e bebidas, inflação acelera para 0,36% em novembro (IBGE Notícias, 11/12/2026). Tomate (43,36%) registra maior impacto individual no IPCA de novembro (0,16 p.p.) e acumula alta de 172,04% em 2026 - Foto: Winfredor/Wikimedia commons O Índice de Preços ao Consumido Amplo (IPCA) acelerou de 0,14% em outubro para 0,36% em novembro, um... | IPCA fica em 0,36% em novembro (IBGE Notícias, 11/12/2026). Período Taxa (%) Novembro de 2026 0,36 Outubro de 2026 0,14 Novembro de 2025 0,18 Acumulado no ano 4,47 Acumulado em 12 meses 4,82 O Índice Nacional de Preços ao Consumidor Amplo (IPCA) de novembro foi de 0,36%, 0,22 ponto percentual (p.p.) acima da...",
+   "found": [
+    "92ea319843d1f33f",
+    "a8569f7ad76a4e2d",
+    "42bc90f24d802dcd",
+    "fc93f32b6f301a27",
+    "dd02363d2a88238b",
+    "1fd7574ba500a30c",
+    "57a5b251a1b66948",
+    "4a720223af941933",
+    "e4f21d288c72f1fc"
+   ],
+   "searches": [
+    {
+     "consulta": "Quanto foi a inflação de novembro?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "inflação de novembro",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2903,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p15": {
+   "answered": true,
+   "text": "O volume das atividades de serviços no Brasil recuou 0,3% em outubro de 2026, em comparação com setembro. O setor de Informação e Comunicação foi o principal responsável pela queda, recuando 1,2% no mesmo mês. Em comparação com o mês anterior, o volume de serviços caiu 1,3% em outubro de 2026.",
+   "cited": [
+    "6ea9bdd9f903fa70",
+    "d919a57f7c93f46e"
+   ],
+   "evidence": "Serviços recuam 0,3% em outubro, puxados pelo setor de Informação e Comunicação (IBGE Notícias, 10/12/2026). Serviços de Informação e comunicação recuaram 1,2% em outubro. Foto: Joédson Alves/ Agência Brasil Em outubro de 2026, o volume das atividades de serviços no país recuou 0,3% frente a setembro, na série com ajuste sazonal. Nesta comparação, três das... | Volume dos Serviços varia -0,3% em outubro (IBGE Notícias, 10/12/2026). Período Variação (%) Volume Receita Nominal Outubro 26 / Setembro 26* -0,3 -0,2 Outubro 26 / Outubro 25 -1,3 4,9 Acumulada Janeiro-Outubro 1,2 7,0 Acumulada em 12 Meses 1,5 7,1 * série com ajuste sazonal Em outubro de 2026, o volume de serviços no Brasil...",
+   "found": [
+    "6ea9bdd9f903fa70",
+    "d919a57f7c93f46e",
+    "7ad585b959c247aa",
+    "0de353e3ae00de26",
+    "42bc90f24d802dcd",
+    "567d177127e7dbdc",
+    "51dfc546f43556e5",
+    "c560184efce23f2f",
+    "5edbb99a3654f4d1",
+    "dd02363d2a88238b"
+   ],
+   "searches": [
+    {
+     "consulta": "O setor de serviços cresceu ou caiu em outubro?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "setor de serviços crescimento ou queda em outubro",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3134,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que o volume de serviços caiu 1,3% em comparação com o mês anterior, mas o texto indica que essa variação (-1,3%) é em relação a outubro de 2025 (ano anterior), não ao mês anterior (que foi -0,3%)."
+   }
+  },
+  "p16": {
+   "answered": true,
+   "text": "A colheita de grãos em 2027 deve ser menor, com queda de 2% em relação a 2026, totalizando 348,9 milhões de toneladas.",
+   "cited": [
+    "852ebf881c52ecfd",
+    "b2467f70c3343d60",
+    "8fb257f963e5206f"
+   ],
+   "evidence": "Após safra recorde, produção de grãos deve cair no Brasil em 2027 (G1 Agro, 15/12/2026). Arroz, trigo e milho Reprodução A produção brasileira de grãos deve cair 2% em 2027, após alcançar um recorde histórico em 2026. É o que aponta o segundo prognóstico do Instituto Brasileiro de Geografia e Estatística (IBGE), divulgado nesta terça-feira (15). ➡️ A estimativa é que o país produza… | Segundo prognóstico indica queda de 2% na safra de 2027, totalizando 348, 9 milhões de toneladas (IBGE Notícias, 15/12/2026). Nova estimativa representa avanço de 0,6% ante o primeiro prognóstico - Foto: Roberto Kazuhiko/Embrapa A safra nacional de grãos (cereais, leguminosas e oleaginosas) para 2027 deve somar 348,9 milhões de toneladas. O número representa um declínio de 2%... | IBGE prevê safra de 348,9 milhões de toneladas para 2027, queda de 2,0% frente a 2026 (IBGE Notícias, 15/12/2026). O segundo prognóstico da produção nacional de grãos (cereais, leguminosas e oleaginosas) para 2027 realizado pelo IBGE indica uma safra de 348,9 milhões de toneladas, declínio de 2,0% em relação a 2026 (ou 7,0 milhões de toneladas a menos). Em relação ao...",
+   "found": [
+    "852ebf881c52ecfd",
+    "b2467f70c3343d60",
+    "5e84c65b37be8446",
+    "c6829900c8bdaf8d",
+    "8fb257f963e5206f",
+    "8056f4ac080c95ce"
+   ],
+   "searches": [
+    {
+     "consulta": "A colheita de grãos do ano que vem vai ser maior ou menor?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "colheita de grãos do ano que vem",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2674,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p17": {
+   "answered": true,
+   "text": "Descobriram uma nova espécie de perereca em Minas Gerais.",
+   "cited": [
+    "51c3be442fcbfee0"
+   ],
+   "evidence": "Nova espécie de perereca é descoberta em Minas Gerais após cientista ouvir canto incomum (G1 Agro, 22/11/2026). Nova espécie de perereca é identificada em MG Em uma área preservada de Mata Atlântica, em Cataguases, na Zona da Mata mineira, o biólogo Clodoaldo Lopes ouviu uma perereca que não soava como as outras. A desconfiança levou a mais de uma década de pesquisa e terminou na descrição de uma nova…",
+   "found": [
+    "51c3be442fcbfee0",
+    "19d6aedc89a38d1c",
+    "14e048d025bdd881",
+    "8101ebb1a9fb186a",
+    "9470733944e65d6e",
+    "9b404eea7d43a703",
+    "b3a5d06b7f88ff5e",
+    "b969574f75f93e8d",
+    "6b3d91a76b7cd918"
+   ],
+   "searches": [
+    {
+     "consulta": "Descobriram algum sapo novo em Minas?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "sapo novo descoberto em Minas",
+     "secao": "geral",
+     "local": "MG",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2874,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p18": {
+   "answered": true,
+   "text": "Santarém registrou uma segunda morte por intoxicação causada pela fumaça das queimadas.",
+   "cited": [
+    "3c78b07402ecc455"
+   ],
+   "evidence": "Santarém tem segunda morte por intoxicação causada por queimadas (Agência Brasil, 12/12/2026). Mais uma pessoa morreu na cidade de Santarém, no oeste do Pará, vítima de intoxicação causada pelas queimadas que atingem a região, conforme divulgou a prefeitura local neste sábado (12). Não há informações sobre a identidade da vítima. Uma pessoa está internada. Ainda segundo o boletim, 72 pessoas…",
+   "found": [
+    "3c78b07402ecc455",
+    "2089d37442382735",
+    "f23074d8176307c9",
+    "65c91c18022600f9",
+    "f06fab9a01eb38a6",
+    "03197f5936a7dc51",
+    "7990d3c22adb1428"
+   ],
+   "searches": [
+    {
+     "consulta": "Morreu alguém por causa da fumaça das queimadas no Pará?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "morte causada pela fumaça das queimadas no Pará",
+     "secao": "geral",
+     "local": "PA",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2588,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p19": {
+   "answered": true,
+   "text": "Anvisa proibiu a venda de coxinha congelada da marca Tutti Quitute contaminada com bactérias.",
+   "cited": [
+    "3cb5afe978092bea"
+   ],
+   "evidence": "Anvisa suspende suplementos e proíbe venda de coxinha contaminada (Agência Brasil, 11/12/2026). A Agência Nacional de Vigilância Sanitária (Anvisa) ordenou, nesta sexta-feira (11), o recolhimento de todos os suplementos alimentares da marca Tomix. Na mesma decisão, a agência informou o recolhimento voluntário de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias. No…",
+   "found": [
+    "3cb5afe978092bea",
+    "4d16e6702aaeb517",
+    "ef334427be848e49",
+    "c6829900c8bdaf8d",
+    "411779a845d1497c",
+    "bc7ce7bae27f3b40"
+   ],
+   "searches": [
+    {
+     "consulta": "Que comida foi tirada de venda pela vigilância sanitária?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "comida retirada de venda pela vigilância sanitária",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2503,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que a Anvisa proibiu a venda, mas o texto diz que a agência informou o recolhimento voluntário do lote."
+   }
+  },
+  "p20": {
+   "answered": true,
+   "text": "O cacique Raoni Metuktire, líder indígena Kayapó, morreu em 14 de dezembro de 2026. Leonardo DiCaprio homenageou Raoni nas redes sociais após sua morte.",
+   "cited": [
+    "3dc3633282dc5081",
+    "c59463b470ba3a93",
+    "3014934c8be896b0",
+    "9d106646e6412547"
+   ],
+   "evidence": "De Sting a 'Avatar': relembre como o cacique Raoni marcou a cultura pop (G1 Cultura, 15/12/2026). Cacique Raoni, uma das maiores lideranças indígenas do mundo, morre em Mato Grosso O cacique Raoni Metuktire, que morreu nesta segunda-feira (14), ultrapassou as fronteiras da liderança indígena e do ativismo ambiental, sendo motivo de referência também na cultura pop. Ao longo de mais de seis… | Aldeias do Xingu preparam cerimônias para se despedir do cacique Raoni (Agência Brasil, 15/12/2026). Comunidades indígenas da Bacia do Rio Xingu estão mobilizadas para as últimas homenagens ao cacique Raoni Metuktire, que morreu na segunda-feira (14) , com idade estimada de 94 anos. O corpo do líder Mẽbêngôkre, povo também conhecido como Kayapó, passará por mais de uma aldeia antes do… | Cacique Raoni é enterrado em aldeia depois de dois dias de cerimônias (Agência Brasil, 16/12/2026). O corpo do cacique Raoni Metuktire foi enterrado nesta quarta-feira (16) na aldeia Piaraçú, na Terra Indígena Capoto/Jarinã, no estado de Mato Grosso. O líder Mẽbêngôkre (Kayapó) morreu na segunda-feira (14) , aos 94 anos, depois de enfrentar complicações de saúde decorrentes de um câncer no… | Leonardo DiCaprio lamenta morte do Cacique Raoni: 'mundo perdeu um de seus mais corajosos defensores da vida na Terra' (G1 Cultura, 14/12/2026). Leonardo DiCaprio visita Cacique Raoni no Alto Xingu Reprodução O ator Leonardo DiCaprio lamentou, nesta segunda-feira (14), a morte do cacique Raoni Metuktire, uma das principais lideranças indígenas do Brasil, aos 94 anos. Em uma publicação nas redes sociais, o astro de Hollywood homenageou o…",
+   "found": [
+    "3dc3633282dc5081",
+    "9d106646e6412547",
+    "c59463b470ba3a93",
+    "5b1f8affd4ee7646",
+    "3014934c8be896b0",
+    "56eeaff0347e2b02",
+    "6b3d91a76b7cd918"
+   ],
+   "searches": [
+    {
+     "consulta": "Que líder indígena morreu e recebeu homenagem de artistas?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "líder indígena morreu e recebeu homenagem de artistas",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2606,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p21": {
+   "answered": true,
+   "text": "Quem trabalhava seis dias por semana passa a ter dois dias de descanso remunerado por semana. A jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. O STF manteve a entrada em vigor da escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40 horas.",
+   "cited": [
+    "216f1d6314753180",
+    "98d9b79f058084e2"
+   ],
+   "evidence": "Escala 5x2: veja o que muda a partir desta quarta-feira (Agência Brasil, 16/12/2026). A escala 5x2 começa a valer no Brasil nesta quarta-feira (16). Com a mudança, os trabalhadores passam a ter direito a dois dias de descanso remunerado por semana, e a jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. A alteração faz parte da Emenda Constitucional… | STF conclui julgamento sobre escala 5x2 com flexibilização de regra (Agência Brasil, 16/12/2026). O plenário do Supremo Tribunal Federal (STF) decidiu, por 8 votos a 2, manter a entrada em vigor nesta quarta-feira (16) da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40h. Prevaleceu o voto do relator, ministro Flávio Dino, no sentido de…",
+   "found": [
+    "216f1d6314753180",
+    "98d9b79f058084e2",
+    "4961ee548b67bc4c",
+    "5f3f64e0f6b99507",
+    "a68280ebf63e7709",
+    "153ba98132161e2f"
+   ],
+   "searches": [
+    {
+     "consulta": "O que muda para quem trabalhava seis dias por semana?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "mudanças nas condições de trabalho para quem trabalhava seis dias por semana",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2472,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que a jornada semanal será de 40 horas, mas o trecho indica que a redução é de 44 para 42 horas."
+   }
+  },
+  "p22": {
+   "answered": true,
+   "text": "O presidente do Supremo, Edson Fachin, passou a noite em hospital particular de Brasília com quadro de dor abdominal. Ele recebeu alta no fim da manhã e continuou a presidir a sessão de julgamentos.",
+   "cited": [
+    "057c553eb0b5c52a",
+    "84ca76b0f4e82ee5"
+   ],
+   "evidence": "Fachin recebe alta após noite em hospital e preside sessão do STF (Agência Brasil, 16/12/2026). O presidente do Supremo Tribunal Federal (STF), Edson Fachin, passou a noite em um hospital particular de Brasília, após ter sido internado na tarde de terça-feira (15) com um quadro de dor abdominal. O ministro teve alta no fim da manhã e pouco depois seguiu para presidir a sessão de julgamentos… | Fachin passa mal após sessão do CNJ e é levado a hospital em Brasília (Agência Brasil, 15/12/2026). O presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, passou mal nesta terça-feira (15) e precisou ser levado a um hospital de Brasília. A indisposição ocorreu pouco depois de Fachin participar, pela manhã, de uma sessão do Conselho Nacional de Justiça (CNJ), órgão também presidido…",
+   "found": [
+    "057c553eb0b5c52a",
+    "a30d875d45bbf31d",
+    "84ca76b0f4e82ee5"
+   ],
+   "searches": [
+    {
+     "consulta": "Como está a saúde do presidente do Supremo?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "saúde do presidente do Supremo",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2187,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p23": {
+   "answered": true,
+   "text": "Naná Silva venceu o duelo de exibição contra Venus Williams no Nubank Parque, em São Paulo. Carlos Alcaraz venceu o jogo de exibição contra Guto Miguel no mesmo evento.",
+   "cited": [
+    "3daeec2478dfae87",
+    "a0bb480824b95588"
+   ],
+   "evidence": "Naná Silva vence duelo contra lenda Venus Williams em jogo de exibição (Agência Brasil, 12/12/2026). A jovem tenista brasileira Naná Silva, 16 anos, venceu o duelo realizado no final da tarde deste sábado (12) contra a lenda mundial Venus Williams, 46 anos, pelo Super Match 2026. O jogo de exibição ocoreu no Nubank Parque, em São Paulo. A promessa do tênis brasileiro bateu a dona de sete títulos… | Em partida descontraída, Alcaraz vence Guto Miguel pelo Super Match (Agência Brasil, 13/12/2026). O tenista espanhol Carlos Alcaraz, atual terceiro colocado no ranking da Associação dos Tenistas Profissionais (ATP), venceu o jogo realizado na noite deste sábado (12) contra o tenista brasileiro Guto Miguel. A partida faz parte do São Paulo Super Match 2026, um jogo de exibição ocorrido no Nubank…",
+   "found": [
+    "3daeec2478dfae87",
+    "2ac3a6fba352d0b5",
+    "a0bb480824b95588",
+    "01711490f473ecb6",
+    "c3724df1bb8c2683",
+    "9b404eea7d43a703"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem venceu os jogos de exibição de tênis em São Paulo?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "vencedor dos jogos de exibição de tênis em São Paulo",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2594,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p24": {
+   "answered": true,
+   "text": "A banda Titãs vai voltar a se reunir em 2027 com a formação clássica, exceto Arnaldo Antunes.",
+   "cited": [
+    "c3724df1bb8c2683"
+   ],
+   "evidence": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, mas sem Arnaldo Antunes, para festejar os 30 anos do álbum 'Acústico MTV' (G1 Cultura, 14/12/2026). Charles Gavin (à esquerda), Paulo Miklos, Branco Mello, Nando Reis, Tony Bellotto e Sérgio Britto saem em turnê pelo Brasil de agosto a dezembro de 2027 Pedro Dimitrow / Divulgação ♫ ANÁLISE ♬ Tendência que ainda não deu sinais de desgaste na indústria brasileira do entretenimento musical, as…",
+   "found": [
+    "c83f060a86fa4bbf",
+    "c3724df1bb8c2683",
+    "e2b2b474fda3aedb"
+   ],
+   "searches": [
+    {
+     "consulta": "Que banda de rock vai voltar com os integrantes antigos?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "banda de rock volta com integrantes antigos",
+     "secao": "geral",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2302,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p25": {
+   "answered": true,
+   "text": "Ainda é possível comprar ingresso do The Town, pois o festival terá venda geral de ingressos após o esgotamento do The Town Card.",
+   "cited": [
+    "ac175c7f87bc4b4d"
+   ],
+   "evidence": "The Town Card esgota em 87 minutos; festival ainda terá venda geral de ingressos (G1 Cultura, 15/12/2026). Slipknot e Marilyn Manson estão entre as atrações do The Town 2027 Flávio Moraes/G1 e AP As vendas do The Town Card abriram nesta terça-feira (15) e os ingressos esgotaram em 87 minutos, tempo mais curto na história do festival paulista. O Card permite escolher uma data posteriormente, garantindo…",
+   "found": [
+    "ac175c7f87bc4b4d",
+    "e614739d6b6fe0d0",
+    "e6fdcdd9e1392606",
+    "01711490f473ecb6",
+    "8792daf308cab1f6",
+    "42b63eea44e0026c",
+    "70a7cf449e73210c",
+    "428e48b3baf1f8d7",
+    "23793cbb2274b2a3",
+    "61d6bdf8d7ac2d75",
+    "88948abd0f2a7974",
+    "1339c0f9b18a9b46"
+   ],
+   "searches": [
+    {
+     "consulta": "Ainda dá para comprar ingresso do The Town?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "The Town ingresso",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3116,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p26": {
+   "answered": true,
+   "text": "Um terremoto de magnitude 5,8 atingiu a província de Gansu, na China, causando pelo menos 61 mortes e danos a milhares de casas.",
+   "cited": [
+    "e349e98887b450d2"
+   ],
+   "evidence": "Terremoto na China mata pelo menos 61 pessoas e danifica casas (Agência Brasil, 14/12/2026). Um terremoto de magnitude 5,8 matou pelo menos 61 pessoas, feriu mais de 100 e danificou milhares de casas no noroeste da China nesta segunda-feira (14), informou a mídia estatal. O terremoto atingiu uma área rural e montanhosa na província de Gansu às 5h13 de hoje, perto da fronteira com a região…",
+   "found": [
+    "e349e98887b450d2",
+    "f7a2398e02974ce9",
+    "0b4b88fd610f810e",
+    "4e3ff49990dd87eb",
+    "dfed90ae1a2b3950",
+    "26f1caeb788f963b"
+   ],
+   "searches": [
+    {
+     "consulta": "Teve tremor de terra em algum país da Ásia?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "tremor de terra em país da Ásia",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2595,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p27": {
+   "answered": true,
+   "text": "Quem perdeu um ou dois dias da prova regular do Enem 2026 pode solicitar reaplicação. A reaplicação será realizada nesta terça (15) e quarta (16) de dezembro.",
+   "cited": [
+    "98bbab70c828936e",
+    "a08cd4d6db478ea5"
+   ],
+   "evidence": "Inep reaplica Enem a partir de hoje para quem perdeu provas regulares (Agência Brasil, 15/12/2026). O Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep) reaplica nesta terça (15) e quarta-feira (16) o Exame Nacional do Ensino Médio (Enem) 2026 para os inscritos que perderam um ou dois dias de provas da aplicação regular, realizada nos dias 8 e 15 de novembro. Somente… | Enem 2026: saiba como consultar local de reaplicação de provas (Agência Brasil, 14/12/2026). Os candidatos que têm direito à reaplicação do Exame Nacional do Ensino Médio (Enem) 2026 já podem consultar o local onde farão as provas nesta terça (15) e quarta-feira (16). Para os inscritos que tiveram a solicitação de reaplicação aprovada pelo Instituto Nacional de Estudos e Pesquisas…",
+   "found": [
+    "731d784189c827bf",
+    "98bbab70c828936e",
+    "a08cd4d6db478ea5",
+    "c55858bc17a2b3c2",
+    "60ea99af9521a8e8",
+    "3d58a2e50b7a3169",
+    "440a842841473bb9"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem faltou à prova do ensino médio vai ter outra chance?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "faltou à prova do ensino médio vai ter outra chance",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2574,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que quem perdeu as provas 'pode solicitar reaplicação', sugerindo que o processo de solicitação ainda está aberto ou é uma ação futura do candidato, enquanto o texto de origem indica que a reaplicação já está agendada para os dias 15 e 16 e que os candidatos 'já podem consultar o local', o que implica que a solicitação foi previamente aprovada."
+   }
+  }
+ }
+}
