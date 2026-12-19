@@ -116,8 +116,9 @@ def chamar(pedido: dict, chave: str, espera_maxima: int = ESPERA_MAXIMA) -> dict
             elif erro.code >= 500:
                 time.sleep(5)
             else:
-                detalhe = erro.read().decode("utf-8", "replace")[:300]
-                if "json_validate_failed" not in detalhe or refez:
+                corpo = erro.read().decode("utf-8", "replace")
+                detalhe = corpo[:300]
+                if refez or not any(c in corpo for c in ("json_validate_failed", "output_parse_failed")):
                     raise ValueError(f"HTTP {erro.code}: {detalhe}") from None
                 # Às vezes o modelo erra o JSON. Com temperatura 0 erraria igual, então varia um pouco, uma vez só.
                 refez, pedido = True, {**pedido, "temperature": 0.3}
