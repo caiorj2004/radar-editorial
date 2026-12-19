@@ -62,7 +62,9 @@ O modelo supervisionado treina com notícias fora da amostra, usando o tema dado
 
 ## Agente "pergunte às notícias" (em construção)
 
-`radar/agente.py` decide o que consultar: até 3 buscas no histórico, com filtros de assunto, local e período, e as cotações de dólar (PTAX, Banco Central) e bitcoin (CoinGecko). Cada frase da resposta aponta suas fontes, e frases sem fonte ou com números que não estão nas fontes são descartadas em código. `python avaliar_agente.py` mede as respostas.
+`radar/agente.py` decide o que consultar: até 3 buscas no histórico, com filtros de assunto, local e período, e as cotações de dólar (PTAX, Banco Central) e bitcoin (CoinGecko). Cada frase da resposta aponta suas fontes, e frases sem fonte ou com números que não estão nas fontes são descartadas em código. Depois, um segundo modelo (`gpt-oss-120b`) compara cada frase com as notícias citadas e corrige ou corta o que não confere. `python avaliar_agente.py` mede as respostas.
+
+`agente/dicionario.jsonl` é um dicionário de termos: liga o jeito de perguntar ("treta de IA") às palavras que as notícias usam (processo, *lawsuit*, OpenAI, Grok). O significado ajuda o modelo a entender a pergunta, mas não vale como fonte. Em "últimas notícias do Brasil", que não traz assunto, entram as de maior repercussão: as que têm mais notícias parecidas na semana.
 
 ### Busca
 

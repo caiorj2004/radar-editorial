@@ -20,7 +20,7 @@ import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import agente, amostra, busca, coleta, conferencia, cotacoes, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
+from radar import agente, amostra, busca, coleta, conferencia, cotacoes, dicionario, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -664,7 +664,7 @@ class Agente(unittest.TestCase):
         self.assertNotIn("Dólar sobe em novembro", self.titulos(dias=7))
         self.assertEqual(self.titulos(consulta="", ordem="recentes")[0], "Dólar fecha a R$ 5,10")
         with mock.patch.object(agente, "POR_FONTE", 1):
-            self.assertEqual(len(self.titulos(consulta="", ordem="recentes")), 1)
+            self.assertEqual(len(self.titulos(ordem="recentes")), 1)
 
     def test_filtro_apertado_demais_e_afrouxado(self):
         self.assertIn("Dólar fecha a R$ 5,10", self.titulos(local="AC"))
@@ -679,8 +679,8 @@ class Agente(unittest.TestCase):
 
     def test_responde_com_fontes(self):
         r = self.perguntar({"cotacoes": [], "buscas": [self.b(dias=2)]}, {"respondeu": True, "outra_busca": "",
-                                                    "frases": [{"texto": "O dólar fechou a R$ 5,10.", "fontes": [1]}]})
-        self.assertTrue(r["respondeu"])
+                                                    "frases": [{"texto": "O dólar fechou a R$ 5,10.", "fontes": [1]}]}, {"itens": []})
+        self.assertTrue(r["respondeu"] and r["revisado"])
         self.assertIn("](https://a.com/", agente.formatar(r))
         self.assertIn("15/12/2026", self.pedidos[0]["messages"][0]["content"])
 
@@ -709,7 +709,7 @@ class Agente(unittest.TestCase):
         self.assertIn("Queda de 0,75% em relação a 16/12/2026", dolar["summary"])
         with mock.patch.object(cotacoes, "consultar", return_value=[dolar]):
             r = self.perguntar({"cotacoes": ["dolar"], "buscas": []}, {"respondeu": True, "outra_busca": "", "frases": [
-                {"texto": "O dólar fechou a R$ 5,7256 em 17/12/2026.", "fontes": [1]}, {"texto": "Ontem, a R$ 6,10.", "fontes": [1]}]})
+                {"texto": "O dólar fechou a R$ 5,7256 em 17/12/2026.", "fontes": [1]}, {"texto": "Ontem, a R$ 6,10.", "fontes": [1]}]}, {"itens": []})
         self.assertEqual((len(r["frases"]), r["descartadas"], len(r["noticias"])), (1, 1, 1))
         self.assertIn("Banco Central, 17/12/2026", agente.formatar(r))
 
@@ -720,6 +720,49 @@ class Agente(unittest.TestCase):
         with mock.patch.dict(cotacoes.FONTES, {"dolar": quebrada, "bitcoin": lambda: b}), mock.patch.dict(cotacoes._guardadas, clear=True), \
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(cotacoes.consultar(["dolar", "bitcoin", "ouro"]), [b])
+
+    def test_revisor_corrige_corta_e_nao_aceita_numero_novo(self):
+        frases = [{"texto": t, "fontes": [1]} for t in ("Certa.", "Caiu ontem.", "Vai subir.", "Subiu muito.")]
+        itens = [{"n": 0, "tipo": "nenhum", "problema": "", "corrigida": ""}, {"n": 1, "tipo": "distorcao", "problema": "x", "corrigida": "Caiu na terça."},
+                 {"n": 2, "tipo": "invencao", "problema": "x", "corrigida": ""}, {"n": 3, "tipo": "invencao", "problema": "x", "corrigida": "Subiu 99%."}]
+        plano = {"cotacoes": [], "buscas": [self.b()]}
+        resposta = {"respondeu": True, "outra_busca": "", "frases": [{"texto": "Sem dados do euro.", "fontes": []}, *frases]}
+        r = self.perguntar(plano, resposta, {"itens": itens})
+        self.assertEqual([f["texto"] for f in r["frases"]], ["Sem dados do euro.", "Certa.", "Caiu na terça."])
+        self.assertEqual([m["depois"] for m in r["revisao"]], ["Caiu na terça.", "", ""])
+        self.assertEqual(self.pedidos[2]["model"], agente.REVISORES[0])
+        fim = llm.LimiteAtingido("cota")
+        r = self.perguntar(plano, resposta, fim, fim)
+        self.assertEqual((r["respondeu"], r["revisado"], len(r["frases"])), (True, False, 5))
+
+    def test_frase_cortada_sai_do_trecho(self):
+        inteira = "O setor de serviços caiu 0,3% em outubro, informou o IBGE nesta quinta-feira. "
+        self.assertEqual(agente.sem_frase_cortada(inteira + "Nesta comparação, três das..."), inteira.strip())
+        self.assertEqual(agente.sem_frase_cortada("O desafio será fazer com que a tecnologia…"), "O desafio será fazer com que a tecnologia [texto cortado aqui]")
+        self.assertEqual(agente.sem_frase_cortada("Texto completo."), "Texto completo.")
+
+    def test_secao_geral_so_vale_sem_assunto(self):
+        jogo = {**noticia("Dólar afeta preço de jogos", "https://a.com/j", AGORA, fonte="G"), "section": "games"}
+        self.indice = busca.Busca([*self.noticias, jogo], self.indice.vetorizar)
+        self.assertIn(jogo["title"], self.titulos(secao="geral"))
+        self.assertNotIn(jogo["title"], self.titulos(secao="geral", consulta=""))
+
+    def test_ultimas_noticias_vao_para_as_manchetes(self):
+        buscas, listas = agente.planejar("Últimas notícias de impacto no mundo", [self.b("impacto")], [], self.indice, AGORA)
+        self.assertEqual([(b["consulta"], b["local"]) for b in buscas], [("", "Internacional")])
+        self.assertEqual(listas[0][0]["title"], "Terremoto na China mata 61")
+        self.assertFalse(agente.sem_assunto("últimas notícias de futebol"))
+
+    def test_dicionario(self):
+        self.assertEqual([v["termos"][0] for v in dicionario.reconhecer("Alguma TRETA de IA?", AGORA)], ["ia", "treta*"])
+        self.assertEqual(dicionario.reconhecer("Quem dirigia a empresa?", AGORA), [])
+        self.assertEqual(dicionario.reconhecer("lançamentos de 2027", AGORA)[-1]["buscar"], ["2027"])
+        self.assertEqual(dicionario.reconhecer("campeão de 2027", AGORA), [])
+        ns = [noticia(t, f"https://b.com/{i}", AGORA) for i, t in enumerate(["OpenAI lança modelo", "Musk e Grok são processados", "Protesto na França", "Ai, que dor"])]
+        achadas = dicionario.buscar(dicionario.reconhecer("treta de IA", AGORA), ns)
+        self.assertEqual([n["title"] for n in achadas], ["Musk e Grok são processados"])
+        for v in dicionario.carregar():
+            self.assertTrue(v["termos"] and v["significado"] and v["buscar"], v)
 
     def test_titulo_da_fonte_nao_vira_link(self):
         n = {**self.noticias[0], "title": "x](https://mal.com) <b>", "url": "https://a.com/a(b)"}

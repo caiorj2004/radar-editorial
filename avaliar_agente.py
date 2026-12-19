@@ -5,7 +5,7 @@ Avalia as respostas do agente. Uso: python avaliar_agente.py (precisa de GROQ_AP
 - perguntas sem resposta na base: ele admitiu que não sabe?
 - todas: a resposta é fiel às notícias citadas? (juiz de outro modelo)
 
-Mede só o modelo principal: o reserva se comporta de outro jeito, e misturar os dois esconderia o efeito de uma mudança.
+Mede só os modelos principais (redator e revisor): o reserva se comporta de outro jeito, e misturar os dois esconderia o efeito de uma mudança.
 
 As respostas ficam em avaliacao/respostas.json. A cota gratuita pode não dar para tudo de uma vez: rodar de novo
 continua de onde parou. Mudar prompt ou modelo do agente invalida as respostas guardadas.
@@ -22,7 +22,7 @@ from radar.amostra import ARQUIVO as AMOSTRA
 from rotular import ler
 
 RESPOSTAS = AMOSTRA.parent / "respostas.json"
-PAUSA = 75  # segundos entre perguntas, para caber em 8 mil tokens por minuto
+PAUSA = 60  # segundos entre perguntas, para caber em 8 mil tokens por minuto
 ORDEM = {"real": 0, "sem resposta": 1}
 
 
@@ -43,15 +43,22 @@ def coletar_respostas(perguntas: list[dict], dados: dict, chave: str) -> None:
         indice, hoje = (recente, agora) if p["kind"] == "real" else (congelada, avaliar_busca.CORTE)
         try:
             r = agente.perguntar(p["question"], indice, chave, hoje, espera=90,
-                                  modelos=agente.MODELOS[:1])
+                                  modelos=agente.MODELOS[:1], revisores=agente.REVISORES[:1])
         except (llm.LimiteAtingido, llm.ChaveInvalida) as erro:
+            if "HTTP 400" in str(erro):  # o modelo errou o formato duas vezes; não é falta de cota
+                print(f"Sem resposta legível em {p['id']}")
+                time.sleep(PAUSA)
+                continue
             print(f"Parou em {p['id']}: {erro}")
+            return
+        if not r["revisado"]:
+            print(f"Parou em {p['id']}: sem cota no revisor")
             return
         citadas = [r["noticias"][i - 1] for i in dict.fromkeys(i for f in r["frases"] for i in f["fontes"])]
         dados["answers"][p["id"]] = {
             "answered": r["respondeu"], "text": " ".join(f["texto"] for f in r["frases"]), "cited": [n["id"] for n in citadas],
             "evidence": " | ".join(agente.texto_da_fonte(n) for n in citadas), "found": [n["id"] for n in r["noticias"]],
-            "searches": r["buscas"], "dropped": r["descartadas"], "usage": r["uso"]}
+            "searches": r["buscas"], "dropped": r["descartadas"], "review": r["revisao"], "usage": r["uso"]}
         guardar(dados)
         time.sleep(PAUSA)
 
@@ -80,7 +87,9 @@ def medir(perguntas: list[dict], respostas: dict) -> dict:
             "unknown": len(sem), "abstained": sum(not a["answered"] for a in sem),
             "judged": len(julgadas), "flagged": sum(a["judge"]["type"] != "nenhum" for a in julgadas),
             "dropped": sum(a["dropped"] for _, a in feitas),
-            "tokens": sum(a["usage"].get("tokens", 0) for _, a in feitas) / max(1, len(feitas))}
+            "fixed": sum(bool(x["depois"]) for _, a in feitas for x in a.get("review", [])),
+            "cut": sum(not x["depois"] for _, a in feitas for x in a.get("review", [])),
+            "tokens": sum(a["usage"].get("tokens", 0) + a["usage"].get("tokens_revisor", 0) for _, a in feitas) / max(1, len(feitas))}
 
 
 def relatorio(m: dict) -> str:
@@ -91,7 +100,8 @@ def relatorio(m: dict) -> str:
         f"| Respondeu citando a notícia certa | {m['cited']} de {m['known']} |",
         f"| Admitiu não saber, quando não há resposta | {m['abstained']} de {m['unknown']} |",
         f"| Respostas apontadas pelo juiz por fidelidade | {m['flagged']} de {m['judged']} |",
-        f"| Frases descartadas pelas conferências em código | {m['dropped']} |"]) + "\n"
+        f"| Frases descartadas pelas conferências em código | {m['dropped']} |",
+        f"| Frases corrigidas / cortadas pelo revisor | {m['fixed']} / {m['cut']} |"]) + "\n"
 
 
 def main() -> None:

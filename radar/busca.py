@@ -18,6 +18,7 @@ from collections import Counter
 MODELO = "minishlab/potion-multilingual-128M"
 K1, B = 1.2, 0.75
 RRF = 60
+MESMO_ASSUNTO = 0.65  # proximidade a partir da qual duas notícias contam como do mesmo assunto
 COBERTURA_MINIMA = 0.5  # parte da pergunta, pesada pela raridade dos termos, que a notícia precisa conter
 
 VAZIAS = set("""a ao aos as à às com como da das de do dos e é em entre essa esse esta este eu foi há isso ja já la mais mas me
@@ -76,6 +77,25 @@ class Busca:
     def _significado(self, pergunta: str) -> list[int]:
         proximidade = self.vetores @ self._normalizar(self.vetorizar([pergunta]))[0]
         return [int(i) for i in (-proximidade).argsort()]
+
+    def repercussao(self, filtro, quantas: int = 10) -> list[dict]:
+        """
+        As notícias de maior repercussão: as que têm mais notícias parecidas no período. Uma por assunto, a mais central.
+        Serve para "últimas notícias do Brasil", em que não há palavra para procurar.
+        """
+        indices = sorted((i for i, n in enumerate(self.noticias) if filtro(n)), key=lambda i: self.noticias[i]["publishedAt"], reverse=True)
+        if self.vetores is None or not indices:
+            return [self.noticias[i] for i in indices[:quantas]]
+        proximidade = self.vetores[indices] @ self.vetores[indices].T
+        parecidas = proximidade > MESMO_ASSUNTO
+        saida, usadas = [], set()
+        for k in sorted(range(len(indices)), key=lambda k: (-int(parecidas[k].sum()),
+                                                                    -float((proximidade[k] * parecidas[k]).sum()))):
+            if k in usadas:
+                continue
+            usadas |= {int(j) for j in parecidas[k].nonzero()[0]}
+            saida.append(self.noticias[indices[k]])
+        return saida[:quantas]
 
     def buscar(self, pergunta: str, quantas: int = 5, metodo: str = "hibrida", filtro=None) -> list[dict]:
         listas = []
