@@ -107,6 +107,8 @@ def ler_feed(bruto: bytes, cfg: dict, agora: datetime) -> list[dict]:
     for e in entradas:
         if (e.findtext(f"{ARXIV}announce_type") or "").startswith("replace"):
             continue  # nova versão de artigo antigo do arXiv
+        if cfg.get("categorias") and not cfg["categorias"] & {(c.text or "").strip() for c in e.findall("category")}:
+            continue
         link = e.findtext("link") or ""
         if not link:
             el = e.find(f"{ATOM}link")

@@ -114,3 +114,5 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 ## Fontes
 
 Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch e The Verge (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News, Nintendo Life, Time Extension, Indie Games Plus, Game Developer e GamesIndustry.biz.
+
+Sobre IA, entram também Gizmodo e MIT Technology Review e os blogs da OpenAI e do Google DeepMind. Estes dois aparecem como "(empresa)", porque trazem a versão da própria empresa.
