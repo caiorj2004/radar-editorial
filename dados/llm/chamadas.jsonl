@@ -111,3 +111,8 @@
 {"at": "2026-12-19T18:38:58-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 1.79, "groqTime": 1.511437267, "tokensIn": 3011, "tokensOut": 1023}
 {"at": "2026-12-19T18:38:58-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 1.85, "groqTime": 1.6903429810000001, "tokensIn": 3052, "tokensOut": 1161}
 {"at": "2026-12-19T18:38:58-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 1.77, "groqTime": 1.49045086, "tokensIn": 3100, "tokensOut": 1065}
+{"at": "2026-12-20T04:02:18-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 2.59, "groqTime": 2.100018091, "tokensIn": 3149, "tokensOut": 1436}
+{"at": "2026-12-20T04:02:18-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 1.85, "groqTime": 1.679625085, "tokensIn": 3089, "tokensOut": 1093}
+{"at": "2026-12-20T04:02:18-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 1.72, "groqTime": 1.565223219, "tokensIn": 2936, "tokensOut": 1043}
+{"at": "2026-12-20T04:02:18-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 2.07, "groqTime": 1.87186111, "tokensIn": 2983, "tokensOut": 1276}
+{"at": "2026-12-20T04:02:18-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 1.84, "groqTime": 1.609800584, "tokensIn": 2996, "tokensOut": 1097}
