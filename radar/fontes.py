@@ -77,6 +77,29 @@ FEEDS = [
         "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
         "secao": "dados_ia", "tema": "Mercado & Tendências", "pais": "Global", "local": "Internacional", "limite": 10,
     },
+    {
+        "nome": "Gizmodo IA", "fonte": "Gizmodo",
+        "url": "https://gizmodo.com/tag/artificial-intelligence/feed",
+        "secao": "dados_ia", "tema": "Mercado & Tendências", "pais": "Global", "local": "Internacional", "limite": 20,
+    },
+    {
+        "nome": "MIT Technology Review IA", "fonte": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+        "secao": "dados_ia", "tema": "Mercado & Tendências", "pais": "Global", "local": "Internacional", "limite": 10,
+    },
+    # Blogs dos laboratórios: "(empresa)" avisa que é a versão da própria empresa, não jornalismo.
+    # A Anthropic e a Meta não têm feed oficial. O da OpenAI mistura casos de clientes, que ficam de fora pela categoria.
+    {
+        "nome": "OpenAI", "fonte": "OpenAI (empresa)",
+        "url": "https://openai.com/news/rss.xml",
+        "categorias": {"Release", "Product", "Research", "Publication", "Safety", "Safety and Alignment", "Security", "Company", "Global Affairs"},
+        "secao": "dados_ia", "tema": "IA & LLMs", "pais": "Global", "local": "Internacional", "limite": 25,
+    },
+    {
+        "nome": "Google DeepMind", "fonte": "Google DeepMind (empresa)",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "secao": "dados_ia", "tema": "IA & LLMs", "pais": "Global", "local": "Internacional", "limite": 15,
+    },
     # A FAPESP cobre toda a ciência. Só vai para Dados & IA o que fala de dados ou IA;
     # o restante fica em Notícias Gerais, tema Ciência.
     {

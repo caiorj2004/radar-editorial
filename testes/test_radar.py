@@ -175,6 +175,14 @@ class Coleta(unittest.TestCase):
                  b"<updated>2026-12-15T10:00:00Z</updated></entry></feed>")
         self.assertEqual(coleta.ler_feed(bruto, CFG, AGORA)[0]["publishedAt"], "2026-12-15T07:00:00-03:00")
 
+    def test_categoria_da_fonte_filtra(self):
+        def item(t, c):
+            return f"<item><title>{t}</title><link>https://o.com/{t}</link>{c}</item>"
+        xml = "<rss><channel>" + item("novo", "<category>Release</category>") + item("cliente", "") + item("caso", "<category>Startup</category>") + item("anuncio", "<category>Release</category><category>sponsored</category>") + "</channel></rss>"
+        cfg = next(f for f in fontes.FEEDS if f["nome"] == "OpenAI")
+        itens = coleta.ler_feed(xml.encode(), cfg, AGORA)
+        self.assertEqual([(n["title"], n["source"]) for n in itens], [("novo", "OpenAI (empresa)")])
+
     def test_fapesp_separa_dados_do_resto(self):
         cfg = next(f for f in fontes.FEEDS if f["nome"] == "Agência FAPESP")
         bruto = rss("<title>Artrópodes gigantes</title><link>https://a.com/1</link>",

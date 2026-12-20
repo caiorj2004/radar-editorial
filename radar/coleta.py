@@ -108,6 +108,9 @@ def ler_feed(bruto: bytes, cfg: dict, agora: datetime) -> list[dict]:
     for e in entradas:
         if (e.findtext(f"{ARXIV}announce_type") or "").startswith("replace"):
             continue  # nova versão de artigo antigo do arXiv
+        categorias = {(c.text or "").strip() for c in e.findall("category")}
+        if "sponsored" in categorias or cfg.get("categorias") and not cfg["categorias"] & categorias:
+            continue  # publicidade, ou categoria que não interessa desta fonte
         link = e.findtext("link") or ""
         if not link:
             el = e.find(f"{ATOM}link")
