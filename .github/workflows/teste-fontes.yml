@@ -1,0 +1,22 @@
+name: Teste das fontes
+on: {push: {branches: [teste-fontes]}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          python - <<'X'
+          from datetime import datetime
+          from radar import coleta as c, fontes as f
+          h = datetime.now(c.BRT)
+          T = [(x["nome"], lambda x=x: c.ler_feed(c.baixar(x["url"]), x, h)) for x in f.FEEDS if x["nome"] in ("Gizmodo IA", "MIT Technology Review IA", "OpenAI", "Google DeepMind")]
+          T += [("HN jogos", lambda: c.coletar_hacker_news(h, f.HACKER_NEWS_JOGOS)), ("Catalogo", lambda: c.ler_catalogo(c.baixar(f.CATALOGO["url"]), h))]
+          for nome, t in T:
+              try:
+                  L = t(); print("##", nome, len(L))
+                  for n in L[:30]: print("  ", n["publishedAt"][5:10], n["title"][:110], "|", n["summary"][:60])
+              except Exception as e: print("##", nome, "FALHOU", type(e).__name__, e)
+          X

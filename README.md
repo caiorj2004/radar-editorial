@@ -113,6 +113,10 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 
 ## Fontes
 
+<<<<<<< HEAD
 Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch e The Verge (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News, Nintendo Life, Time Extension, Indie Games Plus, Game Developer e GamesIndustry.biz.
 
 Sobre IA, entram também Gizmodo e MIT Technology Review e os blogs da OpenAI e do Google DeepMind. Estes dois aparecem como "(empresa)", porque trazem a versão da própria empresa.
+=======
+Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch e The Verge (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News (dados, IA e decompilação de jogos), Nintendo Life, Time Extension, Indie Games Plus, Game Developer, GamesIndustry.biz e o catálogo aberto [Awesome Decomp Games](https://github.com/SubmitGame/awesome-decomp-games) (CC0), de onde vêm as versões novas de recompilações, decompilações e mods com mais público.
+>>>>>>> fontes-recompilacao
