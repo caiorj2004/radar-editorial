@@ -9,14 +9,8 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           python - <<'X'
-          from datetime import datetime
-          from radar import coleta as c, fontes as f
-          h = datetime.now(c.BRT)
-          T = [(x["nome"], lambda x=x: c.ler_feed(c.baixar(x["url"]), x, h)) for x in f.FEEDS if x["nome"] in ("Gizmodo IA", "MIT Technology Review IA", "OpenAI", "Google DeepMind")]
-          T += [("HN jogos", lambda: c.coletar_hacker_news(h, f.HACKER_NEWS_JOGOS)), ("Catalogo", lambda: c.ler_catalogo(c.baixar(f.CATALOGO["url"]), h))]
-          for nome, t in T:
-              try:
-                  L = t(); print("##", nome, len(L))
-                  for n in L[:30]: print("  ", n["publishedAt"][5:10], n["title"][:110], "|", n["summary"][:60])
-              except Exception as e: print("##", nome, "FALHOU", type(e).__name__, e)
+          import xml.etree.ElementTree as ET
+          from radar import coleta as c
+          for e in ET.fromstring(c.baixar("https://www.technologyreview.com/topic/artificial-intelligence/feed")).findall(".//item"):
+              print("##", e.findtext(c.DC + "creator"), "|", e.findtext("title"), "|", [x.text for x in e.findall("category")])
           X
