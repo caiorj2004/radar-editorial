@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Radar Editorial — Rastreamento do LLM</title>
+  <meta name="description" content="Tokens, cota, falhas e tempo de resposta das chamadas ao LLM do Radar Editorial." />
+  <link rel="icon" href="icones/icone-192.png" type="image/png" />
+  <script src="lib/chart.js"></script>
+  <script>
+    // Mesmo tema escolhido no painel.
+    try { if (localStorage.getItem('radar_theme_dark') === '1') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --surface-0: #f8fafc; --surface-1: #ffffff; --borda: #e2e8f0;
+      --text-primary: #191919; --text-secondary: #666666; --grade: #eeeeee;
+      --series-1: #257de0; --series-2: #f47230;
+      --bom: #0b7a2a; --ruim: #c62828;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --surface-0: #0f1115; --surface-1: #191919; --borda: #2e2e2e;
+      --text-primary: #efefef; --text-secondary: #9c9c9c; --grade: #2a2a2a;
+      --series-1: #338ced; --series-2: #e76624;
+      --bom: #3fbf5f; --ruim: #f26b6b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           background: var(--surface-0); color: var(--text-primary); }
+    main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 1.4rem; margin: 0; }
+    h2 { font-size: 1rem; margin: 0 0 4px; }
+    a { color: var(--series-1); }
+    .sub { color: var(--text-secondary); font-size: .875rem; margin: 4px 0 0; }
+    .grade { display: grid; gap: 12px; margin-top: 16px; }
+    .tiles { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .cartao { background: var(--surface-1); border: 1px solid var(--borda); border-radius: 12px; padding: 16px; }
+    .numero { font-size: 1.9rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .rotulo { color: var(--text-secondary); font-size: .8125rem; }
+    .barra { height: 8px; background: var(--grade); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+    .barra > span { display: block; height: 100%; background: var(--series-1); border-radius: 4px; }
+    .graficos { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .grafico { position: relative; height: 260px; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+    th { color: var(--text-secondary); font-weight: 600; }
+    td.num, th.num { text-align: right; }
+    .ok { color: var(--bom); } .falha { color: var(--ruim); }
+    details { margin-top: 8px; } summary { cursor: pointer; color: var(--text-secondary); font-size: .875rem; }
+    footer { color: var(--text-secondary); font-size: .8125rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Rastreamento do LLM</h1>
+      <p class="sub" id="sub">Carregando…</p>
+    </div>
+    <a href="./">← Voltar ao painel</a>
+  </header>
+
+  <section class="grade tiles" aria-label="Resumo">
+    <div class="cartao">
+      <div class="rotulo">Tokens nas últimas 24 h</div>
+      <div class="numero" id="t-tokens">—</div>
+      <div class="barra" role="img" id="t-barra-desc"><span id="t-barra" style="width:0"></span></div>
+      <div class="rotulo" id="t-tokens-sub"></div>
+    </div>
+    <div class="cartao">
+      <div class="rotulo">Notícias à espera do LLM</div>
+      <div class="numero" id="t-pendentes">—</div>
+      <div class="rotulo" id="t-pendentes-sub"></div>
+    </div>
+    <div class="cartao">
+      <div class="rotulo">Chamadas com falha (14 dias)</div>
+      <div class="numero" id="t-falhas">—</div>
+      <div class="rotulo" id="t-falhas-sub"></div>
+    </div>
+    <div class="cartao">
+      <div class="rotulo">Fontes na última coleta</div>
+      <div class="numero" id="t-fontes">—</div>
+      <div class="rotulo" id="t-fontes-sub"></div>
+    </div>
+  </section>
+
+  <section class="grade graficos">
+    <div class="cartao">
+      <h2>Tokens por dia</h2>
+      <p class="sub">Entrada e saída de cada dia, com o orçamento diário da coleta (tracejado).</p>
+      <div class="grafico"><canvas id="g-tokens" aria-label="Tokens por dia, entrada e saída"></canvas></div>
+    </div>
+    <div class="cartao">
+      <h2>Tempo de processamento por lote</h2>
+      <p class="sub">Segundos na Groq por lote de 10 notícias: mediana e o lote mais lento de cada 20 (p95).</p>
+      <div class="grafico"><canvas id="g-tempo" aria-label="Tempo de processamento por lote, mediana e p95"></canvas></div>
+    </div>
+  </section>
+  <details class="cartao" style="margin-top:12px">
+    <summary>Ver os números por dia em tabela</summary>
+    <table id="tab-dias"></table>
+  </details>
+
+  <section class="grade graficos">
+    <div class="cartao">
+      <h2>Notícias por versão do prompt</h2>
+      <p class="sub">Prompt novo só refaz a amostra de avaliação; o resto continua com a versão em que foi classificado.</p>
+      <table id="tab-prompts"></table>
+    </div>
+    <div class="cartao">
+      <h2>Últimas falhas do LLM</h2>
+      <table id="tab-falhas"></table>
+    </div>
+  </section>
+
+  <section class="cartao" style="margin-top:12px">
+    <h2>Fontes na última coleta</h2>
+    <table id="tab-fontes-falhas"></table>
+    <details><summary>Ver todas as fontes</summary><table id="tab-fontes"></table></details>
+  </section>
+
+  <footer>
+    Os números vêm de <code>dados/llm/chamadas.jsonl</code>, uma linha por lote enviado ao LLM durante a coleta.
+    A avaliação do agente e as chamadas ao AWS Bedrock ainda não entram aqui.
+    <a href="https://github.com/caiorj2004/radar-editorial" target="_blank" rel="noopener noreferrer">Código no GitHub</a>.
+  </footer>
+</main>
+
+<script>
+const fmt = new Intl.NumberFormat('pt-BR');
+const mil = v => v >= 1000 ? `${fmt.format(Math.round(v / 1000))} mil` : fmt.format(v);
+const cor = nome => getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
+const el = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dia = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+const hora = iso => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+function tabela(id, cabecalho, linhas, vazio) {
+  const t = el(id);
+  if (!linhas.length) { t.innerHTML = `<tr><td>${esc(vazio)}</td></tr>`; return; }
+  const th = cabecalho.map(([nome, num]) => `<th${num ? ' class="num"' : ''}>${esc(nome)}</th>`).join('');
+  const tr = linhas.map(l => '<tr>' + l.map((v, i) => `<td${cabecalho[i][1] ? ' class="num"' : ''}>${v}</td>`).join('') + '</tr>').join('');
+  t.innerHTML = `<thead><tr>${th}</tr></thead><tbody>${tr}</tbody>`;
+}
+
+function eixos(titulo) {
+  return {
+    x: { grid: { display: false }, ticks: { color: cor('--text-secondary') }, border: { color: cor('--borda') }, stacked: titulo === 'tokens' },
+    y: { beginAtZero: true, stacked: titulo === 'tokens', grid: { color: cor('--grade') }, border: { display: false },
+         ticks: { color: cor('--text-secondary'), callback: v => titulo === 'tokens' ? mil(v) : `${fmt.format(v)} s` } },
+  };
+}
+
+function legenda() {
+  return { position: 'top', align: 'start', labels: { color: cor('--text-primary'), boxWidth: 12, boxHeight: 12, usePointStyle: true } };
+}
+
+async function iniciar() {
+  let d;
+  try {
+    d = await (await fetch('dados/rastreamento.json', { cache: 'no-cache' })).json();
+  } catch (e) {
+    el('sub').textContent = 'Não foi possível carregar os dados de rastreamento.';
+    return;
+  }
+  el('sub').textContent = `Modelo ${d.modelo}, prompt ${d.prompt}. Atualizado em ${hora(d.updatedAt)}.`;
+
+  const c = d.cota, pct = Math.min(100, Math.round(100 * c.usados24h / c.orcamentoColeta));
+  el('t-tokens').textContent = mil(c.usados24h);
+  el('t-barra').style.width = pct + '%';
+  el('t-barra-desc').setAttribute('aria-label', `${pct}% do orçamento da coleta`);
+  el('t-tokens-sub').textContent = `${pct}% do orçamento da coleta (${mil(c.orcamentoColeta)}). Limite da Groq: ${mil(c.limite)} por dia.`;
+
+  el('t-pendentes').textContent = fmt.format(d.pendentes);
+  el('t-pendentes-sub').textContent = `de ${fmt.format(d.noticias)} no histórico`;
+
+  const chamadas = d.dias.reduce((s, x) => s + x.chamadas, 0), falhas = d.dias.reduce((s, x) => s + x.falhas, 0);
+  el('t-falhas').textContent = fmt.format(falhas);
+  el('t-falhas-sub').textContent = `em ${fmt.format(chamadas)} chamadas`;
+
+  const comFalha = d.fontes.filter(f => !f.ok).length;
+  el('t-fontes').textContent = `${d.fontes.length - comFalha} de ${d.fontes.length}`;
+  el('t-fontes-sub').innerHTML = comFalha ? `<span class="falha">✕ ${comFalha} com falha</span>` : '<span class="ok">✓ todas responderam</span>';
+
+  const rotulos = d.dias.map(x => dia(x.dia));
+  const comuns = { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                   plugins: { legend: legenda(), tooltip: { callbacks: {} } } };
+
+  new Chart(el('g-tokens'), {
+    type: 'bar',
+    data: { labels: rotulos, datasets: [
+      { label: 'Entrada', data: d.dias.map(x => x.tokensIn), backgroundColor: cor('--series-1'), borderColor: cor('--surface-1'),
+        borderWidth: { top: 2 }, borderRadius: 4, borderSkipped: 'bottom', maxBarThickness: 28 },
+      { label: 'Saída', data: d.dias.map(x => x.tokensOut), backgroundColor: cor('--series-2'), borderColor: cor('--surface-1'),
+        borderWidth: { bottom: 2 }, borderRadius: 4, borderSkipped: 'bottom', maxBarThickness: 28 },
+      { type: 'line', label: 'Orçamento da coleta', data: d.dias.map(() => c.orcamentoColeta), borderColor: cor('--text-secondary'),
+        borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, pointHitRadius: 0, stack: 'ref' },
+    ] },
+    options: { ...comuns, scales: eixos('tokens'),
+      plugins: { ...comuns.plugins, tooltip: { callbacks: { label: x => `${x.dataset.label}: ${fmt.format(x.parsed.y)} tokens` } } } },
+  });
+
+  new Chart(el('g-tempo'), {
+    type: 'line',
+    data: { labels: rotulos, datasets: [
+      { label: 'Mediana', data: d.dias.map(x => x.mediana), borderColor: cor('--series-1'), backgroundColor: cor('--series-1'),
+        borderWidth: 2, pointRadius: 4, pointBorderColor: cor('--surface-1'), pointBorderWidth: 2, spanGaps: true },
+      { label: 'p95', data: d.dias.map(x => x.p95), borderColor: cor('--series-2'), backgroundColor: cor('--series-2'),
+        borderWidth: 2, pointRadius: 4, pointBorderColor: cor('--surface-1'), pointBorderWidth: 2, spanGaps: true },
+    ] },
+    options: { ...comuns, scales: eixos('tempo'),
+      plugins: { ...comuns.plugins, tooltip: { callbacks: { label: x => `${x.dataset.label}: ${fmt.format(x.parsed.y)} s` } } } },
+  });
+
+  tabela('tab-dias', [['Dia'], ['Chamadas', 1], ['Falhas', 1], ['Notícias', 1], ['Tokens de entrada', 1], ['Tokens de saída', 1], ['Mediana (s)', 1], ['p95 (s)', 1]],
+    d.dias.map(x => [dia(x.dia), fmt.format(x.chamadas), fmt.format(x.falhas), fmt.format(x.noticias), fmt.format(x.tokensIn),
+                     fmt.format(x.tokensOut), x.mediana ?? '—', x.p95 ?? '—']), 'Sem dados.');
+  tabela('tab-prompts', [['Versão'], ['Notícias', 1]], Object.entries(d.prompts).map(([p, n]) => [esc(p), fmt.format(n)]), 'Sem dados.');
+  tabela('tab-falhas', [['Quando'], ['Modelo'], ['Erro']], d.falhas.map(f => [hora(f.at), esc(f.model), esc(f.error)]),
+    'Nenhuma falha registrada.');
+  tabela('tab-fontes-falhas', [['Fonte com falha'], ['Erro']], d.fontes.filter(f => !f.ok).map(f => [esc(f.name), `<span class="falha">✕</span> ${esc(f.error || '')}`]),
+    '✓ Todas as fontes responderam.');
+  const fontes = [...d.fontes].sort((a, b) => a.ok - b.ok || a.name.localeCompare(b.name, 'pt-BR'));
+  tabela('tab-fontes', [['Fonte'], ['Situação'], ['Itens lidos', 1]], fontes.map(f => [esc(f.name),
+    f.ok ? '<span class="ok">✓ ok</span>' : `<span class="falha">✕ falhou</span> <span class="rotulo">${esc(f.error || '')}</span>`,
+    fmt.format(f.count)]), 'Sem dados.');
+}
+iniciar();
+</script>
+</body>
+</html>

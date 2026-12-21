@@ -19,7 +19,7 @@ import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import amostra, busca, coleta, conferencia, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
+from radar import amostra, busca, coleta, conferencia, fontes, historico, juiz, llm, metricas, rastreamento, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -668,6 +668,24 @@ class Catalogo(unittest.TestCase):
         # Outra versão no mesmo mês é a mesma notícia.
         outra = coleta.ler_catalogo(json.dumps({"games": [p("ok", release="v1.3", release_date="2026-12-15T10:00:00Z")]}).encode(), AGORA)
         self.assertEqual(outra[0]["id"], itens[0]["id"])
+
+
+class Rastreamento(unittest.TestCase):
+    def test_resumo_por_dia_cota_e_falhas(self):
+        def c(horas, ok=True, tin=1000, tout=500, t=2.0):
+            linha = {"at": (AGORA - timedelta(hours=horas)).isoformat(), "model": "m", "ok": ok, "done": 10 if ok else 0,
+                     "tokensIn": tin if ok else None, "tokensOut": tout if ok else None, "groqTime": t if ok else None}
+            return linha if ok else {**linha, "error": "HTTP 500"}
+        chamadas = [c(50), c(30, t=4.0), c(2), c(1, ok=False)]
+        fontes = [{"name": "A", "ok": True, "count": 3}, {"name": "B", "ok": False, "count": 0, "error": "x"}]
+        with mock.patch.object(llm, "ler_amostra", return_value={}):
+            r = rastreamento.resumir(chamadas, {}, fontes, AGORA)
+        self.assertEqual(r["cota"]["usados24h"], 1500)
+        self.assertEqual(r["dias"][0]["dia"], (AGORA - timedelta(hours=50)).date().isoformat())
+        self.assertEqual(r["dias"][-1]["dia"], AGORA.date().isoformat())
+        self.assertEqual(sum(d["falhas"] for d in r["dias"]), 1)
+        self.assertEqual(r["falhas"][0]["error"], "HTTP 500")
+        self.assertEqual(r["fontes"], fontes)
 
 
 if __name__ == "__main__":
