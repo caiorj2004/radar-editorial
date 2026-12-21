@@ -111,6 +111,10 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 - Os feeds são nacionais; alguns estados quase não aparecem.
 - A Agência FAPESP não informa a data no feed. Nesse caso vale a data da coleta, indicada no card.
 
+## Rastreamento do LLM
+
+A página `rastreamento.html` do painel (link no rodapé) mostra, a partir de `dados/llm/chamadas.jsonl`: tokens por dia frente à cota da Groq, chamadas com falha, tempo de processamento por lote (mediana e p95), notícias à espera do LLM, quantas notícias foram classificadas por cada versão do prompt e a situação de cada fonte na última coleta. O arquivo `site/dados/rastreamento.json` é refeito a cada coleta e a cada publicação.
+
 ## Fontes
 
 Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch e The Verge (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News (dados, IA e decompilação de jogos), Nintendo Life, Time Extension, Indie Games Plus, Game Developer, GamesIndustry.biz e o catálogo aberto [Awesome Decomp Games](https://github.com/SubmitGame/awesome-decomp-games) (CC0), de onde vêm as versões novas de recompilações, decompilações e mods com mais público.

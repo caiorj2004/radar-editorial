@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from . import classificacao, fontes, historico, llm
+from . import classificacao, fontes, historico, llm, rastreamento
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA_HISTORICO = RAIZ / "dados" / "historico"
@@ -228,5 +228,6 @@ def coletar(pasta: Path = PASTA_HISTORICO, arquivo: Path = ARQUIVO_PAINEL) -> di
     historico.salvar(pasta, base)
     llm.classificar(base, agora, salvar=lambda: historico.salvar(pasta, base))
     dados = historico.publicar(arquivo, base, situacao, agora)
+    rastreamento.gravar(base, situacao, agora, arquivo=arquivo.parent / rastreamento.ARQUIVO.name)
     print(f"Novas: {entraram}. Total: {len(base)} no histórico, {dados['count']} no painel.")
     return dados
