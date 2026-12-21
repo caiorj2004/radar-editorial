@@ -4,7 +4,7 @@ tiradas das respostas reais de 20/12/2026 e rotuladas à mão. Custa uma chamada
 
 Uso: python avaliar_revisor.py [--prompt agente-revisao-v1] [--esforco low] [modelo ...]
 As frases vão em grupos de 7, como numa resposta de verdade.
-Sem modelos, compara os revisores do agente. Modelos do Bedrock levam o prefixo "bedrock/".
+Sem modelos, compara os candidatos a revisor (CANDIDATOS). Modelos do Bedrock levam o prefixo "bedrock/".
 """
 
 import json
