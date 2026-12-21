@@ -175,6 +175,15 @@ class Coleta(unittest.TestCase):
                  b"<updated>2026-12-15T10:00:00Z</updated></entry></feed>")
         self.assertEqual(coleta.ler_feed(bruto, CFG, AGORA)[0]["publishedAt"], "2026-12-15T07:00:00-03:00")
 
+    def test_feed_fora_de_ordem_e_com_caractere_de_controle(self):
+        def item(t, dia):
+            return f"<item><title>{t}</title><link>https://f.com/{t}</link><description>a\x03b</description><pubDate>{dia} Dec 2026 10:00:00 -0300</pubDate></item>"
+        xml = "<rss><channel>" + item("velha", "Mon, 14") + item("nova", "Fri, 18") + item("media", "Wed, 16") + "</channel></rss>"
+        cfg = {**next(f for f in fontes.FEEDS if f["nome"] == "G1 Mundo"), "limite": 2}
+        itens = coleta.ler_feed(xml.encode(), cfg, AGORA)
+        self.assertEqual([n["title"] for n in itens], ["nova", "media"])
+        self.assertEqual(itens[0]["summary"], "ab")
+
     def test_categoria_da_fonte_filtra(self):
         def item(t, c):
             return f"<item><title>{t}</title><link>https://o.com/{t}</link>{c}</item>"
