@@ -113,4 +113,6 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 
 ## Fontes
 
-Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch e The Verge (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News (dados, IA e decompilação de jogos), Nintendo Life, Time Extension, Indie Games Plus, Game Developer, GamesIndustry.biz e o catálogo aberto [Awesome Decomp Games](https://github.com/SubmitGame/awesome-decomp-games) (CC0), de onde vêm as versões novas de recompilações, decompilações e mods com mais público.
+Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch, The Verge, Gizmodo e MIT Technology Review (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News (dados, IA e decompilação de jogos), Nintendo Life, Time Extension, Indie Games Plus, Game Developer, GamesIndustry.biz e o catálogo aberto [Awesome Decomp Games](https://github.com/SubmitGame/awesome-decomp-games) (CC0), de onde vêm as versões novas de recompilações, decompilações e mods com mais público.
+
+Também entram os blogs da OpenAI e do Google DeepMind, marcados como "(empresa)": trazem a versão da própria empresa, e o agente atribui a elas o que dizem. Os casos de clientes do blog da OpenAI ficam de fora, e textos marcados como patrocinados não entram, de nenhuma fonte. Só título, resumo próprio e link são guardados e exibidos.
