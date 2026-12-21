@@ -20,7 +20,7 @@ import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import agente, amostra, busca, coleta, conferencia, cotacoes, dicionario, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
+from radar import agente, amostra, bedrock, busca, coleta, conferencia, cotacoes, dicionario, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -742,6 +742,36 @@ class Agente(unittest.TestCase):
         fim = llm.LimiteAtingido("cota")
         r = self.perguntar(plano, resposta, fim, fim)
         self.assertEqual((r["respondeu"], r["revisado"], len(r["frases"])), (True, False, 5))
+
+    def test_modelo_do_bedrock(self):
+        plano = {"cotacoes": [], "buscas": [self.b()]}
+        resposta = {"respondeu": True, "outra_busca": "", "frases": [{"texto": "Fechou a R$ 5,10.", "fontes": [1]}]}
+        revisao = {"itens": [{"n": 0, "tipo": "nenhum", "problema": "", "corrigida": ""}]}
+        with mock.patch.object(agente, "REVISORES", ["bedrock/nova", "openai/gpt-oss-120b"]), \
+                mock.patch.object(bedrock, "pedir", return_value=(revisao, 50)) as nova:
+            r = self.perguntar(plano, resposta)
+        self.assertEqual((r["uso"]["revisor"], r["uso"]["tokens_revisor"]), ("bedrock/nova", 50))
+        self.assertEqual(nova.call_args.args[0], "bedrock/nova")
+        # Sem acesso à AWS, o próximo modelo assume.
+        with mock.patch.object(agente, "REVISORES", ["bedrock/nova", "openai/gpt-oss-120b"]), \
+                mock.patch.object(bedrock, "pedir", side_effect=bedrock.SemAcesso("sem chave")):
+            r = self.perguntar(plano, resposta, revisao)
+        self.assertEqual(r["uso"]["revisor"], "openai/gpt-oss-120b")
+
+    def test_bedrock_le_a_ferramenta_e_registra_o_custo(self):
+        class Cliente:
+            def converse(self, **kw):
+                self.kw = kw
+                return {"output": {"message": {"content": [{"text": "pensando"}, {"toolUse": {"input": {"ok": 1}}}]}},
+                        "usage": {"inputTokens": 1000, "outputTokens": 100}, "stopReason": "tool_use"}
+        cli = Cliente()
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(bedrock, "cliente", return_value=cli), \
+                mock.patch.object(bedrock, "REGISTRO", Path(pasta) / "b.jsonl"):
+            dados, tokens = bedrock.pedir("bedrock/us.amazon.nova-pro-v1:0", "sis", "usu", "revisao", {"type": "object"})
+            linha = json.loads((Path(pasta) / "b.jsonl").read_text(encoding="utf-8"))
+        self.assertEqual((dados, tokens, cli.kw["modelId"]), ({"ok": 1}, 1100, "us.amazon.nova-pro-v1:0"))
+        self.assertEqual(cli.kw["toolConfig"]["toolChoice"], {"tool": {"name": "revisao"}})
+        self.assertAlmostEqual(linha["usd"], 0.00112)
 
     def test_frase_cortada_sai_do_trecho(self):
         inteira = "O setor de serviços caiu 0,3% em outubro, informou o IBGE nesta quinta-feira. "

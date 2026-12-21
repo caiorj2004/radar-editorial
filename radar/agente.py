@@ -15,14 +15,14 @@ import json
 import re
 from datetime import datetime, timedelta
 
-from . import busca, coleta, cotacoes, dicionario, juiz, llm, taxonomia
+from . import bedrock, busca, coleta, cotacoes, dicionario, juiz, llm, taxonomia
 
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
 MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v3"
 # O revisor é maior que o redator e não é o juiz da avaliação (Qwen), para a medida não ser feita por quem corrigiu.
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
-REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"], "agente-revisao-v1"
+REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"], "agente-revisao-v2"
 POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE = 10, 12, 3
 TAMANHO_PERGUNTA = 300
 SEM_RESPOSTA = "Não encontrei isso nas notícias dos últimos 31 dias que o Radar acompanha."
@@ -67,6 +67,16 @@ def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, esp
     """Pergunta ao primeiro modelo com cota. Levanta LimiteAtingido se nenhum tiver."""
     ultimo = None
     for modelo in modelos:
+        if modelo.startswith(bedrock.PREFIXO):
+            try:
+                dados, tokens = bedrock.pedir(modelo, sistema, usuario, nome, esquema)
+            except (bedrock.SemAcesso, llm.LimiteAtingido, ValueError, KeyError, TypeError) as erro:
+                ultimo = erro
+                continue
+            uso["tokens"] = uso.get("tokens", 0) + tokens
+            uso["chamadas"] = uso.get("chamadas", 0) + 1
+            uso["modelo"] = modelo
+            return dados
         pedido = {
             "model": modelo, "temperature": 0, "max_completion_tokens": 1500,  # a Groq reserva esse total na cota por minuto
             "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
