@@ -142,3 +142,4 @@
 {"at": "2026-12-20T19:45:43-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 2.02, "groqTime": 1.7875709290000001, "tokensIn": 2936, "tokensOut": 1352}
 {"at": "2026-12-20T19:45:43-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 10, "ok": true, "done": 10, "seconds": 1.67, "groqTime": 1.5357624730000001, "tokensIn": 3072, "tokensOut": 960}
 {"at": "2026-12-20T19:45:43-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 9, "ok": true, "done": 9, "seconds": 1.71, "groqTime": 1.51401679, "tokensIn": 2968, "tokensOut": 857}
+{"at": "2026-12-20T23:35:48-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v4", "items": 7, "ok": true, "done": 7, "seconds": 1.47, "groqTime": 1.119051948, "tokensIn": 2667, "tokensOut": 762}
