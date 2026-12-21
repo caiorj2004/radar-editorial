@@ -117,6 +117,29 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 - Os feeds são nacionais; alguns estados quase não aparecem.
 - A Agência FAPESP não informa a data no feed. Nesse caso vale a data da coleta, indicada no card.
 
+### AWS Bedrock (opcional)
+
+Modelos Amazon Nova servem para medir e comparar o revisor do agente (`python avaliar_revisor.py`). O agente público continua na Groq, porque os créditos da AWS acabam.
+
+O usuário IAM do projeto só pode chamar modelos Nova:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "SoModelosNova",
+    "Effect": "Allow",
+    "Action": "bedrock:InvokeModel",
+    "Resource": [
+      "arn:aws:bedrock:*:*:inference-profile/us.amazon.nova-*",
+      "arn:aws:bedrock:*::foundation-model/amazon.nova-*"
+    ]
+  }]
+}
+```
+
+As chaves vão nos secrets do GitHub (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) e, no computador, no `.env`. Cada chamada fica em `dados/llm/bedrock.jsonl`, com tokens e custo estimado.
+
 ## Fontes
 
 Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch e The Verge (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News (dados, IA e decompilação de jogos), Nintendo Life, Time Extension, Indie Games Plus, Game Developer, GamesIndustry.biz e o catálogo aberto [Awesome Decomp Games](https://github.com/SubmitGame/awesome-decomp-games) (CC0), de onde vêm as versões novas de recompilações, decompilações e mods com mais público.
