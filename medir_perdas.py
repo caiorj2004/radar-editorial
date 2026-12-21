@@ -43,10 +43,15 @@ def main() -> None:
               "| Feed | Itens no feed | Limite | Horas cobertas pelo limite | Ficaram de fora | Feed fora de ordem |", "|---|---|---|---|---|---|"]
     total_fora = 0
     for cfg in fontes.FEEDS:
+        bruto = b""
         try:
-            itens = coleta.ler_feed(coleta.baixar(cfg["url"]), {**cfg, "limite": 10_000}, agora)
+            bruto = coleta.baixar(cfg["url"])
+            itens = coleta.ler_feed(bruto, {**cfg, "limite": 10_000}, agora)
         except Exception as erro:  # noqa: BLE001 — uma fonte fora do ar não para a medição
-            linhas.append(f"| {cfg['nome']} | falhou ({type(erro).__name__}) | | | |")
+            linhas.append(f"| {cfg['nome']} | falhou ({type(erro).__name__}: {str(erro)[:60]}) | | | | |")
+            linha_erro = getattr(erro, "position", (1, 0))
+            trecho = bruto.decode("utf-8", "replace").splitlines()[linha_erro[0] - 1:linha_erro[0]] if bruto else []
+            linhas.append(f"|  ↳ {repr(trecho[0][max(0, linha_erro[1] - 60):linha_erro[1] + 40]) if trecho else 'sem resposta'} | | | | | |")
             continue
         itens.sort(key=lambda n: n["publishedAt"], reverse=True)
         lidos = itens[:cfg["limite"]]
