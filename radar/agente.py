@@ -22,7 +22,8 @@ MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v3"
 # O revisor é maior que o redator e não é o juiz da avaliação (Qwen), para a medida não ser feita por quem corrigiu.
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
-REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"], "agente-revisao-v2"
+ESFORCO_REVISOR = "medium"  # conferir frase por frase pede mais raciocínio que redigir
+REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"], "agente-revisao-v3"
 POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE = 10, 12, 3
 TAMANHO_PERGUNTA = 300
 SEM_RESPOSTA = "Não encontrei isso nas notícias dos últimos 31 dias que o Radar acompanha."
@@ -37,7 +38,7 @@ def versao() -> str:
     """Muda quando mudam os prompts, os modelos ou os limites: respostas avaliadas antes deixam de valer."""
     partes = [_prompt(p, datetime(2026, 1, 1)) for p in (PROMPT_BUSCAS, PROMPT_RESPOSTA, PROMPT_REVISAO)]
     partes.append(dicionario.ARQUIVO.read_text(encoding="utf-8"))
-    partes.append(str((MODELOS, REVISORES, POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE)))
+    partes.append(str((MODELOS, REVISORES, ESFORCO_REVISOR, POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE)))
     return hashlib.sha256("\n".join(partes).encode("utf-8")).hexdigest()[:12]
 
 
@@ -59,11 +60,13 @@ ESQUEMA_RESPOSTA = _objeto({
     "outra_busca": {"type": "string"},
 })
 ESQUEMA_REVISAO = _objeto({"itens": {"type": "array", "items": _objeto({
-    "n": {"type": "integer"}, "problema": {"type": "string"}, "tipo": {"type": "string", "enum": juiz.TIPOS},
+    "n": {"type": "integer"}, "quem": {"type": "string"}, "quando": {"type": "string"}, "certeza": {"type": "string"},
+    "acrescimo": {"type": "string"}, "tipo": {"type": "string", "enum": juiz.TIPOS}, "problema": {"type": "string"},
     "corrigida": {"type": "string"}})}})
 
 
-def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, espera: int, uso: dict, modelos: list) -> dict:
+def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, espera: int, uso: dict, modelos: list,
+           esforco: str = "low") -> dict:
     """Pergunta ao primeiro modelo com cota. Levanta LimiteAtingido se nenhum tiver."""
     ultimo = None
     for modelo in modelos:
@@ -83,7 +86,7 @@ def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, esp
             "response_format": {"type": "json_schema", "json_schema": {"name": nome, "strict": True, "schema": esquema}},
         }
         if modelo.startswith("openai/"):
-            pedido["reasoning_effort"] = "low"
+            pedido["reasoning_effort"] = esforco
         try:
             resposta = llm.chamar(pedido, chave, espera)
             dados = json.loads(resposta["choices"][0]["message"]["content"])
@@ -269,7 +272,7 @@ def revisar(frases: list[dict], noticias: list[dict], chave: str, hoje: datetime
     gasto = {}
     try:
         r = _pedir(_prompt(PROMPT_REVISAO, hoje), json.dumps(itens, ensure_ascii=False), "revisao", ESQUEMA_REVISAO,
-                   chave, espera, gasto, revisores)
+                   chave, espera, gasto, revisores, ESFORCO_REVISOR)
     except llm.LimiteAtingido:
         return frases, [], False
     uso["tokens_revisor"], uso["revisor"] = gasto["tokens"], gasto["modelo"]
