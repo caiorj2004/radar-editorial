@@ -102,7 +102,9 @@ def montar(*, titulo, resumo, url, data, agora, fonte, secao, tema, pais, local,
 
 
 def ler_feed(bruto: bytes, cfg: dict, agora: datetime) -> list[dict]:
-    raiz = ET.fromstring(bruto)
+    """Os itens mais novos do feed, até o limite da fonte."""
+    # Caracteres de controle quebram o XML (a FAPESP publicou um \x03 em 21/12) e não fazem falta no texto.
+    raiz = ET.fromstring(re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", bruto))
     entradas = raiz.findall(".//item") or raiz.findall(f".//{ATOM}entry")
     itens = []
     for e in entradas:
@@ -130,9 +132,8 @@ def ler_feed(bruto: bytes, cfg: dict, agora: datetime) -> list[dict]:
                       secao=secao, tema=tema, tema_por=tema_por, pais=cfg["pais"], local=cfg["local"])
         if item:
             itens.append(item)
-        if len(itens) >= cfg["limite"]:
-            break
-    return itens
+    # Alguns feeds (OpenAI, TI Inside) não vêm do mais novo para o mais velho: o limite vale depois de ordenar.
+    return sorted(itens, key=lambda n: n["publishedAt"], reverse=True)[:cfg["limite"]]
 
 
 def ler_ibge(bruto: bytes, agora: datetime) -> list[dict]:
