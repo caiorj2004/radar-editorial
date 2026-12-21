@@ -25,4 +25,4 @@
 {"id": "r25", "frase": "Segundo relatos, a Moon Active está demitindo cerca de 200 funcionários, apesar de um ano de receita recorde.", "fontes": ["153ba98132161e2f"], "esperado": "ok", "nota": ""}
 {"id": "r26", "frase": "A Câmara dos EUA derrubou um veto de Donald Trump pela primeira vez no segundo mandato dele.", "fontes": ["80df253be17431cd"], "esperado": "ok", "nota": ""}
 {"id": "r27", "frase": "A Nintendo anunciou novas diretrizes para a eShop contra jogos enganosos e de baixa qualidade, que passam a valer em janeiro.", "fontes": ["83d625ee41cc84e3"], "esperado": "ok", "nota": ""}
-{"id": "r28", "frase": "A recompilação de Super Mario Odyssey para PC ganhou a versão v1.5.0.", "fontes": ["5cf715f26cc8b353"], "esperado": "ok", "nota": ""}
+{"id": "r28", "frase": "A recompilação de Super Mario Odyssey para PC ganhou uma nova versão.", "fontes": ["5cf715f26cc8b353"], "esperado": "ok", "nota": ""}

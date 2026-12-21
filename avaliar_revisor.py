@@ -2,6 +2,12 @@
 Mede o revisor do agente num conjunto fixo de frases (avaliacao/revisor.jsonl): 11 com erro e 17 corretas,
 tiradas das respostas reais de 20/12/2026 e rotuladas à mão. Custa uma chamada por modelo.
 
+Na CI, a PR roda sobre a main mais recente: o trecho de uma notícia pode ter mudado desde a rotulagem
+(o catálogo atualiza o número da versão). Por isso as frases evitam detalhes que mudam.
+
+Resultados de 21/12 (prompt v3, raciocínio baixo): gpt-oss-120b 7 de 11 erros com 0 alarme falso real; Nova Pro 4 de 11;
+Nova 2 Lite 0 de 11. O revisor continua na Groq.
+
 Uso: python avaliar_revisor.py [--prompt agente-revisao-v1] [--esforco low] [modelo ...]
 As frases vão em grupos de 7, como numa resposta de verdade.
 Sem modelos, compara os candidatos a revisor (CANDIDATOS). Modelos do Bedrock levam o prefixo "bedrock/".
