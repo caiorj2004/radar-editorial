@@ -191,7 +191,8 @@ def ler_catalogo(bruto: bytes, agora: datetime, cfg: dict = fontes.CATALOGO) -> 
         pagina = f"https://github.com/{p['repo']}/releases" if p.get("repo") else p.get("url")
         # A descrição e o número da versão podem mudar na página; título e data ficam os da primeira vez no mês.
         itens.append(montar(
-            titulo=f"{limpar(p.get('title'))}: nova versão {'do' if tipo in ('mod', 'port nativo') else 'da'} {tipo}",
+            # "Recebe a versão" e não "lançado": o agente lia "nova versão" como estreia do projeto.
+            titulo=f"{limpar(p.get('title'))}: {tipo} {'publica a primeira versão' if estreia else 'recebe a versão'} {versao}",
             resumo=f"{descricao.rstrip('.')}{'' if descricao.endswith('…') else '.'} {limpar(origem)}. Versão {versao}{', a única publicada até agora' if estreia else ''}.".lstrip(". "),
             url=pagina, chave=f"{pagina}?mes={data.astimezone(BRT):%Y-%m}", data=data, agora=agora, fonte=cfg["fonte"],
             secao=cfg["secao"], tema=cfg["tema"], pais="Global", local="Internacional"))

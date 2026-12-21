@@ -651,7 +651,7 @@ class Catalogo(unittest.TestCase):
                  p("auto", release="continuous"), p("emu", description="A PS1 emulator"), p("ferramenta", type="tool")]
         mods = [p("skycraft", type="mod", stars=150, guest="Minecraft", host="Skyrim")]
         itens = coleta.ler_catalogo(json.dumps({"games": jogos, "mods": mods}).encode(), AGORA)
-        self.assertEqual([n["title"] for n in itens], ["Jogo ok: nova versão da recompilação", "Jogo estreia: nova versão da recompilação", "Jogo skycraft: nova versão do mod"])
+        self.assertEqual([n["title"] for n in itens], ["Jogo ok: recompilação recebe a versão v1.2", "Jogo estreia: recompilação publica a primeira versão v1.2", "Jogo skycraft: mod recebe a versão v1.2"])
         self.assertEqual(itens[0]["summary"], "Port to PC. Plataforma de origem: N64. Versão v1.2.")
         self.assertIn("a única publicada até agora", itens[1]["summary"])
         self.assertIn("Junta Minecraft e Skyrim", itens[2]["summary"])
