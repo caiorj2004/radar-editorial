@@ -22,7 +22,7 @@ MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v3"
 # O revisor é maior que o redator e não é o juiz da avaliação (Qwen), para a medida não ser feita por quem corrigiu.
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
-ESFORCO_REVISOR = "medium"  # conferir frase por frase pede mais raciocínio que redigir
+ESFORCO_REVISOR = "low"  # com "medium", a Groq recusou o JSON do revisor (teste de 21/12)
 REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"], "agente-revisao-v3"
 POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE = 10, 12, 3
 TAMANHO_PERGUNTA = 300
