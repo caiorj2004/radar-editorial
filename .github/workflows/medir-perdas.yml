@@ -1,0 +1,20 @@
+name: Medir perdas da coleta
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["medir_perdas.py", ".github/workflows/medir-perdas.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python medir_perdas.py | tee -a "$GITHUB_STEP_SUMMARY"
