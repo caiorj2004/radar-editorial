@@ -1,7 +1,7 @@
 import contextlib
+import gzip
 import importlib.util
 import io
-import gzip
 import json
 import re
 import subprocess
