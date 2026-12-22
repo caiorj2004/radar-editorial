@@ -1,4 +1,5 @@
 import contextlib
+import gzip
 import importlib.util
 import io
 import json
@@ -174,6 +175,14 @@ class Coleta(unittest.TestCase):
         bruto = (b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>A</title><link href="https://a.com/1"/>'
                  b"<updated>2026-12-15T10:00:00Z</updated></entry></feed>")
         self.assertEqual(coleta.ler_feed(bruto, CFG, AGORA)[0]["publishedAt"], "2026-12-15T07:00:00-03:00")
+
+    def test_baixar_descomprime_gzip_nao_pedido(self):
+        class Resposta(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        for corpo in (gzip.compress(b"<rss/>"), b"<rss/>"):
+            with mock.patch("urllib.request.urlopen", return_value=Resposta(corpo)):
+                self.assertEqual(coleta.baixar("https://x.com/rss"), b"<rss/>")
 
     def test_feed_fora_de_ordem_e_com_caractere_de_controle(self):
         def item(t, dia):

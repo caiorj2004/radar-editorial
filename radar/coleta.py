@@ -1,5 +1,6 @@
 """Baixa as fontes, converte tudo para um formato único e atualiza o histórico."""
 
+import gzip
 import html
 import json
 import re
@@ -31,7 +32,9 @@ def baixar(url: str, tentativas: int = 2) -> bytes:
     for i in range(tentativas):
         try:
             with urllib.request.urlopen(req, timeout=20) as resp:
-                return resp.read()
+                bruto = resp.read()
+            # O Google DeepMind às vezes manda gzip sem a coleta ter pedido (diagnóstico de 21/12).
+            return gzip.decompress(bruto) if bruto[:2] == b"\x1f\x8b" else bruto
         except urllib.error.HTTPError as erro:
             if erro.code < 500 or i == tentativas - 1:
                 raise
