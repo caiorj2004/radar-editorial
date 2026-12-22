@@ -277,13 +277,25 @@ class Llm(unittest.TestCase):
         self.classificar(return_value=resposta(item(0), item(1), item(2)))
         antigas = list(self.base.values())
         for n in antigas:
-            n["llm"]["taxonomy"] = taxonomia.VERSAO - 1
+            n["llm"]["taxonomy"] = 2  # a lista 3 mudou tudo
         nova = noticia("Nova", "https://a.com/nova", AGORA - timedelta(days=9))
         self.base[nova["id"]] = nova
         arq = Path(self.tmp.name) / "amostra.jsonl"
         arq.write_text(json.dumps({"id": antigas[2]["id"]}) + "\n", encoding="utf-8")
         with mock.patch.object(llm, "AMOSTRA", arq):
             self.assertEqual(llm.ordenar_pendentes(self.base), [antigas[2], nova, antigas[0], antigas[1]])
+
+    def test_tema_novo_refaz_so_as_noticias_do_assunto(self):
+        self.classificar(return_value=resposta(item(0), item(1), item(2)))
+        antigas = list(self.base.values())
+        for n in antigas:
+            n["llm"]["taxonomy"] = 3
+        antigas[1]["title"] = "Ataque hacker expõe dados de clientes"
+        with mock.patch.object(llm, "AMOSTRA", Path(self.tmp.name) / "nenhuma.jsonl"):
+            self.assertEqual(llm.ordenar_pendentes(self.base), [antigas[1]])
+        self.assertTrue(taxonomia.afetada({"title": "Gol informa vazamento de dados de clientes"}, 3))
+        self.assertFalse(taxonomia.afetada({"title": "Flamengo vence o Vasco"}, 3))
+        self.assertTrue(taxonomia.afetada({"title": "Flamengo vence o Vasco"}, None))
 
     def test_limite_diario_conta_so_as_ultimas_24_horas(self):
         def registrar(*horas):

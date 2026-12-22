@@ -20,7 +20,7 @@ Pergunte: **se eu tivesse que arquivar esta notícia em uma pasta só, qual seri
 - **IA × Mercado & Tendências:** **Mercado** se é produto, empresa, carreira ou debate. **IA & LLMs** se é técnico.
 - **Games: Lançamentos & Atualizações × Indústria:** **Lançamentos & Atualizações** se muda algo para quem joga (anúncio, análise, patch, DLC, versão para outro console), mesmo em jogo antigo. **Indústria** se muda algo para as empresas (vendas, emprego, aquisição, regulação).
 - **eSports:** campeonatos, times, jogadores e ligas, de qualquer país. Notícia brasileira de games que não seja competição vai para o tema do assunto, com o local marcando o Brasil.
-- **Cibersegurança:** malware ou falha de software, do ponto de vista técnico: **Computação & HPC**. Ataque ao próprio modelo de IA: **IA & LLMs**. Golpe contra pessoas: **Segurança Pública**. Vazamento ou falha em serviço popular: **Tecnologia**. Resultado teórico: **Matemática & Criptografia**.
+- **Cibersegurança × outros temas** (tema criado em 21/12): ataque a sistemas, vazamento de dados, ransomware, malware, vulnerabilidade e proteção de dados, quando o centro é a técnica ou o sistema atacado: **Cibersegurança**, mesmo em empresas de IA ou de games. IA usada para invadir ou quebrar senhas, e falha de segurança de modelo ou agente de IA: **Cibersegurança**. Prisão de hackers e golpe contra pessoas (Pix, boleto, perfil falso): **Segurança Pública**. Queda ou falha de serviço sem ataque: **Tecnologia**. Falha de software sem ataque: **Computação & HPC**. Pesquisa acadêmica sobre robustez de modelos: **IA & LLMs**. Resultado teórico: **Matemática & Criptografia**.
 
 Se dois temas couberem mesmo depois da regra, escolha o melhor e marque o outro em **também aceito**. Use pouco.
 
