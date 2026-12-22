@@ -3,6 +3,7 @@ Resumo das chamadas ao LLM para a página de rastreamento (site/rastreamento.htm
 
 Lê dados/llm/chamadas.jsonl (uma linha por lote da coleta) e o histórico, e grava site/dados/rastreamento.json:
 tokens por dia frente à cota, falhas, tempo de resposta, notícias à espera do LLM e situação das fontes na última coleta.
+Também junta os resultados das avaliações guardadas em avaliacao/, para a qualidade aparecer ao lado do custo.
 """
 
 import json
@@ -15,6 +16,7 @@ from . import historico, llm
 ARQUIVO = llm.RAIZ / "site" / "dados" / "rastreamento.json"
 DIAS = 14
 LIMITE_GROQ_POR_DIA = 200_000  # plano gratuito, por modelo
+AVALIACAO = llm.RAIZ / "avaliacao"
 
 
 def _quantil(valores: list[float], q: float) -> float | None:
@@ -67,7 +69,60 @@ def resumir(chamadas: list[dict], base: dict, fontes: list[dict], agora: datetim
         "prompts": dict(sorted(prompts.items(), key=lambda x: -x[1])),
         "falhas": falhas[-10:][::-1],
         "fontes": fontes,
+        "qualidade": qualidade(),
     }
+
+
+def _ler_json(caminho: Path):
+    try:
+        return json.loads(caminho.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _ler_jsonl(caminho: Path) -> list[dict]:
+    if not caminho.exists():
+        return []
+    return [json.loads(linha) for linha in caminho.read_text(encoding="utf-8").splitlines() if linha.strip()]
+
+
+def qualidade(pasta: Path = AVALIACAO) -> dict:
+    """Últimos resultados de cada avaliação. O que não existe fica de fora."""
+    saida = {"classificacao": [], "agente": []}
+    for arquivo in sorted(pasta.glob("resultados/ajuste-classificacao-*.json")):
+        r = _ler_json(arquivo)
+        if not r:
+            continue
+        llm_ = r["approaches"]["LLM"]
+        sem_llm = max((a["f1Macro"], nome) for nome, a in r["approaches"].items() if nome != "LLM")
+        saida["classificacao"].append({"prompt": r["prompt"], "at": r["at"], "n": r["n"], "f1": llm_["f1Macro"],
+                                       "f1ic": llm_["f1Macro95"], "tema": llm_["accuracy"], "local": llm_.get("stateAccuracy"),
+                                       "semLlm": sem_llm[0], "semLlmNome": sem_llm[1]})
+    busca_ = _ler_json(pasta / "resultados" / "busca.json")
+    if busca_:
+        saida["busca"] = {"perguntas": busca_["questions"],
+                          "metodos": {m: {"top1": v["top1"], "top5": v["top5"]} for m, v in busca_["methods"].items()}}
+    revisados = _ler_jsonl(pasta / "resumos_revisados.jsonl")
+    juiz_ = _ler_json(pasta / "juiz.json")
+    if revisados or juiz_:
+        saida["resumos"] = {"conferidos": len(revisados), "comErro": sum(not r.get("faithful", True) for r in revisados),
+                            "julgados": len((juiz_ or {}).get("items", {})),
+                            "apontados": sum(x.get("type") != "nenhum" for x in (juiz_ or {}).get("items", {}).values())}
+    perguntas = {p["id"]: p for p in _ler_jsonl(pasta / "perguntas.jsonl")}
+    for arquivo in sorted(pasta.glob("resultados/agente-*.json")):
+        respostas = (_ler_json(arquivo) or {}).get("answers", {})
+        feitas = [(perguntas[k], a) for k, a in respostas.items() if k in perguntas]
+        com = [(p, a) for p, a in feitas if p.get("relevant")]
+        sem = [(p, a) for p, a in feitas if p["kind"] == "sem resposta"]
+        reais = [(p, a) for p, a in feitas if p["kind"] == "real"]
+        respondidas = [a for _, a in feitas if a["answered"] and "judge" in a]
+        saida["agente"].append({
+            "dia": arquivo.stem.removeprefix("agente-"), "perguntas": len(feitas),
+            "fatos": [sum(a["answered"] and bool(set(p["relevant"]) & set(a["cited"])) for p, a in com), len(com)],
+            "naoSei": [sum(not a["answered"] for _, a in sem), len(sem)],
+            "reais": [sum(a["answered"] for _, a in reais), len(reais)],
+            "apontadas": [sum((a["judge"] or {}).get("type", "nenhum") != "nenhum" for a in respondidas), len(respondidas)]})
+    return saida
 
 
 def gravar(base: dict, fontes: list[dict], agora: datetime, registro: Path = llm.REGISTRO, arquivo: Path = ARQUIVO) -> dict:
