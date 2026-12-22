@@ -1,5 +1,6 @@
 """Baixa as fontes, converte tudo para um formato único e atualiza o histórico."""
 
+import gzip
 import html
 import json
 import re
@@ -12,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from . import classificacao, fontes, historico, llm
+from . import classificacao, fontes, historico, llm, rastreamento
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA_HISTORICO = RAIZ / "dados" / "historico"
@@ -31,7 +32,9 @@ def baixar(url: str, tentativas: int = 2) -> bytes:
     for i in range(tentativas):
         try:
             with urllib.request.urlopen(req, timeout=20) as resp:
-                return resp.read()
+                bruto = resp.read()
+            # O Google DeepMind às vezes manda gzip sem a coleta ter pedido (diagnóstico de 21/12).
+            return gzip.decompress(bruto) if bruto[:2] == b"\x1f\x8b" else bruto
         except urllib.error.HTTPError as erro:
             if erro.code < 500 or i == tentativas - 1:
                 raise
@@ -102,7 +105,9 @@ def montar(*, titulo, resumo, url, data, agora, fonte, secao, tema, pais, local,
 
 
 def ler_feed(bruto: bytes, cfg: dict, agora: datetime) -> list[dict]:
-    raiz = ET.fromstring(bruto)
+    """Os itens mais novos do feed, até o limite da fonte."""
+    # Caracteres de controle quebram o XML (a FAPESP publicou um \x03 em 21/12) e não fazem falta no texto.
+    raiz = ET.fromstring(re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", bruto))
     entradas = raiz.findall(".//item") or raiz.findall(f".//{ATOM}entry")
     itens = []
     for e in entradas:
@@ -130,9 +135,8 @@ def ler_feed(bruto: bytes, cfg: dict, agora: datetime) -> list[dict]:
                       secao=secao, tema=tema, tema_por=tema_por, pais=cfg["pais"], local=cfg["local"])
         if item:
             itens.append(item)
-        if len(itens) >= cfg["limite"]:
-            break
-    return itens
+    # Alguns feeds (OpenAI, TI Inside) não vêm do mais novo para o mais velho: o limite vale depois de ordenar.
+    return sorted(itens, key=lambda n: n["publishedAt"], reverse=True)[:cfg["limite"]]
 
 
 def ler_ibge(bruto: bytes, agora: datetime) -> list[dict]:
@@ -191,7 +195,8 @@ def ler_catalogo(bruto: bytes, agora: datetime, cfg: dict = fontes.CATALOGO) -> 
         pagina = f"https://github.com/{p['repo']}/releases" if p.get("repo") else p.get("url")
         # A descrição e o número da versão podem mudar na página; título e data ficam os da primeira vez no mês.
         itens.append(montar(
-            titulo=f"{limpar(p.get('title'))}: nova versão {'do' if tipo in ('mod', 'port nativo') else 'da'} {tipo}",
+            # "Recebe a versão" e não "lançado": o agente lia "nova versão" como estreia do projeto.
+            titulo=f"{limpar(p.get('title'))}: {tipo} {'publica a primeira versão' if estreia else 'recebe a versão'} {versao}",
             resumo=f"{descricao.rstrip('.')}{'' if descricao.endswith('…') else '.'} {limpar(origem)}. Versão {versao}{', a única publicada até agora' if estreia else ''}.".lstrip(". "),
             url=pagina, chave=f"{pagina}?mes={data.astimezone(BRT):%Y-%m}", data=data, agora=agora, fonte=cfg["fonte"],
             secao=cfg["secao"], tema=cfg["tema"], pais="Global", local="Internacional"))
@@ -227,5 +232,6 @@ def coletar(pasta: Path = PASTA_HISTORICO, arquivo: Path = ARQUIVO_PAINEL) -> di
     historico.salvar(pasta, base)
     llm.classificar(base, agora, salvar=lambda: historico.salvar(pasta, base))
     dados = historico.publicar(arquivo, base, situacao, agora)
+    rastreamento.gravar(base, situacao, agora, arquivo=arquivo.parent / rastreamento.ARQUIVO.name)
     print(f"Novas: {entraram}. Total: {len(base)} no histórico, {dados['count']} no painel.")
     return dados

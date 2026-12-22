@@ -1,4 +1,5 @@
 import contextlib
+import gzip
 import importlib.util
 import io
 import json
@@ -11,6 +12,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
+from radar import amostra as amostra_mod
 from radar import classificacao as cl
 import avaliar
 import avaliar_agente
@@ -20,7 +22,7 @@ import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import agente, amostra, bedrock, busca, coleta, conferencia, cotacoes, dicionario, fontes, historico, juiz, llm, metricas, republicar, supervisionado, taxonomia
+from radar import agente, amostra, bedrock, busca, coleta, conferencia, cotacoes, dicionario, fontes, historico, juiz, llm, metricas, rastreamento, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -176,6 +178,23 @@ class Coleta(unittest.TestCase):
                  b"<updated>2026-12-15T10:00:00Z</updated></entry></feed>")
         self.assertEqual(coleta.ler_feed(bruto, CFG, AGORA)[0]["publishedAt"], "2026-12-15T07:00:00-03:00")
 
+    def test_baixar_descomprime_gzip_nao_pedido(self):
+        class Resposta(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        for corpo in (gzip.compress(b"<rss/>"), b"<rss/>"):
+            with mock.patch("urllib.request.urlopen", return_value=Resposta(corpo)):
+                self.assertEqual(coleta.baixar("https://x.com/rss"), b"<rss/>")
+
+    def test_feed_fora_de_ordem_e_com_caractere_de_controle(self):
+        def item(t, dia):
+            return f"<item><title>{t}</title><link>https://f.com/{t}</link><description>a\x03b</description><pubDate>{dia} Dec 2026 10:00:00 -0300</pubDate></item>"
+        xml = "<rss><channel>" + item("velha", "Mon, 14") + item("nova", "Fri, 18") + item("media", "Wed, 16") + "</channel></rss>"
+        cfg = {**next(f for f in fontes.FEEDS if f["nome"] == "G1 Mundo"), "limite": 2}
+        itens = coleta.ler_feed(xml.encode(), cfg, AGORA)
+        self.assertEqual([n["title"] for n in itens], ["nova", "media"])
+        self.assertEqual(itens[0]["summary"], "ab")
+
     def test_categoria_da_fonte_filtra(self):
         def item(t, c):
             return f"<item><title>{t}</title><link>https://o.com/{t}</link>{c}</item>"
@@ -259,13 +278,25 @@ class Llm(unittest.TestCase):
         self.classificar(return_value=resposta(item(0), item(1), item(2)))
         antigas = list(self.base.values())
         for n in antigas:
-            n["llm"]["taxonomy"] = taxonomia.VERSAO - 1
+            n["llm"]["taxonomy"] = 2  # a lista 3 mudou tudo
         nova = noticia("Nova", "https://a.com/nova", AGORA - timedelta(days=9))
         self.base[nova["id"]] = nova
         arq = Path(self.tmp.name) / "amostra.jsonl"
         arq.write_text(json.dumps({"id": antigas[2]["id"]}) + "\n", encoding="utf-8")
         with mock.patch.object(llm, "AMOSTRA", arq):
             self.assertEqual(llm.ordenar_pendentes(self.base), [antigas[2], nova, antigas[0], antigas[1]])
+
+    def test_tema_novo_refaz_so_as_noticias_do_assunto(self):
+        self.classificar(return_value=resposta(item(0), item(1), item(2)))
+        antigas = list(self.base.values())
+        for n in antigas:
+            n["llm"]["taxonomy"] = 3
+        antigas[1]["title"] = "Ataque hacker expõe dados de clientes"
+        with mock.patch.object(llm, "AMOSTRA", Path(self.tmp.name) / "nenhuma.jsonl"):
+            self.assertEqual(llm.ordenar_pendentes(self.base), [antigas[1]])
+        self.assertTrue(taxonomia.afetada({"title": "Gol informa vazamento de dados de clientes"}, 3))
+        self.assertFalse(taxonomia.afetada({"title": "Flamengo vence o Vasco"}, 3))
+        self.assertTrue(taxonomia.afetada({"title": "Flamengo vence o Vasco"}, None))
 
     def test_limite_diario_conta_so_as_ultimas_24_horas(self):
         def registrar(*horas):
@@ -824,7 +855,7 @@ class Catalogo(unittest.TestCase):
                  p("auto", release="continuous"), p("emu", description="A PS1 emulator"), p("ferramenta", type="tool")]
         mods = [p("skycraft", type="mod", stars=150, guest="Minecraft", host="Skyrim")]
         itens = coleta.ler_catalogo(json.dumps({"games": jogos, "mods": mods}).encode(), AGORA)
-        self.assertEqual([n["title"] for n in itens], ["Jogo ok: nova versão da recompilação", "Jogo estreia: nova versão da recompilação", "Jogo skycraft: nova versão do mod"])
+        self.assertEqual([n["title"] for n in itens], ["Jogo ok: recompilação recebe a versão v1.2", "Jogo estreia: recompilação publica a primeira versão v1.2", "Jogo skycraft: mod recebe a versão v1.2"])
         self.assertEqual(itens[0]["summary"], "Port to PC. Plataforma de origem: N64. Versão v1.2.")
         self.assertIn("a única publicada até agora", itens[1]["summary"])
         self.assertIn("Junta Minecraft e Skyrim", itens[2]["summary"])
@@ -832,6 +863,68 @@ class Catalogo(unittest.TestCase):
         # Outra versão no mesmo mês é a mesma notícia.
         outra = coleta.ler_catalogo(json.dumps({"games": [p("ok", release="v1.3", release_date="2026-12-15T10:00:00Z")]}).encode(), AGORA)
         self.assertEqual(outra[0]["id"], itens[0]["id"])
+
+
+class Rastreamento(unittest.TestCase):
+    def test_resumo_por_dia_cota_e_falhas(self):
+        def c(horas, ok=True, tin=1000, tout=500, t=2.0):
+            linha = {"at": (AGORA - timedelta(hours=horas)).isoformat(), "model": "m", "ok": ok, "done": 10 if ok else 0,
+                     "tokensIn": tin if ok else None, "tokensOut": tout if ok else None, "groqTime": t if ok else None}
+            return linha if ok else {**linha, "error": "HTTP 500"}
+        chamadas = [c(50), c(30, t=4.0), c(2), c(1, ok=False)]
+        fontes = [{"name": "A", "ok": True, "count": 3}, {"name": "B", "ok": False, "count": 0, "error": "x"}]
+        with mock.patch.object(llm, "ler_amostra", return_value={}):
+            r = rastreamento.resumir(chamadas, {}, fontes, AGORA)
+        self.assertEqual(r["cota"]["usados24h"], 1500)
+        self.assertEqual(r["dias"][0]["dia"], (AGORA - timedelta(hours=50)).date().isoformat())
+        self.assertEqual(r["dias"][-1]["dia"], AGORA.date().isoformat())
+        self.assertEqual(sum(d["falhas"] for d in r["dias"]), 1)
+        self.assertEqual(r["falhas"][0]["error"], "HTTP 500")
+        self.assertEqual(r["fontes"], fontes)
+
+    def test_qualidade_le_as_avaliacoes_guardadas(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            pasta = Path(pasta)
+            (pasta / "resultados").mkdir()
+            (pasta / "perguntas.jsonl").write_text("\n".join(json.dumps(p) for p in [
+                {"id": "p1", "kind": "nome", "relevant": ["a"]}, {"id": "p2", "kind": "sem resposta", "relevant": []},
+                {"id": "p3", "kind": "real", "relevant": []}]), encoding="utf-8")
+            (pasta / "resultados" / "agente-2026-12-20.json").write_text(json.dumps({"answers": {
+                "p1": {"answered": True, "cited": ["a"], "judge": {"type": "nenhum"}},
+                "p2": {"answered": False, "cited": []},
+                "p3": {"answered": True, "cited": ["b"], "judge": {"type": "invencao"}}}}), encoding="utf-8")
+            q = rastreamento.qualidade(pasta)
+        self.assertEqual(q["agente"], [{"dia": "2026-12-20", "perguntas": 3, "fatos": [1, 1], "naoSei": [1, 1],
+                                        "reais": [1, 1], "apontadas": [1, 2]}])
+        self.assertEqual(q["classificacao"], [])
+
+
+class AcrescentarAmostra(unittest.TestCase):
+    def test_so_o_tema_pedido_sem_repetir_fato_e_na_parte_de_teste(self):
+        def n(i, titulo, tema="seguranca", llm_tema=None):
+            return {"id": i, "title": titulo, "summary": "s", "source": "G", "url": f"https://x/{i}", "theme": tema,
+                    **({"llm": {"theme": llm_tema}} if llm_tema else {})}
+        amostra = [{"id": "a", "title": "Polícia prende quadrilha de golpes no Rio", "split": "ajuste"}]
+        noticias = [n("a", "Polícia prende quadrilha de golpes no Rio"), n("b", "Polícia prende quadrilha de golpes no Rio de Janeiro"),
+                    n("c", "Tiroteio deixa feridos"), n("d", "Lula viaja", tema="politica"), n("e", "Assalto a banco", "sociedade", "seguranca")]
+        novas = amostra_mod.acrescentar(amostra, noticias, "seguranca", 5)
+        self.assertEqual(sorted(x["id"] for x in novas), ["c", "e"])
+        self.assertTrue(all(x["split"] == "teste" for x in novas))
+        self.assertEqual(novas, amostra_mod.acrescentar(amostra, noticias, "seguranca", 5))
+
+
+class TemasEmergentes(unittest.TestCase):
+    def test_grupo_espalhado_vira_candidato(self):
+        te = importlib.import_module("temas_emergentes")
+        def n(i, tema, fonte):
+            return {"id": str(i), "title": f"Ataque hacker vaza dados {i}", "summary": "ransomware", "source": fonte,
+                    "url": f"https://x/{i}", "publishedAt": AGORA.isoformat(), "theme": tema}
+        espalhado = [n(1, "seguranca", "G1"), n(2, "tecnologia", "TI Inside"), n(3, "economia", "G1"), n(4, "seguranca", "G1"), n(5, "tecnologia", "G1")]
+        coberto = [{**n(i, "esportes", "Agência Brasil"), "title": f"Flamengo vence {i}"} for i in range(6, 11)]
+        texto = te.relatorio([espalhado, coberto], espalhado + coberto, AGORA, 14)
+        candidatos, cobertos = texto.split("## Grupos que a taxonomia já cobre")
+        self.assertIn("espalhado por vários temas", candidatos)
+        self.assertIn("geral/esportes", cobertos)
 
 
 if __name__ == "__main__":

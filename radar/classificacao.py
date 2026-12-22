@@ -8,7 +8,7 @@ por LLM (próxima etapa) será comparada com ela no conjunto de avaliação.
 import re
 from collections import Counter
 
-VERSAO = "palavras-chave-v3"  # v2: tema Esportes; v3: tema Segurança Pública
+VERSAO = "palavras-chave-v4"  # v2: tema Esportes; v3: tema Segurança Pública; v4: tema Cibersegurança
 
 # Nomes próprios: exigem maiúscula e palavra inteira ("Acre" sim, "massacre" não).
 NOMES_UF = {
@@ -97,7 +97,9 @@ PALAVRAS_TEMA = {
     "cultura": ["cinema", "música", "teatro", "exposição", "festival", "museu*", "cultura", "cultural", "carnaval"],
     "economia": ["pib", "inflação", "dólar", "bancos", "juros", "exportaç*", "desemprego", "ipca", "selic", "varejo",
                  "indústria", "salário mínimo", "construção civil"],
-    "tecnologia": ["big tech*", "inteligência artificial", "cibersegurança", "tecnologia*", "software", "internet"],
+    "ciberseguranca": ["cibersegurança", "ciberataque*", "ataque hacker", "ataques hackers", "hackers", "ransomware", "malware",
+                       "vazamento de dados", "dados vazados", "vulnerabilidade*", "phishing", "segurança cibernética"],
+    "tecnologia": ["big tech*", "inteligência artificial", "tecnologia*", "software", "internet"],
     "saude": ["saúde", "sus", "vacin*", "hospita*", "anvisa", "dengue", "mpox", "doença*", "médic*"],
     "educacao": ["enem", "escola*", "educação", "universidade*", "professor*", "inep", "mec", "docente*"],
     "esportes": ["futebol", "campeonato*", "brasileirão", "copa do mundo", "olimpíada*", "olímpic*", "paralímpic*", "atleta*",

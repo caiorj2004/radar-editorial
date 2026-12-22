@@ -107,7 +107,7 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 - A **data** é guardada em ISO 8601. Diário, semanal e mensal são calculados no navegador.
 - Se uma **fonte falha**, as outras seguem e o histórico é mantido. O painel avisa quantas não responderam.
 - Cada notícia registra **quem decidiu** o tema e a UF: a própria fonte (a editoria, por exemplo) ou o classificador, com a versão.
-- O LLM processa cada notícia **uma vez**, e de novo só se a lista de temas mudar. O resultado é guardado ao lado da classificação original, com modelo e prompt, para as abordagens poderem ser comparadas.
+- O LLM processa cada notícia **uma vez**, e de novo só se a lista de temas mudar. Quando a mudança atinge só um assunto (o tema Cibersegurança, em 21/12), só as notícias que falam dele são refeitas (`taxonomia.AFETADAS`). O resultado é guardado ao lado da classificação original, com modelo e prompt, para as abordagens poderem ser comparadas.
 - O **resumo** usa só o título e o trecho do feed, e aparece marcado como IA. Sem trecho, não há resumo.
 - São guardados só o título, um trecho de até 300 caracteres fornecido pelo feed, o resumo e o link.
 
@@ -140,6 +140,16 @@ O usuário IAM do projeto só pode chamar modelos Nova:
 
 As chaves vão nos secrets do GitHub (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) e, no computador, no `.env`. Cada chamada fica em `dados/llm/bedrock.jsonl`, com tokens e custo estimado.
 
+## Temas emergentes
+
+`python temas_emergentes.py` agrupa as notícias das últimas duas semanas pelo significado (os vetores da busca do agente e HDBSCAN) e aponta os grupos que a lista de temas espalha por vários temas ou joga em Sociedade. O relatório fica em `avaliacao/temas_emergentes.md`. É uma lista de candidatos para revisão humana; nenhum tema novo entra sem aprovação. Foi assim que entrou o tema Cibersegurança. A ideia vem da clusterização de notícias regulatórias com TF-IDF e K-Means que fiz na ANTT, agora com vetores de significado e sem escolher o número de grupos.
+
+## Rastreamento do LLM
+
+A página `rastreamento.html` do painel (link no rodapé) mostra, a partir de `dados/llm/chamadas.jsonl`: tokens por dia frente à cota da Groq, chamadas com falha, tempo de processamento por lote (mediana e p95), notícias à espera do LLM, quantas notícias foram classificadas por cada versão do prompt e a situação de cada fonte na última coleta. Ao lado, a qualidade: os resultados guardados em `avaliacao/` da classificação, dos resumos, da busca e do agente. O arquivo `site/dados/rastreamento.json` é refeito a cada coleta e a cada publicação.
+
 ## Fontes
 
-Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch e The Verge (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News (dados, IA e decompilação de jogos), Nintendo Life, Time Extension, Indie Games Plus, Game Developer, GamesIndustry.biz e o catálogo aberto [Awesome Decomp Games](https://github.com/SubmitGame/awesome-decomp-games) (CC0), de onde vêm as versões novas de recompilações, decompilações e mods com mais público.
+Agência Brasil, G1 (Agro, Cultura, Economia, Mundo e Tecnologia), TI Inside, TechCrunch, The Verge, Gizmodo e MIT Technology Review (IA), IBGE Notícias, Agência FAPESP, arXiv (cs.LG e stat.ML), Hugging Face Blog, Hacker News (dados, IA e decompilação de jogos), Nintendo Life, Time Extension, Indie Games Plus, Game Developer, GamesIndustry.biz e o catálogo aberto [Awesome Decomp Games](https://github.com/SubmitGame/awesome-decomp-games) (CC0), de onde vêm as versões novas de recompilações, decompilações e mods com mais público.
+
+Também entram os blogs da OpenAI e do Google DeepMind, marcados como "(empresa)": trazem a versão da própria empresa, e o agente atribui a elas o que dizem. Os casos de clientes do blog da OpenAI ficam de fora, e textos marcados como patrocinados não entram, de nenhuma fonte. Só título, resumo próprio e link são guardados e exibidos.

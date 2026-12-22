@@ -1,34 +1,34 @@
 {
- "fingerprint": "c26c0cd53f6a393a",
+ "fingerprint": "05d2e8e424baae3a",
  "model": "openai/gpt-oss-120b",
- "prompt": "classificacao-v4",
- "at": "2026-12-17T10:40:57-03:00",
- "tokensPerItem": 400,
+ "prompt": "classificacao-v5",
+ "at": "2026-12-21T22:08:00-03:00",
+ "tokensPerItem": 417,
  "items": {
   "118492c043e8e0cf": {
    "theme": "Indústria",
    "state": "Internacional",
-   "summary": "Hitman World of Assassination alcança 88 milhões de jogadores e supera 28 milhões de unidades vendidas ao longo da vida."
+   "summary": "Hitman World of Assassination atingiu 88 milhões de jogadores e ultrapassou 28 milhões de unidades vendidas ao longo da vida."
   },
   "0b0ff30b04a2d3dd": {
    "theme": "Ciência de Dados & Estatística",
    "state": "Internacional",
-   "summary": "Estudo investiga quando a precisão distributiva de dados sintéticos gerados por modelos é suficiente para análises."
+   "summary": "O artigo discute regressão semiparamétrica com dados sintéticos e quando a precisão distributiva é suficiente."
   },
   "0eadf44819cc562b": {
    "theme": "Indústria",
    "state": "Internacional",
-   "summary": "Pragmata alcançou três milhões de unidades vendidas, marcando mais um marco de vendas para a Capcom."
+   "summary": "Pragmata alcançou a marca de três milhões de unidades vendidas."
   },
   "c480dd728dccd92d": {
-   "theme": "Indústria",
+   "theme": "Comunidade Indie & IA/Devs",
    "state": "Internacional",
-   "summary": "A Xbox anunciou novas iniciativas para desenvolvedores, incluindo a reformulação do processo de revisão de jogos."
+   "summary": "Xbox anunciou novas iniciativas para desenvolvedores, incluindo um processo de revisão reformulado."
   },
   "3cb5afe978092bea": {
    "theme": "saude",
    "state": "Nacional",
-   "summary": "Anvisa ordena recolhimento de todos os suplementos da marca Tomix e de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias."
+   "summary": "Anvisa determinou recolhimento de suplementos da marca Tomix e de lote de coxinha congelada contaminada."
   },
   "87733cd60523cd8d": {
    "theme": "Mercado & Tendências",
@@ -38,152 +38,152 @@
   "bb11e5c8c18281fe": {
    "theme": "sociedade",
    "state": "Nacional",
-   "summary": "Gregory Alexandre Ferreira, conhecido como Dr. Cria, quer se tornar professor e ajudar mais pessoas das comunidades vulneráveis."
+   "summary": "Gregory Alexandre Ferreira, conhecido como Dr. Cria, quer ser professor e ajudar pessoas das periferias."
   },
   "8b6c8fec564a23cf": {
    "theme": "clima",
    "state": "SP",
-   "summary": "Defesa Civil alerta que temporais com raios, ventos fortes e granizo podem ocorrer em diversas cidades do estado de São Paulo até domingo."
+   "summary": "Defesa Civil alerta para temporais, raios, ventos fortes e granizo em várias cidades de São Paulo até domingo."
   },
   "47f4b9212773ec44": {
    "theme": "saude",
    "state": "Nacional",
-   "summary": "O Ministério da Saúde lançou a ação \"Aqui Tem Dose Certa\" no Programa Farmácia Popular, oferecendo gratuitamente medicamentos manipulados pediátricos para tuberculose e hanseníase."
+   "summary": "Ministério da Saúde lançou a ação “Aqui Tem Dose Certa” para oferecer gratuitamente medicamentos manipulados pediátricos."
   },
   "de09c01f01e89876": {
    "theme": "seguranca",
    "state": "Internacional",
-   "summary": "Influenciadora do OnlyFans foi condenada a quatro anos de prisão nos EUA por usar aplicativos de namoro para cometer furtos."
+   "summary": "Influenciadora do OnlyFans foi condenada a quatro anos de prisão nos EUA por furtos usando aplicativos de namoro."
   },
   "f4738472dbcc1f3c": {
    "theme": "clima",
    "state": "SP",
-   "summary": "A Defesa Civil de São Paulo emitiu alerta extremo de chuva para as zonas leste e norte da capital e municípios vizinhos após fortes precipitações que causaram mortes."
+   "summary": "A Defesa Civil de São Paulo emitiu alerta extremo de chuva para as zonas leste e norte da capital e municípios vizinhos."
   },
   "390121bad7d7c2fc": {
    "theme": "saude",
    "state": "Nacional",
-   "summary": "O Brasil chegou a quase 3 mil casos confirmados de mpox em 2026, com mais de 2,5 mil casos ainda em investigação."
+   "summary": "O Brasil chegou a quase 3 mil casos confirmados de mpox em 2026, segundo o painel epidemiológico do Ministério da Saúde."
   },
   "e6e7f8193e2dd880": {
    "theme": "economia",
    "state": "Nacional",
-   "summary": "A EBC publicou portaria estabelecendo escala 5x2 para todos os empregados, encerrando a jornada 6x1 conforme a Emenda Constitucional nº 141."
+   "summary": "A EBC publicou portaria estabelecendo procedimentos internos para acabar com a escala 6x1 e implantar a escala 5x2 para todos os empregados."
   },
   "f06fab9a01eb38a6": {
    "theme": "agro",
    "state": "Norte",
-   "summary": "Pesquisadores estudam o café libérica, espécie rara com árvores de até 11 metros, encontrada no Nordeste do Pará."
+   "summary": "Pesquisadores estudam o café libérica, espécie rara com árvores de até 11 metros, no Nordeste do Pará."
   },
   "7d892c69a99a62d0": {
    "theme": "sociedade",
-   "state": "RJ",
-   "summary": "O IBGE divulgou a versão 2026 da Base Cartográfica Vetorial Contínua para o estado do Rio de Janeiro."
+   "state": "Nacional",
+   "summary": "O IBGE publicou a versão 2026 da Base Cartográfica Vetorial Contínua para o estado do Rio de Janeiro."
   },
   "84ca76b0f4e82ee5": {
    "theme": "saude",
    "state": "Nacional",
-   "summary": "O presidente do STF, ministro Edson Fachin, passou mal após sessão do CNJ e foi levado a um hospital em Brasília."
+   "summary": "O presidente do STF, ministro Edson Fachin, passou mal após participar de sessão do CNJ e foi levado a um hospital em Brasília."
   },
   "bbafed1ee0da3d8a": {
-   "theme": "IA & LLMs",
+   "theme": "tecnologia",
    "state": "Internacional",
    "summary": ""
   },
   "2ad58ad98104a22f": {
-   "theme": "politica",
+   "theme": "economia",
    "state": "Nacional",
-   "summary": "O ministro Dias Toffoli negou liminar que buscava adiar a implementação da reforma tributária, mantendo a data de início da cobrança da CBS."
+   "summary": "O ministro Dias Toffoli negou liminar que buscava adiar a entrada em vigor de etapa da reforma tributária, mantendo a data de cobrança da CBS."
   },
   "090286e0f858c2c0": {
    "theme": "sociedade",
    "state": "Nacional",
-   "summary": "O IBGE divulgou a agenda semanal com os principais compromissos para os dias 14 a 18 de dezembro de 2026."
+   "summary": "O IBGE divulgou a agenda semanal com programações para os dias 14 a 18 de dezembro de 2026."
   },
   "251c8f95ec25ff36": {
    "theme": "Indústria",
    "state": "Internacional",
-   "summary": "A Tencent investiu quase US$ 500 milhões na Ubisoft, reforçando o apoio financeiro ao estúdio durante sua reestruturação."
+   "summary": "A Tencent investiu quase US$ 500 milhões na Ubisoft, ajudando a empresa a se manter durante sua reestruturação."
   },
   "792e9c8e987cf28e": {
    "theme": "Lançamentos & Atualizações",
    "state": "Internacional",
-   "summary": "A 8BitDo lançou o Gamepad Bluetooth GC para Switch, recriando o controle clássico com funcionalidades modernas, mas apresentando algumas peculiaridades irritantes."
+   "summary": "A 8BitDo lançou o gamepad Bluetooth GameCube para Switch, recriando o controle clássico com recursos modernos, mas apresenta algumas peculiaridades irritantes."
   },
   "294d1826f3f491c6": {
    "theme": "economia",
-   "state": "Internacional",
-   "summary": "A JBS espera retomar as exportações de frango para a UE em dezembro, após esclarecimentos sobre substâncias antimicrobianas proibidas."
+   "state": "Nacional",
+   "summary": "A JBS espera retomar as exportações de frango para a União Europeia em dezembro, após esclarecimentos sobre uso de substâncias proibidas."
   },
   "e458297fa7391275": {
    "theme": "clima",
    "state": "Internacional",
-   "summary": "Lula criticou a falta de debate sobre a crise climática no G20, apontando a necessidade de mitigação das mudanças climáticas e transição energética."
+   "summary": "Lula criticou a falta de debate sobre a crise climática no G20, apontando a necessidade de mitigação e transição energética."
   },
   "db9ccf37629c5cf6": {
    "theme": "educacao",
    "state": "Nacional",
-   "summary": "Bolsistas do ProUni e estudantes cotistas superaram a média nacional no Enamed 2026, destacando-se entre os recém-formados em medicina."
+   "summary": "Bolsistas do ProUni e cotistas tiveram desempenho superior no Enamed 2026, superando a média nacional."
   },
   "cfc3bfbb646abcb5": {
-   "theme": "IA & LLMs",
+   "theme": "Computação & HPC",
    "state": "Internacional",
-   "summary": "Artigo propõe modelo assimétrico de duas varreduras que separa leitura de sequência de recorrência latente seletiva."
+   "summary": "Artigo propõe modelo assimétrico de duas varreduras que separa leitura de sequência de cálculo alvo, reduzindo escalabilidade de memória e computação."
   },
   "c00b3fe60821e80f": {
    "theme": "esportes",
-   "state": "Nacional",
-   "summary": "Arthur Elias comenta o caminho do Brasil na Copa do Mundo Feminina, iniciando pelo Grupo A com Nova Zelândia, Coreia do Norte e vencedor entre Áustria e El Salvador."
+   "state": "Internacional",
+   "summary": "Arthur Elias destacou o caminho do Brasil na Copa do Mundo Feminina, iniciando pelo Grupo A com Nova Zelândia, Coreia do Norte e vencedor entre Áustria e El Salvador."
   },
   "1c99c5ca20f1fc3e": {
    "theme": "politica",
    "state": "Nacional",
-   "summary": "O STF concluiu o julgamento da Lei da Dosimetria, que altera regras de cálculo de penas para crimes contra o Estado Democrático de Direito, beneficiando condenados da trama golpista de 8 de janeiro."
+   "summary": "O STF validou a Lei da Dosimetria, alterando regras de cálculo de penas para crimes contra o Estado Democrático de Direito."
   },
   "f335d13794f7fca1": {
-   "theme": "IA & LLMs",
+   "theme": "ciberseguranca",
    "state": "Internacional",
    "summary": ""
   },
   "9f122d757f99f6d7": {
    "theme": "Lançamentos & Atualizações",
    "state": "Internacional",
-   "summary": "Eidos Montreal publicou atualização para Guardians of the Galaxy: Encore Edition, melhorando o desempenho no Switch 2."
+   "summary": "Eidos Montreal lançou atualização para Guardians of the Galaxy: Encore Edition, melhorando o desempenho no Switch 2."
   },
   "3f1f044728162594": {
-   "theme": "economia",
+   "theme": "politica",
    "state": "Nacional",
-   "summary": "O Senado aprovou mudança no PL que prevê tributação das grandes plataformas digitais, parte do novo pacote fiscal do governo."
+   "summary": "O Senado aprovou mudança no PL que tributa plataformas digitais, devolvendo o texto à Câmara."
   },
   "98bbab70c828936e": {
    "theme": "educacao",
    "state": "Nacional",
-   "summary": "O Inep reaplica o Enem 2026 nesta terça e quarta para inscritos que perderam provas da aplicação regular."
+   "summary": "O Inep reaplica o Enem 2026 nesta terça e quarta para candidatos que perderam um ou dois dias das provas regulares."
   },
   "12b66e28a635e450": {
    "theme": "esportes",
    "state": "SP",
-   "summary": "TV Brasil transmite ao vivo a final da Copinha F Petrobras 2026 entre Fluminense e Ferroviária, no Estádio Dr. Oswaldo Teixeira Duarte, em São Paulo."
+   "summary": "A TV Brasil transmitirá ao vivo a final da Copinha F 2026 entre Fluminense e Ferroviária, no Estádio Dr. Oswaldo Teixeira Duarte, em São Paulo."
   },
   "98d9b79f058084e2": {
-   "theme": "economia",
+   "theme": "politica",
    "state": "Nacional",
-   "summary": "O STF manteve a nova escala 5x2, com cinco dias de trabalho e dois de folga, e jornada semanal de 40 horas, após votação de 8 a 2."
+   "summary": "O STF decidiu, por 8 a 2, manter a nova escala 5x2 de jornada semanal de 40 horas, com cinco dias de trabalho e dois de folga."
   },
   "a08cd4d6db478ea5": {
    "theme": "educacao",
    "state": "Nacional",
-   "summary": "Candidatos com direito à reaplicação do Enem 2026 já podem consultar o local onde farão as provas nesta terça e quarta."
+   "summary": "Candidatos com direito à reaplicação do Enem 2026 já podem consultar o local onde farão as provas nos dias 15 e 16 de novembro."
   },
   "786da01ae5008fee": {
    "theme": "Lançamentos & Atualizações",
    "state": "Internacional",
-   "summary": "Vanillaware lançou novo material de gameplay do remaster de Muramasa: Revenant Blades para Wii."
+   "summary": "Vanillaware divulgou novo gameplay da remasterização de Muramasa: Revenant Blades para Wii, anunciando o retorno ao handheld em 2027."
   },
   "852ebf881c52ecfd": {
    "theme": "agro",
    "state": "Nacional",
-   "summary": "Após safra recorde em 2026, a produção brasileira de grãos deve cair 2% em 2027, segundo projeção do IBGE."
+   "summary": "IBGE projeta queda de 2% na produção brasileira de grãos em 2027, após recorde histórico em 2026."
   },
   "a782c05ac60fa320": {
    "theme": "IA & LLMs",
@@ -198,40 +198,40 @@
   "88948abd0f2a7974": {
    "theme": "sociedade",
    "state": "Nacional",
-   "summary": "O IBGE passou a disponibilizar dados de calçadas, iluminação, arborização e outros itens de infraestrutura urbana por trecho de rua."
+   "summary": "IBGE passa a divulgar dados de calçadas, iluminação pública, arborização e outros itens de infraestrutura urbana por trecho de rua."
   },
   "057c553eb0b5c52a": {
-   "theme": "saude",
+   "theme": "politica",
    "state": "Nacional",
-   "summary": "O presidente do STF, Edson Fachin, recebeu alta de um hospital particular em Brasília após internação por dor abdominal e seguiu para presidir a sessão de julgamentos."
+   "summary": "O presidente do STF, Edson Fachin, recebeu alta após internação por dor abdominal e retornou para presidir sessão de julgamentos."
   },
   "ce46c2d828fc4865": {
    "theme": "saude",
    "state": "Nacional",
-   "summary": "Estudo no Hospital Sírio-Libanês indica que biópsia líquida detecta resistência ao tratamento em tumores metastáticos de pulmão e mama meses antes de exames de imagem."
+   "summary": "Estudo no Hospital Sírio-Libanês indica que a biópsia líquida detecta resistência ao tratamento em tumores metastáticos de pulmão e mama meses antes de exames de imagem."
   },
   "8ef51294351c4c45": {
-   "theme": "sociedade",
+   "theme": "economia",
    "state": "Nacional",
-   "summary": "Segundo o IBGE, um em cada cinco domicílios brasileiros realizou viagens em 2025, com destinos de sol e praia ainda predominando."
+   "summary": "IBGE registra que um em cada cinco domicílios brasileiros realizou viagens em 2025, totalizando 21,5 milhões, com destinos de sol e praia ainda predominando."
   },
   "216f1d6314753180": {
    "theme": "economia",
    "state": "Nacional",
-   "summary": "A escala 5x2 entra em vigor, garantindo dois dias de descanso remunerado por semana e reduzindo a jornada máxima de 44 para 42 horas."
+   "summary": "A nova escala 5x2 entra em vigor no Brasil, garantindo dois dias de descanso remunerado por semana e reduzindo a jornada máxima de 44 para 42 horas sem corte salarial."
   },
   "2d8487b3bb1ade76": {
-   "theme": "economia",
-   "state": "Internacional",
-   "summary": "Exportadores brasileiros de carne reagiram ao comentário de Macron sobre ‘carne dopada’, classificando a fala como grave e inaceitável."
+   "theme": "agro",
+   "state": "Nacional",
+   "summary": "Exportadores de carne rebatem declaração de Emmanuel Macron sobre suposta ‘carne dopada’, qualificando-a como grave e inaceitável."
   },
   "2cb1ee2701f796ec": {
    "theme": "Indústria",
    "state": "Internacional",
-   "summary": "A CD Projekt Red afirmou que ainda é muito cedo para comentar sobre The Witcher 4 no Switch 2, mas não descartou a possibilidade."
+   "summary": "CD Projekt Red afirma que ainda é muito cedo para comentar sobre The Witcher 4 para o Switch 2, mas não descarta a possibilidade."
   },
   "7c6969033a989b6f": {
-   "theme": "IA & LLMs",
+   "theme": "Mercado & Tendências",
    "state": "Internacional",
    "summary": ""
   },
@@ -248,12 +248,12 @@
   "24de49e91968f5f4": {
    "theme": "politica",
    "state": "Nacional",
-   "summary": "Lula e Alckmin foram diplomados para o novo mandato presidencial em cerimônia no Tribunal Superior Eleitoral, em Brasília."
+   "summary": "Presidente Lula e vice-presidente Alckmin foram diplomados para o novo mandato presidencial em cerimônia no TSE, em Brasília."
   },
   "f23074d8176307c9": {
-   "theme": "saude",
+   "theme": "clima",
    "state": "PA",
-   "summary": "A Força Nacional do SUS ampliou a assistência em Santarém, Pará, enviando mais profissionais para atender populações afetadas por queimadas e estiagem."
+   "summary": "Força Nacional do SUS enviou mais 34 profissionais a Santarém, Pará, para apoiar populações afetadas por queimadas e estiagem."
   },
   "b6304dbbc45a63a1": {
    "theme": "Computação & HPC",
@@ -263,47 +263,47 @@
   "658ca7ca4c902380": {
    "theme": "educacao",
    "state": "Nacional",
-   "summary": "Um em cada seis cursos de medicina recebeu conceito insatisfatório no Enamed, segundo dados divulgados pelo Ministério da Educação."
+   "summary": "Um em cada seis cursos de medicina recebeu conceito insatisfatório no Exame Nacional de Avaliação da Formação Médica, segundo dados do Ministério da Educação."
   },
   "3daeec2478dfae87": {
    "theme": "esportes",
-   "state": "SP",
-   "summary": "Naná Silva, de 16 anos, venceu a lenda Venus Williams em duelo de exibição no Super Match 2026, realizado no Nubank Parque, em São Paulo."
+   "state": "Sudeste",
+   "summary": "A tenista brasileira Naná Silva, de 16 anos, venceu o duelo de exibição contra a lenda Venus Williams no Super Match 2026, realizado no Nubank Parque em São Paulo."
   },
   "694274f885afd500": {
    "theme": "agro",
    "state": "Nacional",
-   "summary": "No terceiro trimestre de 2026, o abate de bovinos recuou 13,4% em relação ao ano anterior, enquanto suínos e frangos atingiram recorde."
+   "summary": "No terceiro trimestre de 2026, o abate de bovinos recuou 13,4%, enquanto suínos e frangos atingiram recorde histórico, segundo dados do IBGE."
   },
   "4b2318918849c445": {
    "theme": "economia",
    "state": "Internacional",
-   "summary": "A União Europeia não chegou a acordo para retomar as exportações de frango do Brasil, levando a discussão ao comitê em 2027."
+   "summary": "A União Europeia não chegou a um acordo para retomar as exportações de frango do Brasil, e a questão será analisada por um comitê em 2027."
   },
   "a8c70ae198faeb8e": {
    "theme": "cultura",
    "state": "Nacional",
-   "summary": "\"Duna: Parte 3\" demonstra que nem toda excelente adaptação de livro resulta em um ótimo filme, segundo análise do g1."
+   "summary": "'Duna: Parte 3' demonstra que nem toda excelente adaptação de livro resulta em um ótimo filme, segundo avaliação do g1."
   },
   "218cccaedc4abc21": {
-   "theme": "Indústria",
+   "theme": "eSports",
    "state": "Internacional",
-   "summary": "A organização de esports Fnatic foi comprada da administração por um consórcio de investidores, incluindo antigos apoiadores e seu fundador."
+   "summary": "A organização de esports Fnatic foi comprada de administração por um consórcio de investidores, incluindo antigos apoiadores e seu fundador."
   },
   "0f0f0fd5153528c9": {
    "theme": "Lançamentos & Atualizações",
    "state": "Internacional",
-   "summary": "Um artigo revela um segredo da porta do Castelo de Hyrule em Ocarina of Time, despertando curiosidade entre os fãs do clássico."
+   "summary": "Um artigo revela um segredo da porta do Castelo de Hyrule em Ocarina of Time, destacando detalhes pouco conhecidos pelos jogadores."
   },
   "a64aa1e7036cab04": {
    "theme": "educacao",
    "state": "Nacional",
-   "summary": "Curso internacional sobre pesquisa participativa e empoderamento está aberto para inscrições até 20 de janeiro na USP."
+   "summary": "O curso internacional de Pesquisa Participativa e Empoderamento, oferecido pela Faculdade de Saúde Pública da USP, tem inscrições abertas até 20 de janeiro."
   },
   "c6f9385a0c46d1b6": {
    "theme": "politica",
    "state": "Nacional",
-   "summary": "O ministro Flávio Dino, do STF, suspendeu a diplomação de Deltan Dallagnol como senador pelo Paraná, afetando também seus suplentes."
+   "summary": "O ministro Flávio Dino, do STF, suspendeu a diplomação de Deltan Dallagnol como senador pelo Paraná, bem como a de seus suplentes."
   }
  }
 }
