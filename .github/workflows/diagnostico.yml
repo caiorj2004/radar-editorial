@@ -1,0 +1,18 @@
+name: Diagnóstico temporário
+on: {push: {branches: [diagnostico]}}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'X'
+          import urllib.request, time, gzip
+          for i in range(8):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request("https://deepmind.google/blog/rss.xml", headers={"User-Agent": "RadarEditorial/1.0 (+https://github.com/caiorj2004/radar-editorial)"}), timeout=20)
+                  b = r.read()
+                  print(i, r.status, r.headers.get("Content-Type"), r.headers.get("Content-Encoding"), len(b), repr(b[:120]))
+              except Exception as e:
+                  print(i, "ERRO", type(e).__name__, e)
+              time.sleep(5)
+          X
