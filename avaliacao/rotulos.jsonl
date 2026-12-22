@@ -177,19 +177,19 @@
 {"id": "1d29e4876534ba6d", "theme": "IA & LLMs", "alsoTheme": "Ciência de Dados & Estatística", "state": "Internacional", "at": "2026-12-16T22:38:33-03:00"}
 {"id": "63031b2a695103e6", "theme": "sociedade", "alsoTheme": null, "state": "Internacional", "at": "2026-12-16T22:38:48-03:00"}
 {"id": "2d53aed7c81328b1", "theme": "clima", "alsoTheme": null, "state": "Nacional", "at": "2026-12-16T22:39:02-03:00"}
-{"id": "e401e58aff3c1be0", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T17:56:04-03:00"}
-{"id": "3a70c26aa4b8b848", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T17:56:06-03:00"}
-{"id": "de19d25a1bfa5936", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T17:56:07-03:00"}
-{"id": "cc93026364cef7be", "theme": "seguranca", "alsoTheme": null, "state": "RJ", "at": "2026-12-22T17:56:07-03:00"}
-{"id": "3adbcde8f41215aa", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T17:56:08-03:00"}
-{"id": "6ffce618e6170437", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T17:56:09-03:00"}
-{"id": "c44400a7e4da2305", "theme": "seguranca", "alsoTheme": "ciberseguranca", "state": "Internacional", "at": "2026-12-22T17:56:10-03:00"}
-{"id": "def7439eb4f51693", "theme": "politica", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T17:56:36-03:00"}
-{"id": "3198a47721586b9a", "theme": "seguranca", "alsoTheme": "politica", "state": "Internacional", "at": "2026-12-22T17:56:37-03:00"}
-{"id": "52062edbf6a658a9", "theme": "sociedade", "alsoTheme": "cultura", "state": "RJ", "at": "2026-12-22T17:57:21-03:00"}
-{"id": "1093c405d64ef3a9", "theme": "seguranca", "alsoTheme": null, "state": "RJ", "at": "2026-12-22T17:57:34-03:00"}
-{"id": "f0a84986faeccd52", "theme": "seguranca", "alsoTheme": null, "state": "Nacional", "at": "2026-12-22T17:58:03-03:00"}
-{"id": "14ce9b2a4e72aeb8", "theme": "seguranca", "alsoTheme": "ciberseguranca", "state": "Nacional", "at": "2026-12-22T17:58:43-03:00"}
-{"id": "78632b30216866e6", "theme": "seguranca", "alsoTheme": null, "state": "BA", "at": "2026-12-22T17:59:11-03:00"}
-{"id": "e329bb818464d6cc", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T17:59:38-03:00"}
-{"id": "4fb4a58cac2a5dbb", "theme": "seguranca", "alsoTheme": "tecnologia", "state": "Nacional", "at": "2026-12-22T18:00:08-03:00"}
+{"id": "e401e58aff3c1be0", "theme": "Lançamentos & Atualizações", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T18:02:37-03:00"}
+{"id": "3a70c26aa4b8b848", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T18:02:38-03:00"}
+{"id": "de19d25a1bfa5936", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T18:02:40-03:00"}
+{"id": "cc93026364cef7be", "theme": "sociedade", "alsoTheme": null, "state": "RJ", "at": "2026-12-22T18:02:46-03:00"}
+{"id": "3adbcde8f41215aa", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T18:02:48-03:00"}
+{"id": "6ffce618e6170437", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T18:02:50-03:00"}
+{"id": "c44400a7e4da2305", "theme": "seguranca", "alsoTheme": "ciberseguranca", "state": "Internacional", "at": "2026-12-22T18:02:53-03:00"}
+{"id": "def7439eb4f51693", "theme": "politica", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T18:02:54-03:00"}
+{"id": "3198a47721586b9a", "theme": "seguranca", "alsoTheme": "politica", "state": "Internacional", "at": "2026-12-22T18:02:56-03:00"}
+{"id": "52062edbf6a658a9", "theme": "sociedade", "alsoTheme": "cultura", "state": "RJ", "at": "2026-12-22T18:02:58-03:00"}
+{"id": "1093c405d64ef3a9", "theme": "seguranca", "alsoTheme": null, "state": "RJ", "at": "2026-12-22T18:02:59-03:00"}
+{"id": "f0a84986faeccd52", "theme": "seguranca", "alsoTheme": null, "state": "Nacional", "at": "2026-12-22T18:03:00-03:00"}
+{"id": "14ce9b2a4e72aeb8", "theme": "ciberseguranca", "alsoTheme": "seguranca", "state": "Nacional", "at": "2026-12-22T18:03:12-03:00"}
+{"id": "78632b30216866e6", "theme": "seguranca", "alsoTheme": null, "state": "BA", "at": "2026-12-22T18:03:13-03:00"}
+{"id": "e329bb818464d6cc", "theme": "seguranca", "alsoTheme": null, "state": "Internacional", "at": "2026-12-22T18:03:13-03:00"}
+{"id": "4fb4a58cac2a5dbb", "theme": "sociedade", "alsoTheme": "economia", "state": "Nacional", "at": "2026-12-22T18:03:31-03:00"}
