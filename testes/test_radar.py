@@ -12,6 +12,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
+from radar import amostra as amostra_mod
 from radar import classificacao as cl
 import avaliar
 import avaliar_busca
@@ -695,6 +696,20 @@ class Rastreamento(unittest.TestCase):
         self.assertEqual(sum(d["falhas"] for d in r["dias"]), 1)
         self.assertEqual(r["falhas"][0]["error"], "HTTP 500")
         self.assertEqual(r["fontes"], fontes)
+
+
+class AcrescentarAmostra(unittest.TestCase):
+    def test_so_o_tema_pedido_sem_repetir_fato_e_na_parte_de_teste(self):
+        def n(i, titulo, tema="seguranca", llm_tema=None):
+            return {"id": i, "title": titulo, "summary": "s", "source": "G", "url": f"https://x/{i}", "theme": tema,
+                    **({"llm": {"theme": llm_tema}} if llm_tema else {})}
+        amostra = [{"id": "a", "title": "Polícia prende quadrilha de golpes no Rio", "split": "ajuste"}]
+        noticias = [n("a", "Polícia prende quadrilha de golpes no Rio"), n("b", "Polícia prende quadrilha de golpes no Rio de Janeiro"),
+                    n("c", "Tiroteio deixa feridos"), n("d", "Lula viaja", tema="politica"), n("e", "Assalto a banco", "sociedade", "seguranca")]
+        novas = amostra_mod.acrescentar(amostra, noticias, "seguranca", 5)
+        self.assertEqual(sorted(x["id"] for x in novas), ["c", "e"])
+        self.assertTrue(all(x["split"] == "teste" for x in novas))
+        self.assertEqual(novas, amostra_mod.acrescentar(amostra, noticias, "seguranca", 5))
 
 
 if __name__ == "__main__":
