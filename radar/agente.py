@@ -25,9 +25,10 @@ PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v4"
 ESFORCO_REVISOR = "low"  # com "medium", a Groq recusou o JSON do revisor (teste de 21/12)
 NOVA_PRO = "bedrock/us.amazon.nova-pro-v1:0"
 REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", NOVA_PRO, "qwen/qwen3.8-27b"], "agente-revisao-v3"
-# Segunda opinião: o Nova Pro erra em frases diferentes do 120b e não deu alarme falso nos testes de 21 e 22/12.
-# A frase é corrigida se qualquer um dos dois apontar problema. Sem credenciais da AWS, fica só o primeiro.
-SEGUNDO_REVISOR = NOVA_PRO
+# O Nova Pro é reserva, quando a Groq recusa. Como segunda opinião, não pegou nenhum erro a mais nas frases de
+# validação (22/12: 120b 5 de 9, Nova 0 de 9, os dois 5 de 9) e quase dobrava os tokens por pergunta.
+# Com um nome aqui, a frase é corrigida se qualquer um dos dois revisores apontar problema.
+SEGUNDO_REVISOR = None
 POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE = 10, 12, 3
 TAMANHO_PERGUNTA = 300
 SEM_RESPOSTA = "Não encontrei isso nas notícias dos últimos 31 dias que o Radar acompanha."
@@ -329,7 +330,7 @@ def revisar(frases: list[dict], noticias: list[dict], chave: str, hoje: datetime
 
 
 def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, espera: int = 15, modelos=None, revisores=None,
-              segundo: str | None = SEGUNDO_REVISOR) -> dict:
+              segundo: str | None = None) -> dict:
     """{"respondeu", "frases": [{"texto", "fontes"}], "noticias", "buscas", "descartadas", "revisao", "revisado", "uso"}"""
     hoje = hoje or datetime.now(coleta.BRT)
     pergunta = " ".join(pergunta.split())[:TAMANHO_PERGUNTA]
@@ -361,7 +362,7 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
     frases, descartadas = conferir(resposta["frases"], noticias)
     mudancas, revisado = [], True
     if resposta["respondeu"]:
-        frases, mudancas, revisado = revisar(frases, noticias, chave, hoje, espera, uso, revisores or REVISORES, segundo)
+        frases, mudancas, revisado = revisar(frases, noticias, chave, hoje, espera, uso, revisores or REVISORES, segundo or SEGUNDO_REVISOR)
     respondeu = resposta["respondeu"] and any(f["fontes"] for f in frases)
     return {"respondeu": respondeu, "frases": frases if respondeu else [], "noticias": noticias, "buscas": buscas,
             "descartadas": descartadas, "revisao": mudancas, "revisado": revisado, "uso": uso}

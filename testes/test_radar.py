@@ -798,7 +798,7 @@ class Agente(unittest.TestCase):
         nova = {"itens": [nada, {"n": 2, "tipo": "distorcao", "problema": "certeza", "corrigida": "Teria demitido o diretor."},
                           {"n": 1, "tipo": "distorcao", "problema": "x", "corrigida": "Outra versão."}]}
         with mock.patch.object(bedrock, "disponivel", return_value=True), \
-                mock.patch.object(bedrock, "pedir", return_value=(nova, 40)):
+                mock.patch.object(bedrock, "pedir", return_value=(nova, 40)), mock.patch.object(agente, "SEGUNDO_REVISOR", agente.NOVA_PRO):
             r = self.perguntar(plano, resposta, groq)
         # Vale a correção do primeiro quando os dois apontam a mesma frase.
         self.assertEqual([f["texto"] for f in r["frases"]], ["Certa.", "Informou o recolhimento.", "Teria demitido o diretor."])
@@ -808,7 +808,7 @@ class Agente(unittest.TestCase):
             r = self.perguntar(plano, resposta, groq)
         self.assertEqual(r["uso"]["revisor"], "openai/gpt-oss-120b")
         # Se o segundo falha, vale a revisão do primeiro.
-        with mock.patch.object(bedrock, "disponivel", return_value=True), \
+        with mock.patch.object(bedrock, "disponivel", return_value=True), mock.patch.object(agente, "SEGUNDO_REVISOR", agente.NOVA_PRO), \
                 mock.patch.object(bedrock, "pedir", side_effect=bedrock.SemAcesso("x")):
             r = self.perguntar(plano, resposta, groq)
         self.assertEqual(len(r["revisao"]), 1)
