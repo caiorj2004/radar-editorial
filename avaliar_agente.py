@@ -9,10 +9,14 @@ Mede só os modelos principais (redator e revisor): o reserva se comporta de out
 
 As respostas ficam em avaliacao/respostas.json. A cota gratuita pode não dar para tudo de uma vez: rodar de novo
 continua de onde parou. Mudar prompt ou modelo do agente invalida as respostas guardadas.
+
+Com --guardar (usado pela execução noturna na main), copia o resultado para avaliacao/resultados/agente-<dia>.json,
+em que <dia> é o dia em que a versão atual começou a ser medida. A página de rastreamento lê esses arquivos.
 """
 
 import json
 import os
+import sys
 import time
 from datetime import datetime
 
@@ -109,10 +113,15 @@ def main() -> None:
     dados = json.loads(RESPOSTAS.read_text(encoding="utf-8")) if RESPOSTAS.exists() else {}
     if dados.get("version") != agente.versao():
         dados = {"version": agente.versao(), "model": agente.MODELOS[0], "answers": {}}
+    dados.setdefault("started", datetime.now(coleta.BRT).strftime("%Y-%m-%d"))
     chave = llm.ler_chave()
     if chave:
         coletar_respostas(perguntas, dados, chave)
         julgar(dados, chave)
+    if "--guardar" in sys.argv[1:] and dados["answers"]:
+        guardar(dados)
+        destino = RESPOSTAS.parent / "resultados" / f"agente-{dados['started']}.json"
+        destino.write_text(RESPOSTAS.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     texto = relatorio(medir(perguntas, dados["answers"]))
     print(texto)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

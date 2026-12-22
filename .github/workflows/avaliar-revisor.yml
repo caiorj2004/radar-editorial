@@ -12,7 +12,7 @@ permissions:
 jobs:
   avaliar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
       - run: |
           python avaliar_revisor.py | tee -a "$GITHUB_STEP_SUMMARY"
           sleep 60
-          python avaliar_revisor.py --prompt agente-revisao-v1 --esforco low openai/gpt-oss-120b | tee -a "$GITHUB_STEP_SUMMARY"
+          python avaliar_revisor.py --conjunto ajuste | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}

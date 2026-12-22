@@ -789,6 +789,39 @@ class Agente(unittest.TestCase):
             r = self.perguntar(plano, resposta, revisao)
         self.assertEqual(r["uso"]["revisor"], "openai/gpt-oss-120b")
 
+    def test_segundo_revisor_soma_os_apontamentos(self):
+        plano = {"cotacoes": [], "buscas": [self.b()]}
+        frases = [{"texto": t, "fontes": [1]} for t in ("Certa.", "Ordenou o recolhimento.", "Demitiu o diretor.")]
+        resposta = {"respondeu": True, "outra_busca": "", "frases": frases}
+        nada = {"n": 0, "tipo": "nenhum", "problema": "", "corrigida": ""}
+        groq = {"itens": [nada, {"n": 1, "tipo": "distorcao", "problema": "verbo", "corrigida": "Informou o recolhimento."}]}
+        nova = {"itens": [nada, {"n": 2, "tipo": "distorcao", "problema": "certeza", "corrigida": "Teria demitido o diretor."},
+                          {"n": 1, "tipo": "distorcao", "problema": "x", "corrigida": "Outra versão."}]}
+        with mock.patch.object(bedrock, "disponivel", return_value=True), \
+                mock.patch.object(bedrock, "pedir", return_value=(nova, 40)), mock.patch.object(agente, "SEGUNDO_REVISOR", agente.NOVA_PRO):
+            r = self.perguntar(plano, resposta, groq)
+        # Vale a correção do primeiro quando os dois apontam a mesma frase.
+        self.assertEqual([f["texto"] for f in r["frases"]], ["Certa.", "Informou o recolhimento.", "Teria demitido o diretor."])
+        self.assertEqual((r["uso"]["revisor"], r["uso"]["tokens_revisor"]), (f"openai/gpt-oss-120b + {agente.NOVA_PRO}", 140))
+        # Sem a AWS, fica só o primeiro.
+        with mock.patch.object(bedrock, "disponivel", return_value=False):
+            r = self.perguntar(plano, resposta, groq)
+        self.assertEqual(r["uso"]["revisor"], "openai/gpt-oss-120b")
+        # Se o segundo falha, vale a revisão do primeiro.
+        with mock.patch.object(bedrock, "disponivel", return_value=True), mock.patch.object(agente, "SEGUNDO_REVISOR", agente.NOVA_PRO), \
+                mock.patch.object(bedrock, "pedir", side_effect=bedrock.SemAcesso("x")):
+            r = self.perguntar(plano, resposta, groq)
+        self.assertEqual(len(r["revisao"]), 1)
+
+    def test_corta_comentario_no_fim_da_frase(self):
+        fonte = "The year AI got better, and the backlash got worse."
+        self.assertEqual(agente.sem_comentario("A crítica à IA cresceu, refletindo um clima de debate intenso.", fonte),
+                         "A crítica à IA cresceu.")
+        self.assertEqual(agente.sem_comentario("O dólar subiu, mostrando força.", "O dólar subiu, mostrando força."),
+                         "O dólar subiu, mostrando força.")
+        self.assertEqual(agente.sem_comentario("A Anthropic lançou modelos, mantendo o preço.", fonte),
+                         "A Anthropic lançou modelos, mantendo o preço.")
+
     def test_bedrock_le_a_ferramenta_e_registra_o_custo(self):
         class Cliente:
             def converse(self, **kw):
