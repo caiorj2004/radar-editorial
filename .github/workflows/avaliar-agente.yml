@@ -1,0 +1,38 @@
+name: Avaliação do agente
+
+# Só quando muda algo do agente. A cota gratuita pode pedir mais de uma execução: cada uma continua a anterior
+# a partir de avaliacao/respostas.json, que precisa ser atualizado na PR com o artefato.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["radar/agente.py", "radar/busca.py", "radar/bedrock.py", "radar/dicionario.py", "agente/dicionario.jsonl", "prompts/agente-*", "avaliar_agente.py", "avaliacao/perguntas.jsonl",
+            "avaliacao/respostas.json", ".github/workflows/avaliar-agente.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agente-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r agente/requirements.txt
+      - run: python avaliar_agente.py
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: respostas
+          path: avaliacao/respostas.json
+          if-no-files-found: ignore

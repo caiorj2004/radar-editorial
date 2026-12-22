@@ -60,7 +60,13 @@ Resultados em 17/12/2026, com o prompt `classificacao-v4` e 51 resumos:
 
 O modelo supervisionado treina com notícias fora da amostra, usando o tema dado pela fonte, e com os rótulos manuais da parte de ajuste. Nenhuma notícia da parte de teste entra no treino. O relatório lista os temas com poucos exemplos de treino: o histórico ainda é curto.
 
-## Busca para o agente (em construção)
+## Agente "pergunte às notícias" (em construção)
+
+`radar/agente.py` decide o que consultar: até 3 buscas no histórico, com filtros de assunto, local e período, e as cotações de dólar (PTAX, Banco Central) e bitcoin (CoinGecko). Cada frase da resposta aponta suas fontes, e frases sem fonte ou com números que não estão nas fontes são descartadas em código. Depois, um segundo modelo (`gpt-oss-120b`) compara cada frase com as notícias citadas e corrige ou corta o que não confere. `python avaliar_agente.py` mede as respostas.
+
+`agente/dicionario.jsonl` é um dicionário de termos: liga o jeito de perguntar ("treta de IA") às palavras que as notícias usam (processo, *lawsuit*, OpenAI, Grok). O significado ajuda o modelo a entender a pergunta, mas não vale como fonte. Em "últimas notícias do Brasil", que não traz assunto, entram as de maior repercussão: as que têm mais notícias parecidas na semana.
+
+### Busca
 
 `radar/busca.py` procura no histórico por palavras (BM25), por significado (embeddings multilíngues) ou combinando os dois. `python avaliar_busca.py` mede com 32 perguntas escritas com palavras diferentes das dos títulos, muitas em português sobre notícias em inglês. Resultado em 17/12/2026, com 500 notícias:
 
@@ -110,6 +116,29 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 - A classificação por palavras-chave erra quando o texto é ambíguo. Esse erro ainda não foi medido, nem o do LLM.
 - Os feeds são nacionais; alguns estados quase não aparecem.
 - A Agência FAPESP não informa a data no feed. Nesse caso vale a data da coleta, indicada no card.
+
+### AWS Bedrock (opcional)
+
+Modelos Amazon Nova servem para medir e comparar o revisor do agente (`python avaliar_revisor.py`). O agente público continua na Groq, porque os créditos da AWS acabam.
+
+O usuário IAM do projeto só pode chamar modelos Nova:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "SoModelosNova",
+    "Effect": "Allow",
+    "Action": "bedrock:InvokeModel",
+    "Resource": [
+      "arn:aws:bedrock:*:*:inference-profile/us.amazon.nova-*",
+      "arn:aws:bedrock:*::foundation-model/amazon.nova-*"
+    ]
+  }]
+}
+```
+
+As chaves vão nos secrets do GitHub (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) e, no computador, no `.env`. Cada chamada fica em `dados/llm/bedrock.jsonl`, com tokens e custo estimado.
 
 ## Temas emergentes
 

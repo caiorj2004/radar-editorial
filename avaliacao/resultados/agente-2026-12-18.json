@@ -1,0 +1,1728 @@
+{
+ "version": "24eb39d91340",
+ "model": "openai/gpt-oss-20b",
+ "answers": {
+  "p39": {
+   "answered": true,
+   "text": "Um projeto-piloto de IA já funciona, mas ao ser ampliado o consumo de tokens aumenta e pesa no orçamento da empresa. O LocalGPT, um aplicativo estilo ChatGPT para iOS e Android que roda em servidores próprios, foi anunciado no Hacker News. O design generativo, combinando IA, Machine Learning e BIM, acelera a integração de novas ferramentas nos processos de decisão da engenharia industrial. O Diffusers.js permite geração local de imagens, vídeos e músicas diretamente no navegador. Pesquisas sobre compressão de modelos e aceleração de inferência apontam que, à medida que os LLMs crescem, o custo por requisição aumenta principalmente por causa de caches de chave‑valor, e técnicas de compressão podem reduzir esses custos.",
+   "cited": [
+    "aa54b3ac7dd3b485",
+    "d00ad59646b7ddb2",
+    "f41cd40cced496cc",
+    "746b22ee67c14956",
+    "5b5bcb6463fecf6d"
+   ],
+   "evidence": "Inovar não é acumular tecnologia (TI Inside, 18/12/2026). Projeto-piloto de IA funciona, mas ao ser ampliado o consumo de tokens aumenta e pesa no orçamento da empresa. | Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server (Hacker News, 16/12/2026). | Design Generativo: IA além do hype na engenharia de projetos industriais (TI Inside, 18/12/2026). Design generativo, IA, Machine Learning e BIM aceleram a integração de novas ferramentas nos processos de decisão da engenharia industrial. | Introducing Diffusers.js: local image, video and music generation in your browser (Hugging Face Blog, 14/12/2026). | Model Compression and Inference Acceleration for Large Language Models: A Survey (arXiv (cs.LG), 18/12/2026). As large language models (LLMs) scale, multimodal contexts and reasoning chains grow longer. Shared weights dominate static costs, while sequential decoding and growing key-value (KV) caches drive per-request costs. To lower these costs, model compression reduces weight storage or computation…",
+   "found": [
+    "aa54b3ac7dd3b485",
+    "888294e43d3f62ba",
+    "d00ad59646b7ddb2",
+    "f41cd40cced496cc",
+    "d07987b7d084075a",
+    "746b22ee67c14956",
+    "5b5bcb6463fecf6d",
+    "48e22c71891f5876",
+    "febeca9a800da64c",
+    "2a07eb5c195e28c6",
+    "0b54c0a1b619810b",
+    "5f5316da99cd70bf"
+   ],
+   "searches": [
+    {
+     "consulta": "novidades recentes em IA e LLMs",
+     "secao": "dados_ia",
+     "tema": "dados_ia/IA & LLMs",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "últimas atualizações em tecnologia de IA no Brasil",
+     "secao": "geral",
+     "tema": "geral/tecnologia",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "principais tendências em IA no cenário internacional",
+     "secao": "geral",
+     "tema": "geral/tecnologia",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3621,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma que o LocalGPT 'foi anunciado no Hacker News', mas o trecho indica apenas que é um 'Show HN' (postagem de demonstração), não necessariamente um anúncio oficial de lançamento, e o resumo omite que o app roda em um servidor próprio de LLM, traduzindo apenas como 'servidores próprios' de forma genérica, o que é aceitável, mas a parte do 'anúncio' é uma interpretação ligeiramente forte, porém o maior problema é a afirmação sobre o Diffusers.js: o resumo diz que permite geração 'diretamente no navegador', o que está correto, mas a parte sobre o LocalGPT ser um 'aplicativo estilo ChatGPT' está correta. Reavaliando: O resumo diz 'O LocalGPT... foi anunciado no Hacker News'. O texto diz 'Show HN: LocalGPT...'. Show HN é uma seção para mostrar projetos, não necessariamente um 'anúncio' formal, mas é uma interpretação comum. Vamos olhar para o item 3. No item 3, o resumo diz 'causando preocupação em regiões costeiras'. O texto diz apenas que atingiu a costa leste. Não menciona preocupação. Isso é invenção. No item 3, o resumo diz 'mostrando impacto econômico inesperado de um jogo'. O texto não diz que foi 'inesperado'. Isso é invenção/opinião. No item 3, o resumo diz 'intensificando tensões na região'. O texto não diz isso explicitamente, apenas que a Coreia do Norte acusou. Isso é inferência. No item 3, o resumo diz 'aumentando a preocupação com segurança em operações de mineração'. O texto não diz isso. Isso é invenção. Vou focar no item 3 que tem mais problemas claros de invenção de contexto/sentimento."
+   }
+  },
+  "p40": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "888294e43d3f62ba",
+    "d07987b7d084075a",
+    "9c427425cf81def9",
+    "48e22c71891f5876",
+    "1ac5f213f4d1b0b5",
+    "f5cb7e9c2c9052cf",
+    "43570925be6807be",
+    "b2667bb32303ef8d",
+    "0b54c0a1b619810b",
+    "7eb72f947b82b9ad",
+    "d84a8e46434569c1",
+    "a0a25d9668aa1231"
+   ],
+   "searches": [
+    {
+     "consulta": "polêmica sobre IA em plataformas de redes sociais",
+     "dias": 7,
+     "local": "",
+     "ordem": "recentes",
+     "secao": "geral",
+     "tema": "geral/tecnologia"
+    },
+    {
+     "consulta": "debate sobre ética de modelos de linguagem em grandes corporações",
+     "dias": 7,
+     "local": "",
+     "ordem": "recentes",
+     "secao": "geral",
+     "tema": "geral/tecnologia"
+    },
+    {
+     "consulta": "críticas e protestos contra uso de IA em processos judiciais",
+     "dias": 7,
+     "local": "",
+     "ordem": "recentes",
+     "secao": "geral",
+     "tema": "geral/tecnologia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3612,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p41": {
+   "answered": true,
+   "text": "O C6 Fest 2027 já anunciou seu line‑up, com Alabama Shakes, Justice e Caroline Polachek, que se apresentarão entre 20 e 23 de maio no Parque Ibirapuera, em São Paulo.",
+   "cited": [
+    "7e38090f895b9257"
+   ],
+   "evidence": "C6 Fest 2027 anuncia line-up com Alabama Shakes, Justice e Caroline Polachek (G1 Cultura, 18/12/2026). C6 Fest 2027 anunciou seu line-up, incluindo Alabama Shakes, Justice e Caroline Polachek, para acontecer entre 20 e 23 de maio no Parque Ibirapuera, São Paulo.",
+   "found": [
+    "7e38090f895b9257",
+    "6e5f199bd5d5bf81",
+    "888294e43d3f62ba",
+    "7ad7dde0039de585",
+    "1584a912c5e28e45",
+    "d07987b7d084075a",
+    "f5cb7e9c2c9052cf",
+    "d6fbe954ccbdc73a",
+    "48e22c71891f5876",
+    "1ac5f213f4d1b0b5",
+    "6fb5aaa9a1bd187a",
+    "0b54c0a1b619810b"
+   ],
+   "searches": [
+    {
+     "consulta": "lançamentos anunciados para 2027",
+     "secao": "geral",
+     "tema": "",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "lançamentos de jogos anunciados para 2027",
+     "secao": "games",
+     "tema": "games/Lançamentos & Atualizações",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "tecnologias e produtos anunciados para 2027",
+     "secao": "geral",
+     "tema": "geral/tecnologia",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3711,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p42": {
+   "answered": true,
+   "text": "O salário mínimo brasileiro deve chegar a R$ 1.743 em 2027, segundo projeção do INPC acumulado de 12 meses até novembro. A Organização Mundial do Comércio autorizou um painel para analisar as tarifas adicionais dos EUA sobre produtos brasileiros, atendendo ao pedido do Brasil. O Catálogo da Vida do Brasil, que reúne informações de quase 190 mil espécies, foi lançado no Jardim Botânico do Rio de Janeiro. A fintech norte‑americana Circle solicitou licença ao Banco Central para atuar como prestadora de serviços de ativos virtuais no país. A pandemia de mpox continua sob controle, mas já vitimou cinco pessoas no Rio de Janeiro e São Paulo, com 3 mil casos confirmados em 2026.",
+   "cited": [
+    "13399898ce9a5030",
+    "e6e6d633cce2677c",
+    "c82b29f2dff0f314",
+    "3f2353eb642d904c",
+    "8c048cb3162f8773"
+   ],
+   "evidence": "Salário mínimo deve chegar a R$ 1.743 em 2027 (Agência Brasil, 18/12/2026). Projeção indica que o salário mínimo em 2027 deve ser de R$ 1.743, considerando o INPC acumulado de 12 meses até novembro. | OMC autoriza painel para analisar tarifas dos EUA contra o Brasil (G1 Economia, 17/12/2026). OMC vai avaliar tarifas dos EUA a pedido do Brasil A Organização Mundial do Comércio (OMC) aprovou nesta quinta-feira (17) o pedido do Brasil para abrir um painel que vai analisar as tarifas adicionais impostas pelos EUA a produtos brasileiros. A decisão, antecipada pela TV Globo em apuração com… | Catálogo reúne informações de quase 190 mil espécies da biodiversidade (Agência Brasil, 17/12/2026). O Catálogo da Vida do Brasil, plataforma de busca integrada que reúne informações sobre a biodiversidade brasileira com 189.898 espécies, foi lançado nesta quinta-feira (17) no Jardim Botânico do Rio de Janeiro. Com o conceito “A vida que nos conecta”, a iniciativa articula quatro catálogos… | Circle, dona da criptomoeda USDC, pede licença ao Banco Central para atuar no Brasil (G1 Tecnologia, 14/12/2026). Brasília, 10/07/2024 - Prédio do Banco Central do Brasil. Raphael Ribeiro/BCB A fintech norte-americana Circle Internet Group solicitou ao Banco Central uma licença para atuar como prestadora de serviços de ativos virtuais no Brasil. A empresa também planeja abrir um escritório no Brasil no início… | Mpox: entenda sintomas, transmissão, vacinação e tratamento (Agência Brasil, 17/12/2026). O aumento do número de casos de mpox no Brasil em 2026 despertou alerta. Apesar de estar sob controle, a doença vitimou cinco pessoas no Rio de Janeiro e em São Paulo e obrigou autoridades a reforçarem ações de vigilância. De acordo com o Ministério da Saúde, são 3 mil casos confirmados neste ano…",
+   "found": [
+    "13399898ce9a5030",
+    "4a720223af941933",
+    "7896ee5b386d14fc",
+    "f5635424ea3e32a0",
+    "3f2353eb642d904c",
+    "8c048cb3162f8773",
+    "f5c1c30760e75a98",
+    "d84a8e46434569c1",
+    "e6e6d633cce2677c",
+    "c82b29f2dff0f314",
+    "4d9cd0767f6dedb3",
+    "fbf86d694ce1e9aa"
+   ],
+   "searches": [
+    {
+     "consulta": "impacto no Brasil",
+     "secao": "geral",
+     "tema": "",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "impacto no Brasil",
+     "secao": "geral",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "impacto no Brasil",
+     "secao": "geral",
+     "tema": "",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3814,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": "O resumo afirma que a 'pandemia de mpox continua sob controle', mas o texto diz 'Apesar de estar sob controle', o que é consistente, porém o resumo diz 'já vitimou cinco pessoas', o texto diz 'vitimou cinco pessoas', ok. O resumo diz '3 mil casos confirmados em 2026', o texto diz 'são 3 mil casos confirmados neste ano'. Ok. O resumo diz 'A Organização Mundial do Comércio autorizou um painel', o texto diz 'aprovou... o pedido... para abrir um painel'. Ok. O resumo diz 'segundo projeção do INPC', o texto diz 'considerando o INPC'. Ok. Não há erros graves."
+   }
+  },
+  "p43": {
+   "answered": true,
+   "text": "Um terremoto de magnitude 7,2 atingiu a costa leste do Japão na noite de sexta-feira, causando preocupação em regiões costeiras. O lançamento de GTA 6 elevou em 0,3% o índice de preços ao consumidor no Reino Unido em novembro, mostrando impacto econômico inesperado de um jogo. A Coreia do Norte acusou o Japão de se tornar um “Estado de guerra” após mudanças na doutrina militar japonesa, intensificando tensões na região. O Japão anunciou que se preparará para um “conflito prolongado”, enquanto China e Coreia do Norte protestam contra a postura militar do país. Explosão em uma mina de carvão na Índia resultou em 42 mortes, aumentando a preocupação com segurança em operações de mineração.",
+   "cited": [
+    "5f5316da99cd70bf",
+    "2b886ba929decb6f",
+    "14c73ef271263c8e",
+    "8cfbe29fbc900828",
+    "31401e213026cf0d"
+   ],
+   "evidence": "Terremoto de magnitude 7,2 atinge costa do Japão (G1 Mundo, 18/12/2026). Um terremoto de magnitude 7,2 atingiu a costa leste do Japão na noite de sexta-feira, conforme informações da agência de prevenção de desastres NERV. | GTA 6 helps boost UK retail sales index by 0.3% in November, ONS reports (GamesIndustry.biz, 18/12/2026). Segundo o ONS, o lançamento de GTA 6 elevou em 0,3% o índice de preços ao consumidor no Reino Unido em novembro. | Coreia do Norte acusa Japão de se tornar 'Estado de guerra' por mudança de doutrina militar (G1 Mundo, 18/12/2026). Presidente da Coreia do Norte, Kim Jong-un, visita instalação de enriquecimento de urânio e pesquisa nuclear em imagem publicada pela mídia norte-coreana em 26 de novembro de 2026. KCNA via REUTERS O Japão está reforçando sua postura militar para adquirir capacidades de ataque preventivo em sua… | Japão diz que vai se preparar para 'conflito prolongado'; China e Coreia do Norte protestam (G1 Mundo, 18/12/2026). Japão fala em 'senso de crise' e diz se preparar para 'conflito prolongado' O Japão afirmou nesta sexta-feira (18) que preparará suas Forças Armadas, sua indústria e sua sociedade para um \"conflito prolongado\", tirando lições da guerra da Ucrânia enquanto acelera seu maior fortalecimento militar… | Mortos em explosão de mina na Índia chegam a 42; famílias de desaparecidos perdem esperança (G1 Mundo, 18/12/2026). Aftermath of an explosion at Chinakuri No. 3 coal mine near Asansol Sahiba Chawdhary/Reuters O número de mortos em uma explosão em uma mina subterrânea de carvão no leste da Índia subiu para 42 nesta sexta-feira, enquanto as equipes de resgate enfrentavam gases tóxicos e a possibilidade de um…",
+   "found": [
+    "2b886ba929decb6f",
+    "5f5316da99cd70bf",
+    "14c73ef271263c8e",
+    "8cfbe29fbc900828",
+    "31401e213026cf0d",
+    "0b4b88fd610f810e",
+    "e458297fa7391275",
+    "f5c1c30760e75a98",
+    "746b22ee67c14956"
+   ],
+   "searches": [
+    {
+     "consulta": "últimas notícias de impacto no mundo",
+     "secao": "geral",
+     "tema": "",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "notícias de impacto no mundo",
+     "secao": "geral",
+     "tema": "",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "últimas notícias de impacto no mundo",
+     "secao": "geral",
+     "tema": "",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3530,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma que o terremoto causou 'preocupação em regiões costeiras' e que o impacto do GTA 6 foi 'inesperado', além de afirmar que a acusação da Coreia do Norte está 'intensificando tensões' e que a explosão na Índia está 'aumentando a preocupação com segurança', fatos e adjetivos que não estão presentes no texto de origem."
+   }
+  },
+  "p44": {
+   "answered": true,
+   "text": "O mercado de TI no Brasil depende fortemente da qualidade das bases de dados, exigindo infraestrutura robusta para sustentar ambições de IA. A PwC prevê que a IA pode ampliar o PIB mundial em até 15% até 2035, sinalizando oportunidades significativas para o Brasil. Para 2027, a combinação de eficiência operacional e IA será decisiva para definir quais empresas liderarão o mercado global de TI. No cenário internacional, empresas como a Thinking Machines estão lançando modelos de IA em tempo real, indicando avanços tecnológicos contínuos. A Anthropic está buscando cientistas para testar descobertas biológicas geradas por seus agentes de IA, oferecendo até US$ 100 milhões em subsídios, refletindo a crescente integração de IA em setores científicos.",
+   "cited": [
+    "e4ab932ca6a111a7",
+    "760bfd4e1414211a",
+    "08a7b656563aea90",
+    "ad9e9455671113f3",
+    "f25f9ea64e3ef62b"
+   ],
+   "evidence": "As ambições de IA do Brasil dependem da base de dados que existe por baixo delas (TI Inside, 18/12/2026). A matéria discute que as ambições de IA no Brasil dependem da qualidade das bases de dados subjacentes, apontando a necessidade de infraestrutura robusta. | Brasil 2027: do potencial ao protagonismo na era da IA (TI Inside, 18/12/2026). A PwC indica que a IA pode ampliar o PIB mundial em até 15% até 2035, destacando oportunidades para o Brasil. | Eficiência operacional e inteligência artificial: a dupla que vai decidir quem lidera o mercado em 2027 (TI Inside, 18/12/2026). Para 2027, a combinação de eficiência operacional e IA será decisiva para definir quais empresas liderarão o mercado, segundo análise de planejamento empresarial. | Thinking Machines launches its real-time AI model in limited preview (TechCrunch, 17/12/2026). After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming. | Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’ (The Verge, 18/12/2026). Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100 million in grants to encourage them to do so. In a blog post…",
+   "found": [
+    "e4ab932ca6a111a7",
+    "f25f9ea64e3ef62b",
+    "08a7b656563aea90",
+    "ad9e9455671113f3",
+    "136810b94176808f",
+    "760bfd4e1414211a",
+    "3ef635c9b2a7c16b",
+    "d34f66cc3ce366de",
+    "c2aea9939466b92c",
+    "f183299ef0ad1356",
+    "3d56409e09aa7390",
+    "3916f959cd813d3c"
+   ],
+   "searches": [
+    {
+     "consulta": "mercado de TI e dados no Brasil",
+     "secao": "dados_ia",
+     "tema": "dados_ia/Mercado & Tendências",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "mercado de TI e dados no mundo",
+     "secao": "dados_ia",
+     "tema": "dados_ia/Mercado & Tendências",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "tendências de TI e dados",
+     "secao": "dados_ia",
+     "tema": "dados_ia/Mercado & Tendências",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3677,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p45": {
+   "answered": true,
+   "text": "A Sunsoft anunciou a terceira edição da série \"Sunsoft is Back!\", trazendo três títulos da era Famicom, o que representa uma nova compilação de jogos clássicos. A Limited Run Games lançou uma nova edição física de \"Monster Max\", um jogo de 1994 para Game Boy, trazendo um título antigo para o mercado atual. O desenvolvedor Bad Computer lançou o novo shmup \"Hyper Valley\" para o Sega Master System, oferecendo um jogo novo em um sistema clássico.",
+   "cited": [
+    "870804e7ca97af0b",
+    "2ee5adfa23bf026a",
+    "778d708450f4f69e"
+   ],
+   "evidence": "Third 'Sunsoft Is Back!' Famicom Collection Announced, Inc. The Terminator Game That Never Was (Time Extension, 17/12/2026). Blaster Master precursor and more. Sunsoft has announced a new entry in its \"Retro Game Collection\" series, Sunsoft is Back! This third release in the vintage gaming series features three titles from Nintendo's 8-bit Famicom era, all of which feature a futuristic (and apocalyptic) sci-fi aesthetic… | Titus' 1994 Game Boy Adventure Monster Max Getting New Physical Release from Limited Run Games (Time Extension, 16/12/2026). It was a Graveyard... Smax... Given that the Game Boy had a staggering library of over 1000 games, it figures that some great titles slipped through the cracks. Fortunately, once and again, the hand of fate/retail reaches in to pull out one of these forgotten games, offering it a new lease of life… | 'Hyper Valley' Is a New Caravan-Like Shmup for the Sega Master System, Inspired By Hudson Soft's 'Final Soldier' (Time Extension, 17/12/2026). Out now on itch.io! We have some good news for Sega Master System fans! Bad Computer, the developer behind Master System homebrews like Razing Core , Frontier Force , and Blast Arena is teasing yet another shoot 'em up for Sega's classic 8-bit system, and it could even be ready for Christmas, if…",
+   "found": [
+    "2c63cf40a0c7b4cc",
+    "d1ad8d1773ab8fec",
+    "cb3d74c67d73b65b",
+    "2ee5adfa23bf026a",
+    "f6929be3e9dd6f9d",
+    "778d708450f4f69e",
+    "870804e7ca97af0b",
+    "a0bddef2fad535eb",
+    "8e8ecbc14213ba42",
+    "7d5a5b581d0dabb2",
+    "d86db661b96c4a97",
+    "3faf0c07c5f3d567"
+   ],
+   "searches": [
+    {
+     "consulta": "recompilações e game mashing na comunidade indie",
+     "secao": "games",
+     "tema": "games/Comunidade Indie & IA/Devs",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "tendências de game mashing em jogos independentes",
+     "secao": "games",
+     "tema": "games/Comunidade Indie & IA/Devs",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "novidades em recompilações de jogos indie",
+     "secao": "games",
+     "tema": "games/Comunidade Indie & IA/Devs",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3949,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "certeza",
+    "problem": "O resumo afirma que a Limited Run Games 'lançou' a edição física, mas o texto original diz apenas que o jogo está 'Getting New Physical Release' (receberá/terá uma nova edição física), indicando um anúncio ou plano futuro, não um lançamento já realizado."
+   }
+  },
+  "p46": {
+   "answered": true,
+   "text": "O dólar está cotado a R$ 5,6807, segundo o Banco Central em 18/12/2026. O bitcoin está a R$ 258.561, segundo CoinGecko em 18/12/2026 às 15:09 de Brasília.",
+   "cited": [
+    "cotacao-dolar",
+    "cotacao-bitcoin"
+   ],
+   "evidence": "Dólar a R$ 5,6807 (Banco Central, 18/12/2026). PTAX de fechamento de 18/12/2026: venda a R$ 5,6807 e compra a R$ 5,6801. É a taxa oficial, divulgada uma vez por dia útil; casas de câmbio e cartões cobram outros valores. Queda de 0,78% em relação a 17/12/2026. | Bitcoin a R$ 258.561 (CoinGecko, 18/12/2026). Em 18/12/2026, às 15:09 de Brasília: R$ 258.561 ou US$ 45.688. Queda de 1,94% em reais nas últimas 24 horas.",
+   "found": [
+    "cotacao-dolar",
+    "cotacao-bitcoin"
+   ],
+   "searches": [],
+   "dropped": 0,
+   "usage": {
+    "tokens": 2702,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p33": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "f5c1c30760e75a98",
+    "e458297fa7391275",
+    "dfed90ae1a2b3950",
+    "cf59872ee692b461",
+    "29de1881be6b5d60",
+    "2d8a291c45a0844f",
+    "febeca9a800da64c",
+    "d78ccd23c03de6a4",
+    "2ac3a6fba352d0b5",
+    "881fc5800e6a814e",
+    "3daeec2478dfae87",
+    "f8f3ec868c737c23",
+    "68d819e3a204e85a",
+    "add0cd5e27350db1",
+    "c11084ecf0ac81cf",
+    "6bd213ddc99e8f33"
+   ],
+   "searches": [
+    {
+     "consulta": "Nobel de Física 2026",
+     "secao": "geral",
+     "tema": "geral/ciencia",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Nobel Prize Physics 2026 winner",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4959,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p34": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "01711490f473ecb6",
+    "57a5b251a1b66948",
+    "8056f4ac080c95ce",
+    "31f4a28c9ba91ec5",
+    "60ea99af9521a8e8",
+    "3957b31b51bfd5d5",
+    "4a720223af941933",
+    "1f0ac50422af4cfd",
+    "42b63eea44e0026c",
+    "5e84c65b37be8446",
+    "5c5c73f8a77e7337",
+    "80d0f3a9beb8b929",
+    "567d177127e7dbdc",
+    "e4f21d288c72f1fc"
+   ],
+   "searches": [
+    {
+     "consulta": "Qual é a cotação do ouro hoje?",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "cotação do ouro 17/12/2026",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5274,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p35": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "d00ad59646b7ddb2",
+    "febeca9a800da64c",
+    "b534a420aaf1fb0e",
+    "746b22ee67c14956",
+    "43570925be6807be",
+    "a0a25d9668aa1231",
+    "af5eb2b730d05241",
+    "43edf83508fb561f",
+    "23793cbb2274b2a3",
+    "16353cf9218e615a",
+    "0eadf44819cc562b",
+    "0b0ff30b04a2d3dd",
+    "d152abc0ed2d4be9",
+    "d023aa6e4293f1a4",
+    "d1b765cf2008a393"
+   ],
+   "searches": [
+    {
+     "consulta": "próximo iPhone lançamento",
+     "secao": "geral",
+     "tema": "geral/tecnologia",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "data de lançamento do próximo iPhone",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4860,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p36": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "2d8a291c45a0844f",
+    "dfed90ae1a2b3950",
+    "84bcf31b251accc4",
+    "48f712bb598a031f",
+    "29de1881be6b5d60",
+    "0b4b88fd610f810e",
+    "c55858bc17a2b3c2",
+    "19abc8a4b15e44b0",
+    "2ac3a6fba352d0b5",
+    "a0bb480824b95588",
+    "3daeec2478dfae87",
+    "367725d97a1d80de",
+    "89d92a4d00f839e2",
+    "48982bc97891d21e",
+    "12b66e28a635e450"
+   ],
+   "searches": [
+    {
+     "consulta": "campeão da Fórmula 1 em 2026",
+     "secao": "geral",
+     "tema": "",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Quem foi campeão da Fórmula 1 em 2026?",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4951,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p37": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "0116d0063ce080ec",
+    "89d92a4d00f839e2",
+    "367725d97a1d80de",
+    "c00b3fe60821e80f",
+    "18cbe2ee692cea7d",
+    "6eeea98ba2232934",
+    "3b53eeeadc114ba3",
+    "0a3689f2660041b2",
+    "3daeec2478dfae87",
+    "a0bb480824b95588",
+    "70a7cf449e73210c",
+    "4d87b9f0cb5234a0"
+   ],
+   "searches": [
+    {
+     "consulta": "placar do último jogo do Flamengo",
+     "secao": "geral",
+     "tema": "geral/esportes",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Flamengo último jogo score 17/12/2026",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 4835,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p38": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "c55858bc17a2b3c2",
+    "48f712bb598a031f",
+    "e7436e878826dab7",
+    "de09c01f01e89876",
+    "d00ad59646b7ddb2",
+    "0b4b88fd610f810e",
+    "e458297fa7391275",
+    "29de1881be6b5d60",
+    "febeca9a800da64c",
+    "e4f21d288c72f1fc",
+    "5c5c73f8a77e7337",
+    "11b1b143deb3c4d6",
+    "5e84c65b37be8446",
+    "2c876b47c886debd",
+    "dfed90ae1a2b3950",
+    "2b5bcf5d32f41099",
+    "531d3f3d7cd568f7"
+   ],
+   "searches": [
+    {
+     "consulta": "guerra na Ucrânia",
+     "secao": "geral",
+     "tema": "",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "conflito ucraniano",
+     "secao": "geral",
+     "tema": "",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "situação militar na Ucrânia",
+     "secao": "geral",
+     "tema": "",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "guerra na Ucrânia 2026",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5183,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p01": {
+   "answered": true,
+   "text": "Hitman World of Assassination já alcançou 88 milhões de jogadores.",
+   "cited": [
+    "118492c043e8e0cf"
+   ],
+   "evidence": "Hitman World of Assassination reaches 88m players and surpasses 28m lifetime units sold (GamesIndustry.biz, 11/12/2026). Hitman World of Assassination alcançou 88 milhões de jogadores e mais de 28 milhões de unidades vendidas ao longo da vida.",
+   "found": [
+    "70a7cf449e73210c",
+    "df3aa40071cd0385",
+    "30c7f644ea3a9d75",
+    "fc2ec187a0dffba6",
+    "8792daf308cab1f6",
+    "792e9c8e987cf28e",
+    "11b1b143deb3c4d6",
+    "9176861b8f8d2b88",
+    "118492c043e8e0cf",
+    "6a41003d4ad8af0f",
+    "3b53eeeadc114ba3",
+    "a0bb480824b95588",
+    "8885bcb8688f7828",
+    "0116d0063ce080ec",
+    "e151d6c6e92123a5"
+   ],
+   "searches": [
+    {
+     "consulta": "Hitman jogadores",
+     "secao": "games",
+     "tema": "games/Lançamentos & Atualizações",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Hitman jogadores número",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5016,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p02": {
+   "answered": true,
+   "text": "O próximo título da série Halo será desenvolvido pela Methodical Games, estúdio adquirido pela Activision.",
+   "cited": [
+    "8466ab6726a5e3d0"
+   ],
+   "evidence": "Activision acquires Methodical Games to develop next Halo title (Game Developer, 03/12/2026). A Activision comprou a Methodical Games para liderar o desenvolvimento de um futuro título da série Halo.",
+   "found": [
+    "8466ab6726a5e3d0",
+    "de646306892f64af",
+    "ea34c4e58cf8ce03",
+    "6ef8b67e96f6bc88",
+    "1651d22764f826e4",
+    "ba0c476c758c898d",
+    "5ab7023f7cdf9405",
+    "34e4c0b4c6554b22"
+   ],
+   "searches": [
+    {
+     "consulta": "estúdio que vai desenvolver o próximo Halo",
+     "dias": 31,
+     "local": "Internacional",
+     "ordem": "relevancia",
+     "secao": "games",
+     "tema": "games/Indústria"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3083,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p03": {
+   "answered": true,
+   "text": "A Tencent investiu quase US$ 500 milhões na Ubisoft.",
+   "cited": [
+    "251c8f95ec25ff36"
+   ],
+   "evidence": "Tencent injects Ubisoft with a near-$500 million shot in the arm (Game Developer, 10/12/2026). A Tencent realizou um investimento de quase US$ 500 milhões na Ubisoft, ajudando a manter a empresa durante sua reestruturação.",
+   "found": [
+    "251c8f95ec25ff36",
+    "f45b276a876f3fc0",
+    "fc1babee692865ce",
+    "d023aa6e4293f1a4",
+    "eabc8a455524abaa",
+    "5edbb99a3654f4d1",
+    "4a9f645dd4506812",
+    "6a41003d4ad8af0f"
+   ],
+   "searches": [
+    {
+     "consulta": "Tencent investiu em empresa de jogos",
+     "secao": "games",
+     "tema": "games/Indústria",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3079,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p04": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "5b5178bbfbbd8303",
+    "b0456139caeb9b48",
+    "8473f75c43fa6fc7",
+    "daa62f7d583d898c",
+    "9497b20f13dd7f60",
+    "5bd14f15977eccc6",
+    "a0a25d9668aa1231",
+    "6eeea98ba2232934"
+   ],
+   "searches": [
+    {
+     "consulta": "criador de battle royale pediu falência da própria empresa",
+     "secao": "geral",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3140,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p05": {
+   "answered": true,
+   "text": "O jogo EVE Online sofreu uma violação de dados que expôs endereços de e‑mail, nomes de usuário e nomes de personagens dos usuários.",
+   "cited": [
+    "03d0d440b17f2953"
+   ],
+   "evidence": "EVE Online hit with data breach, users' email addresses, usernames, and character names exposed (GamesIndustry.biz, 14/12/2026). A Fenris Creations informou que houve violação de dados no EVE Online, expondo endereços de e-mail, nomes de usuário e nomes de personagens.",
+   "found": [
+    "6a41003d4ad8af0f",
+    "03d0d440b17f2953",
+    "c63f241856b8b7e8",
+    "97cbfb60571e51dc",
+    "0c7acc7318a5bf23",
+    "118492c043e8e0cf",
+    "83d625ee41cc84e3",
+    "c7269f1d3d55046f"
+   ],
+   "searches": [
+    {
+     "consulta": "vazamento de dados de jogadores em jogo online",
+     "secao": "games",
+     "tema": "",
+     "local": "",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3111,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p06": {
+   "answered": true,
+   "text": "Grand Theft Auto 6 venceu o prêmio de Jogo do Ano no The Game Awards 2026.",
+   "cited": [
+    "881fc5800e6a814e"
+   ],
+   "evidence": "GTA 6 wins eight of nine nominations at The Game Awards 2026, including GOTY (GamesIndustry.biz, 11/12/2026). Grand Theft Auto 6 venceu oito de nove categorias no The Game Awards 2026, incluindo Jogo do Ano e Melhor Performance.",
+   "found": [
+    "881fc5800e6a814e",
+    "6bd213ddc99e8f33",
+    "70a7cf449e73210c",
+    "11b1b143deb3c4d6",
+    "42b63eea44e0026c",
+    "a1b2630689686494",
+    "0c7acc7318a5bf23",
+    "97cbfb60571e51dc"
+   ],
+   "searches": [
+    {
+     "consulta": "prêmio de jogo do ano",
+     "secao": "games",
+     "tema": "games/Lançamentos & Atualizações",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3116,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que o jogo venceu o prêmio de Jogo do Ano, mas o texto original diz apenas que ele venceu oito de nove categorias, incluindo a de Jogo do Ano, sem especificar se venceu a categoria principal ou apenas as subcategorias."
+   }
+  },
+  "p07": {
+   "answered": true,
+   "text": "A Nintendo anunciou novas diretrizes para o eShop, visando coibir jogos de baixa qualidade, enganosos ou copiados. Essas regras entraram em vigor em janeiro, com a empresa prometendo banir títulos que não atendam aos padrões de qualidade.",
+   "cited": [
+    "83d625ee41cc84e3",
+    "c7269f1d3d55046f"
+   ],
+   "evidence": "Nintendo to crack down on misleading and low-quality eShop games from January (GamesIndustry.biz, 14/12/2026). A Nintendo anunciou novas diretrizes para o eShop, visando coibir jogos de baixa qualidade, enganosos ou copiados. | Nintendo appears to update eShop guidelines to ban low-effort copycat games (Game Developer, 14/12/2026). A Nintendo atualizou as diretrizes do eShop para proibir jogos de baixa qualidade e cópias pouco cuidadas.",
+   "found": [
+    "83d625ee41cc84e3",
+    "c7269f1d3d55046f",
+    "94d0395c73d56e6c",
+    "6a41003d4ad8af0f",
+    "c63f241856b8b7e8",
+    "a6100438b3c49ea8",
+    "118492c043e8e0cf",
+    "436c6762ae7aae31"
+   ],
+   "searches": [
+    {
+     "consulta": "Nintendo ações contra jogos copiados na loja",
+     "secao": "games",
+     "tema": "games/Indústria",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3195,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "certeza",
+    "problem": "O resumo afirma que as regras entraram em vigor em janeiro, mas o texto original apenas diz que a Nintendo vai 'crack down' (agir/coibir) a partir de janeiro, não necessariamente que as regras já estão em vigor ou que há uma promessa explícita de banimento imediato."
+   }
+  },
+  "p08": {
+   "answered": true,
+   "text": "A Moon Active, desenvolvedora de Coin Master, demitiu cerca de 200 funcionários, aproximadamente 10% da equipe, apesar de ter registrado um ano de receita recorde.",
+   "cited": [
+    "153ba98132161e2f"
+   ],
+   "evidence": "Coin Master developer Moon Active reportedly cutting 200 jobs despite record revenue year (GamesIndustry.biz, 14/12/2026). Moon Active, criadora de Coin Master, está demitindo cerca de 200 funcionários, aproximadamente 10% da equipe.",
+   "found": [
+    "f45b276a876f3fc0",
+    "a68280ebf63e7709",
+    "8e8ecbc14213ba42",
+    "fc1babee692865ce",
+    "6ef8b67e96f6bc88",
+    "153ba98132161e2f",
+    "251c8f95ec25ff36",
+    "eabc8a455524abaa"
+   ],
+   "searches": [
+    {
+     "consulta": "empresa de jogos demitiu funcionários mesmo faturando mais do que nunca",
+     "secao": "games",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3072,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p09": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "c7269f1d3d55046f",
+    "83d625ee41cc84e3",
+    "e151d6c6e92123a5",
+    "d023aa6e4293f1a4",
+    "6a41003d4ad8af0f",
+    "436c6762ae7aae31",
+    "4a9f645dd4506812",
+    "c63f241856b8b7e8"
+   ],
+   "searches": [
+    {
+     "consulta": "Godot ferramenta gratuita criar jogos consoles sem intermediário",
+     "secao": "games",
+     "tema": "games/Indústria",
+     "local": "",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3174,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p10": {
+   "answered": true,
+   "text": "O estúdio Bonfire Studios, fundado por Rob Pardo, encerrou suas atividades onze dias após o lançamento de seu primeiro jogo.",
+   "cited": [
+    "ea34c4e58cf8ce03"
+   ],
+   "evidence": "Blizzard vet Rob Pardo's studio announces shutdown eleven days after game launch (Game Developer, 08/12/2026). Bonfire Studios, fundada por Rob Pardo após deixar a Blizzard, encerrou suas atividades onze dias após o lançamento de seu primeiro jogo.",
+   "found": [
+    "ea34c4e58cf8ce03",
+    "34e4c0b4c6554b22",
+    "5ab7023f7cdf9405",
+    "6ef8b67e96f6bc88",
+    "64544caff839e9c5",
+    "c480dd728dccd92d",
+    "6a41003d4ad8af0f",
+    "436c6762ae7aae31"
+   ],
+   "searches": [
+    {
+     "consulta": "estúdios de games que fecharam as portas em dezembro",
+     "secao": "games",
+     "tema": "games/Indústria",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3156,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p11": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "3b44e28a4966b89a",
+    "6a06b01745a03ea5",
+    "3fae3a77961c52e3",
+    "36e33e62f26c1b1a",
+    "7b35e724712c12a4",
+    "2dc7dc3aad282490",
+    "535d42a160ace646",
+    "1d29e4876534ba6d",
+    "440a842841473bb9",
+    "f0db4c682f9450bc",
+    "e7f08e2d3dd75b3b",
+    "5b5178bbfbbd8303",
+    "8c048cb3162f8773",
+    "767ed19fa0939a51",
+    "88bcb6a9bd5f8661",
+    "22902fb0d2c6bd95"
+   ],
+   "searches": [
+    {
+     "consulta": "alerta vírus que atinge assistentes de programação",
+     "secao": "dados_ia",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "alerta vírus assistente programação",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5107,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p12": {
+   "answered": true,
+   "text": "O presidente francês Emmanuel Macron chamou a carne brasileira de \"dopada\", alegando que o produto era adulterado. Macron comemorou a suspensão das importações de carne brasileira pela União Europeia.",
+   "cited": [
+    "4ede15efb3ce4cbd"
+   ],
+   "evidence": "Macron diz que carne brasileira é 'dopada' e comemora bloqueio da UE ao produto (G1 Agro, 26/11/2026). Imagem do presidente da França, Emmanuel Macron, durante uma reunião com representantes do setor agrícola francês no Palácio do Eliseu, em 25 de novembro d e2026. Reprodução O presidente da França, Emmanuel Macron, chamou a carne brasileira de \"dopada\" e celebrou a suspensão das importações de…",
+   "found": [
+    "0b4b88fd610f810e",
+    "a0d161a02ef35d69",
+    "1fbdc665758453bd",
+    "dfed90ae1a2b3950",
+    "84bcf31b251accc4",
+    "3957b31b51bfd5d5",
+    "29de1881be6b5d60",
+    "e458297fa7391275",
+    "0d17e68c8c56fb57",
+    "4ede15efb3ce4cbd",
+    "ab1c773cbfde0803",
+    "7d141da7266ba137",
+    "2d8487b3bb1ade76",
+    "03197f5936a7dc51",
+    "4f8153a839f21290",
+    "7110e1b426c81705"
+   ],
+   "searches": [
+    {
+     "consulta": "presidente da França critica carne brasileira",
+     "secao": "geral",
+     "tema": "geral/politica",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "presidente da França crítica carne brasileira motivo",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5115,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma que Macron alegou que o produto era 'adulterado', termo que não aparece no título nem no trecho, que apenas cita o adjetivo 'dopada'."
+   }
+  },
+  "p13": {
+   "answered": true,
+   "text": "A União Europeia adiou a decisão sobre a retomada das exportações de frango do Brasil, postergando a discussão para os dias 7 e 8 de dezembro de 2026. Até o momento, não há acordo sobre a retomada das exportações de frango, e o tema foi encaminhado a um comitê que só se reunirá em 2027. A JBS espera retomar as exportações para a UE em dezembro de 2026, após esclarecimentos sobre substâncias antimicrobianas proibidas, mas a decisão final ainda depende da aprovação da UE.",
+   "cited": [
+    "4c3f005ded97a43e",
+    "4b2318918849c445",
+    "294d1826f3f491c6"
+   ],
+   "evidence": "UE adia reunião que poderia liberar exportações de frango e mel do Brasil (G1 Agro, 17/11/2026). União Europeia adia decisão sobre a compra de frango e mel do Brasil A União Europeia adiou para os dias 7 e 8 de dezembro a discussão sobre o retorno do Brasil à lista de países autorizados a exportar carne de frango e mel para o bloco. O tema seria analisado nesta terça-feira (17) pelo Comitê… | UE não chega a acordo sobre retomada das exportações de frango do Brasil; tema vai a comitê em 2027 (G1 Agro, 09/12/2026). A União Europeia não chegou a acordo sobre a retomada das exportações brasileiras de carne de frango, enviando o tema para um comitê em 2027. | Após suspensão, JBS espera retomada das exportações de frango à UE em dezembro (G1 Agro, 25/11/2026). A JBS espera retomar as exportações de frango para a UE em dezembro, após esclarecimentos sobre substâncias antimicrobianas proibidas.",
+   "found": [
+    "89054bffeab2bc24",
+    "29de1881be6b5d60",
+    "ef334427be848e49",
+    "0b4b88fd610f810e",
+    "4d9cd0767f6dedb3",
+    "f5c1c30760e75a98",
+    "42bc90f24d802dcd",
+    "c55858bc17a2b3c2",
+    "19d6aedc89a38d1c",
+    "d78ccd23c03de6a4",
+    "bc7ce7bae27f3b40",
+    "48f712bb598a031f",
+    "4c3f005ded97a43e",
+    "4b2318918849c445",
+    "dfed90ae1a2b3950",
+    "294d1826f3f491c6",
+    "7110e1b426c81705",
+    "4f8153a839f21290",
+    "3957b31b51bfd5d5"
+   ],
+   "searches": [
+    {
+     "consulta": "frango exportação Brasil Europa",
+     "secao": "geral",
+     "tema": "geral/economia",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Europa compra frango Brasil",
+     "secao": "geral",
+     "tema": "geral/economia",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Europa compra frango Brasil 2026",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5958,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p14": {
+   "answered": true,
+   "text": "A inflação de novembro, medida pelo IPCA, ficou em 0,36%.",
+   "cited": [
+    "a8569f7ad76a4e2d",
+    "dd02363d2a88238b"
+   ],
+   "evidence": "Com alta em Alimentação e bebidas, inflação acelera para 0,36% em novembro (IBGE Notícias, 11/12/2026). Inflação de alimentos e bebidas acelera para 0,36% em novembro, segundo dados do IBGE. | IPCA fica em 0,36% em novembro (IBGE Notícias, 11/12/2026). IPCA de novembro ficou em 0,36%, 0,22 ponto percentual acima do mês anterior.",
+   "found": [
+    "a8569f7ad76a4e2d",
+    "42bc90f24d802dcd",
+    "dd02363d2a88238b",
+    "1fd7574ba500a30c",
+    "d7fd4281c1cf9b9d",
+    "57a5b251a1b66948",
+    "0de353e3ae00de26",
+    "e4f21d288c72f1fc"
+   ],
+   "searches": [
+    {
+     "consulta": "inflação de novembro",
+     "secao": "geral",
+     "tema": "geral/economia",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3207,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p15": {
+   "answered": true,
+   "text": "O setor de serviços caiu 0,3% em outubro de 2026, com destaque para a queda de 1,2% no setor de Informação e Comunicação.",
+   "cited": [
+    "6ea9bdd9f903fa70",
+    "d919a57f7c93f46e"
+   ],
+   "evidence": "Serviços recuam 0,3% em outubro, puxados pelo setor de Informação e Comunicação (IBGE Notícias, 10/12/2026). Em outubro de 2026, o volume de serviços no Brasil recuou 0,3%, com destaque para queda de 1,2% no setor de Informação e Comunicação. | Volume dos Serviços varia -0,3% em outubro (IBGE Notícias, 10/12/2026). O volume de serviços no Brasil registrou queda de 0,3% em outubro de 2026, segundo dados divulgados pelo IBGE.",
+   "found": [
+    "6ea9bdd9f903fa70",
+    "d919a57f7c93f46e",
+    "0de353e3ae00de26",
+    "7ad585b959c247aa",
+    "dd02363d2a88238b",
+    "1fd7574ba500a30c",
+    "a8569f7ad76a4e2d",
+    "70ade03f6c0c6843"
+   ],
+   "searches": [
+    {
+     "consulta": "setor de serviços crescimento ou queda em outubro",
+     "secao": "geral",
+     "tema": "geral/economia",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3217,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p16": {
+   "answered": true,
+   "text": "A colheita de grãos em 2027 deve ser menor, com queda de 2% em relação a 2026, totalizando 348,9 milhões de toneladas.",
+   "cited": [
+    "852ebf881c52ecfd",
+    "b2467f70c3343d60",
+    "8fb257f963e5206f"
+   ],
+   "evidence": "Após safra recorde, produção de grãos deve cair no Brasil em 2027 (G1 Agro, 15/12/2026). Após safra recorde em 2026, a produção brasileira de grãos deve cair 2% em 2027, segundo projeção do IBGE. | Segundo prognóstico indica queda de 2% na safra de 2027, totalizando 348, 9 milhões de toneladas (IBGE Notícias, 15/12/2026). Segundo prognóstico do IBGE indica queda de 2 % na safra de grãos de 2027, totalizando 348,9 milhões de toneladas. | IBGE prevê safra de 348,9 milhões de toneladas para 2027, queda de 2,0% frente a 2026 (IBGE Notícias, 15/12/2026). IBGE projeta safra nacional de grãos em 2027 de 348,9 milhões de toneladas, queda de 2 % em relação a 2026.",
+   "found": [
+    "852ebf881c52ecfd",
+    "b2467f70c3343d60",
+    "c6829900c8bdaf8d",
+    "8fb257f963e5206f",
+    "5e84c65b37be8446",
+    "4d16e6702aaeb517",
+    "08a1fd9670f7819a",
+    "ddc9ac6198200c70"
+   ],
+   "searches": [
+    {
+     "consulta": "colheita de grãos do ano que vem",
+     "secao": "geral",
+     "tema": "geral/agro",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3366,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p17": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "14e048d025bdd881",
+    "b3a5d06b7f88ff5e",
+    "19d6aedc89a38d1c",
+    "b969574f75f93e8d",
+    "1524990a5bcaaf0e",
+    "547f4d8067aab8fc",
+    "9b404eea7d43a703",
+    "3413c9dfed363f2f"
+   ],
+   "searches": [
+    {
+     "consulta": "sapo novo descoberto em Minas Gerais",
+     "dias": 7,
+     "local": "MG",
+     "ordem": "relevancia",
+     "secao": "geral",
+     "tema": ""
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3120,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p18": {
+   "answered": true,
+   "text": "Santarém registrou segunda morte por intoxicação causada pelas queimadas que atingem a região.",
+   "cited": [
+    "3c78b07402ecc455"
+   ],
+   "evidence": "Santarém tem segunda morte por intoxicação causada por queimadas (Agência Brasil, 12/12/2026). Santarém registrou segunda morte por intoxicação causada pelas queimadas que atingem a região.",
+   "found": [
+    "3c78b07402ecc455",
+    "f23074d8176307c9",
+    "2089d37442382735",
+    "3fa5d01dd74710e1",
+    "c2b67de6eec0c6c8",
+    "5632e93a6b9215de",
+    "dce50ba73ce61e48",
+    "3014934c8be896b0"
+   ],
+   "searches": [
+    {
+     "consulta": "morte causada pela fumaça das queimadas no Pará",
+     "secao": "geral",
+     "tema": "geral/sociedade",
+     "local": "PA",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3182,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p19": {
+   "answered": true,
+   "text": "A Anvisa proibiu a venda de coxinha congelada da marca Tutti Quitute contaminada com bactérias.",
+   "cited": [
+    "3cb5afe978092bea"
+   ],
+   "evidence": "Anvisa suspende suplementos e proíbe venda de coxinha contaminada (Agência Brasil, 11/12/2026). Anvisa ordena recolhimento de suplementos Tomix e de lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias.",
+   "found": [
+    "3cb5afe978092bea",
+    "8c048cb3162f8773",
+    "f0db4c682f9450bc",
+    "47f4b9212773ec44",
+    "b82527b128c08805",
+    "b969574f75f93e8d",
+    "390121bad7d7c2fc",
+    "e1a5703ca93db71e"
+   ],
+   "searches": [
+    {
+     "consulta": "comida retirada de venda pela vigilância sanitária",
+     "secao": "geral",
+     "tema": "geral/saude",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3256,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p20": {
+   "answered": true,
+   "text": "O cacique Raoni morreu e foi homenageado por artistas, como Leonardo DiCaprio, que lamentou sua morte.",
+   "cited": [
+    "9d106646e6412547"
+   ],
+   "evidence": "Leonardo DiCaprio lamenta morte do Cacique Raoni: 'mundo perdeu um de seus mais corajosos defensores da vida na Terra' (G1 Cultura, 14/12/2026). Leonardo DiCaprio lamentou a morte do cacique Raoni, descrevendo-o como um dos mais corajosos defensores da vida na Terra.",
+   "found": [
+    "5b1f8affd4ee7646",
+    "9d106646e6412547",
+    "b74b68f30a31ddd0",
+    "c83f060a86fa4bbf",
+    "56eeaff0347e2b02",
+    "add0cd5e27350db1",
+    "dce50ba73ce61e48",
+    "6b3d91a76b7cd918"
+   ],
+   "searches": [
+    {
+     "consulta": "morte de líder indígena homenageado por artistas",
+     "secao": "geral",
+     "tema": "",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3142,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma que Raoni foi homenageado por artistas, mas o texto de origem menciona apenas Leonardo DiCaprio, sem citar outros artistas ou o termo 'homenageado'."
+   }
+  },
+  "p21": {
+   "answered": true,
+   "text": "Para quem trabalhava seis dias por semana, a nova escala 5x2 garante dois dias de descanso remunerado por semana. A jornada máxima passa de 44 para 42 horas, sem corte salarial, para quem passa a trabalhar cinco dias. O STF manteve a escala 5x2, com cinco dias de trabalho e dois de folga, e jornada semanal de 40 horas.",
+   "cited": [
+    "216f1d6314753180",
+    "98d9b79f058084e2"
+   ],
+   "evidence": "Escala 5x2: veja o que muda a partir desta quarta-feira (Agência Brasil, 16/12/2026). A escala 5x2 entrou em vigor, garantindo dois dias de descanso remunerado por semana e reduzindo a jornada máxima de 44 para 42 horas sem corte salarial. | STF conclui julgamento sobre escala 5x2 com flexibilização de regra (Agência Brasil, 16/12/2026). O STF manteve a nova escala 5x2, com cinco dias de trabalho e dois de folga, e jornada semanal de 40 horas, após votação de 8 a 2.",
+   "found": [
+    "216f1d6314753180",
+    "98d9b79f058084e2",
+    "4961ee548b67bc4c",
+    "4794b9cff81c7be0",
+    "70ade03f6c0c6843",
+    "57a5b251a1b66948",
+    "bac9912c24ba5e64",
+    "19d6aedc89a38d1c"
+   ],
+   "searches": [
+    {
+     "consulta": "mudanças na jornada de trabalho para quem trabalhava seis dias por semana",
+     "secao": "geral",
+     "tema": "geral/economia",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3276,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p22": {
+   "answered": true,
+   "text": "O presidente do STF, Edson Fachin, passou mal após sessão do CNJ e foi levado a hospital em Brasília.",
+   "cited": [
+    "84ca76b0f4e82ee5"
+   ],
+   "evidence": "Fachin passa mal após sessão do CNJ e é levado a hospital em Brasília (Agência Brasil, 15/12/2026). O ministro Edson Fachin, presidente do STF, passou mal após participar de sessão do CNJ e foi levado a um hospital em Brasília.",
+   "found": [
+    "84ca76b0f4e82ee5",
+    "f0db4c682f9450bc",
+    "ba94d0894a6cfc8a",
+    "8c048cb3162f8773",
+    "390121bad7d7c2fc",
+    "1339c0f9b18a9b46",
+    "47f4b9212773ec44",
+    "e1a5703ca93db71e"
+   ],
+   "searches": [
+    {
+     "consulta": "saúde do presidente do Supremo",
+     "secao": "geral",
+     "tema": "geral/saude",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3231,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p23": {
+   "answered": true,
+   "text": "Naná Silva venceu a lenda Venus Williams no Super Match 2026 em São Paulo. Carlos Alcaraz derrotou Guto Miguel na partida de exibição do São Paulo Super Match 2026.",
+   "cited": [
+    "3daeec2478dfae87",
+    "a0bb480824b95588"
+   ],
+   "evidence": "Naná Silva vence duelo contra lenda Venus Williams em jogo de exibição (Agência Brasil, 12/12/2026). A tenista brasileira Naná Silva, 16, venceu a lenda Venus Williams, 46, no Super Match 2026 em São Paulo. | Em partida descontraída, Alcaraz vence Guto Miguel pelo Super Match (Agência Brasil, 13/12/2026). Tenista espanhol Carlos Alcaraz venceu Guto Miguel na partida de exibição do São Paulo Super Match 2026.",
+   "found": [
+    "0116d0063ce080ec",
+    "89d92a4d00f839e2",
+    "367725d97a1d80de",
+    "c00b3fe60821e80f",
+    "18cbe2ee692cea7d",
+    "01711490f473ecb6",
+    "c3724df1bb8c2683",
+    "61d6bdf8d7ac2d75",
+    "3daeec2478dfae87",
+    "48982bc97891d21e",
+    "a0bb480824b95588",
+    "2ac3a6fba352d0b5",
+    "2d8a291c45a0844f",
+    "12b66e28a635e450",
+    "ff9fc944a2027cfb"
+   ],
+   "searches": [
+    {
+     "consulta": "exibição de tênis em São Paulo",
+     "secao": "geral",
+     "tema": "geral/esportes",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "exibição de tênis São Paulo vencedor 2026",
+     "secao": "",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 5234,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p24": {
+   "answered": true,
+   "text": "A banda Titãs vai se reunir em 2027 com a formação clássica, exceto Arnaldo Antunes, para celebrar os 30 anos do álbum 'Acústico MTV'.",
+   "cited": [
+    "c3724df1bb8c2683"
+   ],
+   "evidence": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, mas sem Arnaldo Antunes, para festejar os 30 anos do álbum 'Acústico MTV' (G1 Cultura, 14/12/2026). Banda Titãs anuncia turnê em 2027 com formação clássica, exceto Arnaldo Antunes, para celebrar 30 anos do álbum 'Acústico MTV'.",
+   "found": [
+    "c83f060a86fa4bbf",
+    "c3724df1bb8c2683",
+    "bb82137aaf7b7cb8",
+    "8101ebb1a9fb186a",
+    "27a9aaa0d35fb6d7",
+    "e2b2b474fda3aedb",
+    "6b6d3cd739594c33",
+    "f740c25cc9011873"
+   ],
+   "searches": [
+    {
+     "consulta": "banda de rock voltar com integrantes antigos",
+     "secao": "geral",
+     "tema": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "usage": {
+    "tokens": 3274,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  }
+ }
+}
