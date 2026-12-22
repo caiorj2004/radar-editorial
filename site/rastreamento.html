@@ -104,6 +104,30 @@
     <table id="tab-dias"></table>
   </details>
 
+  <h2 style="margin-top:28px;font-size:1.15rem">Qualidade</h2>
+  <p class="sub">Resultados das avaliações guardadas no repositório. Custo sem qualidade não diz nada; os dois ficam lado a lado.</p>
+  <section class="grade graficos">
+    <div class="cartao">
+      <h2>Classificação de tema e local</h2>
+      <p class="sub" id="q-class-sub">Parte de ajuste da amostra rotulada à mão.</p>
+      <table id="q-class"></table>
+    </div>
+    <div class="cartao">
+      <h2>Resumos de IA</h2>
+      <p class="sub">Fidelidade ao texto da fonte.</p>
+      <table id="q-resumos"></table>
+      <h2 style="margin-top:16px">Busca do agente</h2>
+      <p class="sub" id="q-busca-sub">Perguntas em que a notícia certa aparece.</p>
+      <table id="q-busca"></table>
+    </div>
+  </section>
+  <section class="cartao" style="margin-top:12px">
+    <h2>Agente "pergunte às notícias"</h2>
+    <p class="sub">Cada linha é uma medição completa, com o mesmo conjunto de perguntas.</p>
+    <table id="q-agente"></table>
+  </section>
+
+  <h2 style="margin-top:28px;font-size:1.15rem">Dados</h2>
   <section class="grade graficos">
     <div class="cartao">
       <h2>Notícias por versão do prompt</h2>
@@ -124,7 +148,7 @@
 
   <footer>
     Os números vêm de <code>dados/llm/chamadas.jsonl</code>, uma linha por lote enviado ao LLM durante a coleta.
-    A avaliação do agente e as chamadas ao AWS Bedrock ainda não entram aqui.
+    A qualidade vem de <code>avaliacao/</code>. As chamadas ao AWS Bedrock ainda não entram aqui.
     <a href="https://github.com/caiorj2004/radar-editorial" target="_blank" rel="noopener noreferrer">Código no GitHub</a>.
   </footer>
 </main>
@@ -223,6 +247,25 @@ async function iniciar() {
     'Nenhuma falha registrada.');
   tabela('tab-fontes-falhas', [['Fonte com falha'], ['Erro']], d.fontes.filter(f => !f.ok).map(f => [esc(f.name), `<span class="falha">✕</span> ${esc(f.error || '')}`]),
     '✓ Todas as fontes responderam.');
+  const q = d.qualidade || {}, pc = x => `${Math.round(100 * x)}%`, fra = ([a, b]) => `${a} de ${b}`;
+  const cls = q.classificacao || [];
+  if (cls.length) el('q-class-sub').textContent = `Parte de ajuste da amostra rotulada à mão (${cls.at(-1).n} notícias). F1 macro com intervalo de 95%.`;
+  tabela('q-class', [['Prompt'], ['F1 macro', 1], ['Tema', 1], ['Local', 1], ['Melhor sem LLM', 1]],
+    cls.map(c => [esc(c.prompt.replace("classificacao-", "")), `${c.f1.toFixed(2)} <span class="rotulo" style="white-space:nowrap">(${c.f1ic[0].toFixed(2)}–${c.f1ic[1].toFixed(2)})</span>`,
+                  pc(c.tema), c.local == null ? "—" : pc(c.local), `${c.semLlm.toFixed(2)} <span class="rotulo">${esc(c.semLlmNome)}</span>`]),
+    'Sem avaliação guardada.');
+  const r = q.resumos;
+  tabela('q-resumos', [['Conferência'], ['Resultado', 1]], r ? [
+    ['Manual, às cegas', `${r.comErro} de ${r.conferidos} com erro`],
+    ['Juiz automático (LLM)', `${r.apontados} de ${r.julgados} apontados`]] : [], 'Sem avaliação guardada.');
+  const b = q.busca, nomes = { palavras: 'Palavras (BM25)', significado: 'Significado (vetores)', hibrida: 'Combinada' };
+  if (b) el('q-busca-sub').textContent = `Em quantas das ${b.perguntas} perguntas a notícia certa aparece.`;
+  tabela('q-busca', [['Método'], ['Entre as 5 primeiras', 1], ['Em 1º', 1]],
+    b ? Object.entries(b.metodos).map(([m, v]) => [esc(nomes[m] || m), pc(v.top5), pc(v.top1)]) : [], 'Sem avaliação guardada.');
+  tabela('q-agente', [['Medição'], ['Perguntas', 1], ['Fatos com a fonte certa', 1], ['"Não sei" quando não há resposta', 1],
+                      ['Perguntas reais respondidas', 1], ['Respostas apontadas pelo juiz', 1]],
+    (q.agente || []).map(a => [dia(a.dia), a.perguntas, fra(a.fatos), fra(a.naoSei), fra(a.reais), fra(a.apontadas)]),
+    'Ainda sem medição publicada: o agente está em desenvolvimento.');
   const fontes = [...d.fontes].sort((a, b) => a.ok - b.ok || a.name.localeCompare(b.name, 'pt-BR'));
   tabela('tab-fontes', [['Fonte'], ['Situação'], ['Itens lidos', 1]], fontes.map(f => [esc(f.name),
     f.ok ? '<span class="ok">✓ ok</span>' : `<span class="falha">✕ falhou</span> <span class="rotulo">${esc(f.error || '')}</span>`,

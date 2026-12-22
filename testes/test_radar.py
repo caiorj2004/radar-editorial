@@ -697,6 +697,22 @@ class Rastreamento(unittest.TestCase):
         self.assertEqual(r["falhas"][0]["error"], "HTTP 500")
         self.assertEqual(r["fontes"], fontes)
 
+    def test_qualidade_le_as_avaliacoes_guardadas(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            pasta = Path(pasta)
+            (pasta / "resultados").mkdir()
+            (pasta / "perguntas.jsonl").write_text("\n".join(json.dumps(p) for p in [
+                {"id": "p1", "kind": "nome", "relevant": ["a"]}, {"id": "p2", "kind": "sem resposta", "relevant": []},
+                {"id": "p3", "kind": "real", "relevant": []}]), encoding="utf-8")
+            (pasta / "resultados" / "agente-2026-12-20.json").write_text(json.dumps({"answers": {
+                "p1": {"answered": True, "cited": ["a"], "judge": {"type": "nenhum"}},
+                "p2": {"answered": False, "cited": []},
+                "p3": {"answered": True, "cited": ["b"], "judge": {"type": "invencao"}}}}), encoding="utf-8")
+            q = rastreamento.qualidade(pasta)
+        self.assertEqual(q["agente"], [{"dia": "2026-12-20", "perguntas": 3, "fatos": [1, 1], "naoSei": [1, 1],
+                                        "reais": [1, 1], "apontadas": [1, 2]}])
+        self.assertEqual(q["classificacao"], [])
+
 
 class AcrescentarAmostra(unittest.TestCase):
     def test_so_o_tema_pedido_sem_repetir_fato_e_na_parte_de_teste(self):

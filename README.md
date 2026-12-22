@@ -113,7 +113,7 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 
 ## Rastreamento do LLM
 
-A página `rastreamento.html` do painel (link no rodapé) mostra, a partir de `dados/llm/chamadas.jsonl`: tokens por dia frente à cota da Groq, chamadas com falha, tempo de processamento por lote (mediana e p95), notícias à espera do LLM, quantas notícias foram classificadas por cada versão do prompt e a situação de cada fonte na última coleta. O arquivo `site/dados/rastreamento.json` é refeito a cada coleta e a cada publicação.
+A página `rastreamento.html` do painel (link no rodapé) mostra, a partir de `dados/llm/chamadas.jsonl`: tokens por dia frente à cota da Groq, chamadas com falha, tempo de processamento por lote (mediana e p95), notícias à espera do LLM, quantas notícias foram classificadas por cada versão do prompt e a situação de cada fonte na última coleta. Ao lado, a qualidade: os resultados guardados em `avaliacao/` da classificação, dos resumos, da busca e do agente. O arquivo `site/dados/rastreamento.json` é refeito a cada coleta e a cada publicação.
 
 ## Fontes
 
