@@ -19,11 +19,15 @@ from . import bedrock, busca, coleta, cotacoes, dicionario, juiz, llm, taxonomia
 
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
 MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
-PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v3"
+PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v4"
 # O revisor é maior que o redator e não é o juiz da avaliação (Qwen), para a medida não ser feita por quem corrigiu.
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
 ESFORCO_REVISOR = "low"  # com "medium", a Groq recusou o JSON do revisor (teste de 21/12)
-REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"], "agente-revisao-v3"
+NOVA_PRO = "bedrock/us.amazon.nova-pro-v1:0"
+REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", NOVA_PRO, "qwen/qwen3.8-27b"], "agente-revisao-v3"
+# Segunda opinião: o Nova Pro erra em frases diferentes do 120b e não deu alarme falso nos testes de 21 e 22/12.
+# A frase é corrigida se qualquer um dos dois apontar problema. Sem credenciais da AWS, fica só o primeiro.
+SEGUNDO_REVISOR = NOVA_PRO
 POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE = 10, 12, 3
 TAMANHO_PERGUNTA = 300
 SEM_RESPOSTA = "Não encontrei isso nas notícias dos últimos 31 dias que o Radar acompanha."
@@ -38,7 +42,7 @@ def versao() -> str:
     """Muda quando mudam os prompts, os modelos ou os limites: respostas avaliadas antes deixam de valer."""
     partes = [_prompt(p, datetime(2026, 1, 1)) for p in (PROMPT_BUSCAS, PROMPT_RESPOSTA, PROMPT_REVISAO)]
     partes.append(dicionario.ARQUIVO.read_text(encoding="utf-8"))
-    partes.append(str((MODELOS, REVISORES, ESFORCO_REVISOR, POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE)))
+    partes.append(str((MODELOS, REVISORES, SEGUNDO_REVISOR, ESFORCO_REVISOR, POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE)))
     return hashlib.sha256("\n".join(partes).encode("utf-8")).hexdigest()[:12]
 
 
@@ -240,6 +244,20 @@ def texto_da_fonte(n: dict) -> str:
     return f"{n['title']} ({n['source']}, {data}). {sem_frase_cortada(resumo)}".strip()
 
 
+# Orações de comentário que o redator gosta de pendurar no fim da frase ("..., refletindo um clima de debate").
+COMENTARIOS = ("refletindo", "reforçando", "evidenciando", "demonstrando", "sinalizando", "mostrando", "indicando",
+               "levantando", "aumentando", "ampliando", "gerando", "causando", "consolidando", "intensificando",
+               "alimentando", "alegando", "destacando", "marcando", "acirrando", "elevando")
+
+
+def sem_comentario(texto: str, citado: str) -> str:
+    """Corta a oração final de comentário quando a fonte não usa esse verbo."""
+    m = re.search(r",\s+(" + "|".join(COMENTARIOS) + r")\b[^,;]*$", texto, re.IGNORECASE)
+    if not m or m.group(1).lower() in citado.lower():
+        return texto
+    return texto[:m.start()].rstrip() + "."
+
+
 def conferir(frases: list[dict], noticias: list[dict]) -> tuple[list[dict], int]:
     """(frases aprovadas, quantas foram descartadas)"""
     boas, descartadas = [], 0
@@ -254,6 +272,7 @@ def conferir(frases: list[dict], noticias: list[dict]) -> tuple[list[dict], int]
                 descartadas += 1
                 continue
         citado = " ".join(texto_da_fonte(noticias[i - 1]) for i in fontes)
+        texto = sem_comentario(texto, citado)
         if juiz._numeros(texto) - juiz._numeros(citado) - juiz._numeros(citado.replace("/", " ")):
             descartadas += 1
             continue
@@ -261,8 +280,20 @@ def conferir(frases: list[dict], noticias: list[dict]) -> tuple[list[dict], int]
     return boas, descartadas
 
 
+def _decisoes(itens: list[dict], chave: str, hoje: datetime, espera: int, gasto: dict, modelos: list) -> dict:
+    """{n: decisão} dos itens apontados por um revisor."""
+    r = _pedir(_prompt(PROMPT_REVISAO, hoje), json.dumps(itens, ensure_ascii=False), "revisao", ESQUEMA_REVISAO,
+               chave, espera, gasto, modelos, ESFORCO_REVISOR)
+    return {d["n"]: d for d in r["itens"] if d["tipo"] != "nenhum"}
+
+
+def juntar(primeiro: dict, segundo: dict) -> dict:
+    """União das decisões: vale a do primeiro revisor quando os dois apontam a mesma frase."""
+    return {**segundo, **primeiro}
+
+
 def revisar(frases: list[dict], noticias: list[dict], chave: str, hoje: datetime, espera: int, uso: dict,
-            revisores: list) -> tuple[list[dict], list[dict], bool]:
+            revisores: list, segundo: str | None = None) -> tuple[list[dict], list[dict], bool]:
     """(frases revisadas, o que mudou, se a revisão aconteceu). Sem cota para revisar, as frases ficam como estão."""
     com_fonte = [f for f in frases if f["fontes"]]
     if not com_fonte:
@@ -271,12 +302,18 @@ def revisar(frases: list[dict], noticias: list[dict], chave: str, hoje: datetime
              for i, f in enumerate(com_fonte)]
     gasto = {}
     try:
-        r = _pedir(_prompt(PROMPT_REVISAO, hoje), json.dumps(itens, ensure_ascii=False), "revisao", ESQUEMA_REVISAO,
-                   chave, espera, gasto, revisores, ESFORCO_REVISOR)
+        decisoes = _decisoes(itens, chave, hoje, espera, gasto, revisores)
     except llm.LimiteAtingido:
         return frases, [], False
     uso["tokens_revisor"], uso["revisor"] = gasto["tokens"], gasto["modelo"]
-    decisoes = {d["n"]: d for d in r["itens"] if d["tipo"] != "nenhum"}
+    if segundo and segundo != gasto["modelo"] and (not segundo.startswith(bedrock.PREFIXO) or bedrock.disponivel()):
+        extra = {}
+        try:
+            decisoes = juntar(decisoes, _decisoes(itens, chave, hoje, espera, extra, [segundo]))
+            uso["tokens_revisor"] += extra["tokens"]
+            uso["revisor"] += " + " + segundo
+        except llm.LimiteAtingido:
+            pass  # a segunda opinião é um reforço; sem ela, vale a primeira
     saida, mudancas, n = [], [], -1
     for f in frases:
         n += bool(f["fontes"])
@@ -291,7 +328,8 @@ def revisar(frases: list[dict], noticias: list[dict], chave: str, hoje: datetime
     return saida, mudancas, True
 
 
-def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, espera: int = 15, modelos=None, revisores=None) -> dict:
+def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, espera: int = 15, modelos=None, revisores=None,
+              segundo: str | None = SEGUNDO_REVISOR) -> dict:
     """{"respondeu", "frases": [{"texto", "fontes"}], "noticias", "buscas", "descartadas", "revisao", "revisado", "uso"}"""
     hoje = hoje or datetime.now(coleta.BRT)
     pergunta = " ".join(pergunta.split())[:TAMANHO_PERGUNTA]
@@ -323,7 +361,7 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
     frases, descartadas = conferir(resposta["frases"], noticias)
     mudancas, revisado = [], True
     if resposta["respondeu"]:
-        frases, mudancas, revisado = revisar(frases, noticias, chave, hoje, espera, uso, revisores or REVISORES)
+        frases, mudancas, revisado = revisar(frases, noticias, chave, hoje, espera, uso, revisores or REVISORES, segundo)
     respondeu = resposta["respondeu"] and any(f["fontes"] for f in frases)
     return {"respondeu": respondeu, "frases": frases if respondeu else [], "noticias": noticias, "buscas": buscas,
             "descartadas": descartadas, "revisao": mudancas, "revisado": revisado, "uso": uso}
