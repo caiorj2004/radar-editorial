@@ -26,7 +26,7 @@ AMOSTRA = RAIZ / "avaliacao" / "amostra.jsonl"
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELO = "openai/gpt-oss-120b"
-PROMPT = "classificacao-v4"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
+PROMPT = "classificacao-v5"  # arquivo em prompts/. Mudou o texto? Crie a v2, não edite a v1.
 
 # Plano gratuito da Groq (dez/2026), por modelo: 100 chamadas e 200 mil tokens por dia, 8 mil tokens por minuto.
 # O que aperta são os tokens: um lote usa uns 4 mil. A coleta fica com parte da cota, contada nas últimas 24 horas,
@@ -167,9 +167,11 @@ def ler_amostra() -> dict:
 
 
 def pendente(n: dict, amostra: dict) -> bool:
-    """Prompt novo só refaz a amostra, para ser medido. Lista de temas nova refaz tudo."""
+    """Prompt novo só refaz a amostra, para ser medido. Lista de temas nova refaz o que ela afeta (taxonomia.AFETADAS)."""
     feito = n.get("llm", {})
-    return feito.get("taxonomy") != taxonomia.VERSAO or (n["id"] in amostra and feito.get("prompt") != PROMPT)
+    if n["id"] in amostra and feito.get("prompt") != PROMPT:
+        return True
+    return feito.get("taxonomy") != taxonomia.VERSAO and taxonomia.afetada(n, feito.get("taxonomy"))
 
 
 def ordenar_pendentes(base: dict) -> list[dict]:

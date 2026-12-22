@@ -7,7 +7,14 @@ Mudar esta lista depois de rotular obriga a rever os rótulos.
 # Aumente ao mudar os temas: o LLM reclassifica o que foi classificado com a lista anterior.
 # 2: entra Segurança Pública, antes dentro de Sociedade.
 # 3: "eSports & Brasil" vira "eSports"; "Lançamentos & Remakes" vira "Lançamentos & Atualizações"; regra de cibersegurança.
-VERSAO = 3
+# 4: entra Cibersegurança (aprovado pelo Caio em 21/12). Só as notícias que falam do assunto são refeitas.
+VERSAO = 4
+# Mudanças que valem só para parte das notícias: versão → padrão do texto das notícias afetadas.
+# A notícia classificada com a lista anterior só é refeita se o padrão aparece no título ou no trecho.
+AFETADAS = {4: r"(?i)\b(hacker\w*|hackead\w*|hacked|ciber\w*|cyber\w*|ransomware|malware|spyware|phishing|"
+               r"vulnerabilidade\w*|vulnerabilit\w*|exploit\w*|vazament\w* de dados|vazaram|dados vazados|data breach|breach|"
+               r"leaked|ddos|invas[ãa]o de sistema\w*|senhas?|passwords?|passcode|criptograf\w*|encryption|decrypt\w*|"
+               r"ataque\w* digita\w*|backdoor|zero-day|botnet|trojan|worm|sequestro de dados|engenharia social|AI Hulud)\b"}
 
 # Temas que só mudaram de nome: histórico e rótulos antigos são convertidos na leitura.
 RENOMEADOS = {"eSports & Brasil": "eSports", "Lançamentos & Remakes": "Lançamentos & Atualizações"}
@@ -19,20 +26,21 @@ TEMAS = {
         "agro": "agricultura, pecuária, safra, preço e produção de alimentos no campo",
         "clima": "previsão do tempo, desastres naturais, desmatamento, queimadas, conservação, política ambiental",
         "cultura": "cinema, música, literatura, TV, festivais, patrimônio, celebridades",
-        "tecnologia": "tecnologia e internet para o público geral, plataformas, telecomunicações, vazamentos e falhas em serviços populares",
+        "tecnologia": "tecnologia e internet para o público geral, plataformas, telecomunicações, falhas e quedas de serviços populares",
         "saude": "doenças, vacinas, hospitais, SUS, medicamentos, vigilância sanitária",
         "educacao": "escolas, universidades, Enem, professores, políticas de ensino",
         "ciencia": "descobertas e pesquisas científicas que não sejam de dados, IA ou computação",
         "esportes": "competições, atletas, clubes e políticas do esporte tradicional",
-        "seguranca": "crimes, violência, polícia, prisões, facções, golpes e fraudes contra pessoas",
+        "seguranca": "crimes, violência, polícia, prisões (inclusive de hackers), facções, golpes e fraudes contra pessoas",
+        "ciberseguranca": "ataques a sistemas, vazamento de dados, ransomware e malware, vulnerabilidades, proteção de dados e segurança envolvendo IA",
         "sociedade": "incêndios e acidentes, loterias, direitos humanos, religião, serviços e o que não couber nos outros",
     },
     "dados_ia": {
         "Mercado & Tendências": "produtos, empresas, carreira, ferramentas e debates sobre dados e IA",
-        "IA & LLMs": "modelos, treinamento, agentes, pesquisa em aprendizado de máquina e IA e ataques ao próprio modelo",
+        "IA & LLMs": "modelos, treinamento, agentes, pesquisa em aprendizado de máquina e IA, inclusive pesquisa acadêmica sobre robustez de modelos",
         "Matemática & Criptografia": "resultados teóricos de matemática e criptografia",
         "Ciência de Dados & Estatística": "métodos estatísticos, inferência, análise de dados e dados aplicados à ciência",
-        "Computação & HPC": "hardware, sistemas, linguagens, desempenho, computação de alto desempenho, malware e falhas de software",
+        "Computação & HPC": "hardware, sistemas, linguagens, desempenho, computação de alto desempenho e falhas de software sem ataque",
     },
     "games": {
         "Comunidade Indie & IA/Devs": "jogos independentes, modding, bastidores e técnicas de desenvolvimento",
@@ -41,6 +49,18 @@ TEMAS = {
         "Indústria": "empresas de games, vendas, contratações, demissões, aquisições e regulação",
     },
 }
+
+def afetada(n: dict, versao_feita: int | None) -> bool:
+    """A notícia classificada com a lista `versao_feita` precisa ser refeita com a lista atual?"""
+    import re
+    if not versao_feita:
+        return True
+    for versao in range(versao_feita + 1, VERSAO + 1):
+        padrao = AFETADAS.get(versao)
+        if padrao is None or re.search(padrao, f"{n.get('title', '')} {n.get('summary', '')}"):
+            return True
+    return False
+
 
 SECAO_DO_TEMA = {tema: secao for secao, temas in TEMAS.items() for tema in temas}
 

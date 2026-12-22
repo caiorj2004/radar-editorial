@@ -101,7 +101,7 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 - A **data** é guardada em ISO 8601. Diário, semanal e mensal são calculados no navegador.
 - Se uma **fonte falha**, as outras seguem e o histórico é mantido. O painel avisa quantas não responderam.
 - Cada notícia registra **quem decidiu** o tema e a UF: a própria fonte (a editoria, por exemplo) ou o classificador, com a versão.
-- O LLM processa cada notícia **uma vez**, e de novo só se a lista de temas mudar. O resultado é guardado ao lado da classificação original, com modelo e prompt, para as abordagens poderem ser comparadas.
+- O LLM processa cada notícia **uma vez**, e de novo só se a lista de temas mudar. Quando a mudança atinge só um assunto (o tema Cibersegurança, em 21/12), só as notícias que falam dele são refeitas (`taxonomia.AFETADAS`). O resultado é guardado ao lado da classificação original, com modelo e prompt, para as abordagens poderem ser comparadas.
 - O **resumo** usa só o título e o trecho do feed, e aparece marcado como IA. Sem trecho, não há resumo.
 - São guardados só o título, um trecho de até 300 caracteres fornecido pelo feed, o resumo e o link.
 
@@ -113,7 +113,7 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 
 ## Temas emergentes
 
-`python temas_emergentes.py` agrupa as notícias das últimas duas semanas pelo significado (os vetores da busca do agente e HDBSCAN) e aponta os grupos que a lista de temas espalha por vários temas ou joga em Sociedade. O relatório fica em `avaliacao/temas_emergentes.md`. É uma lista de candidatos para revisão humana; nenhum tema novo entra sem aprovação. A ideia vem da clusterização de notícias regulatórias com TF-IDF e K-Means que fiz na ANTT, agora com vetores de significado e sem escolher o número de grupos.
+`python temas_emergentes.py` agrupa as notícias das últimas duas semanas pelo significado (os vetores da busca do agente e HDBSCAN) e aponta os grupos que a lista de temas espalha por vários temas ou joga em Sociedade. O relatório fica em `avaliacao/temas_emergentes.md`. É uma lista de candidatos para revisão humana; nenhum tema novo entra sem aprovação. Foi assim que entrou o tema Cibersegurança. A ideia vem da clusterização de notícias regulatórias com TF-IDF e K-Means que fiz na ANTT, agora com vetores de significado e sem escolher o número de grupos.
 
 ## Rastreamento do LLM
 
