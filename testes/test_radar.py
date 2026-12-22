@@ -728,5 +728,19 @@ class AcrescentarAmostra(unittest.TestCase):
         self.assertEqual(novas, amostra_mod.acrescentar(amostra, noticias, "seguranca", 5))
 
 
+class TemasEmergentes(unittest.TestCase):
+    def test_grupo_espalhado_vira_candidato(self):
+        te = importlib.import_module("temas_emergentes")
+        def n(i, tema, fonte):
+            return {"id": str(i), "title": f"Ataque hacker vaza dados {i}", "summary": "ransomware", "source": fonte,
+                    "url": f"https://x/{i}", "publishedAt": AGORA.isoformat(), "theme": tema}
+        espalhado = [n(1, "seguranca", "G1"), n(2, "tecnologia", "TI Inside"), n(3, "economia", "G1"), n(4, "seguranca", "G1"), n(5, "tecnologia", "G1")]
+        coberto = [{**n(i, "esportes", "Agência Brasil"), "title": f"Flamengo vence {i}"} for i in range(6, 11)]
+        texto = te.relatorio([espalhado, coberto], espalhado + coberto, AGORA, 14)
+        candidatos, cobertos = texto.split("## Grupos que a taxonomia já cobre")
+        self.assertIn("espalhado por vários temas", candidatos)
+        self.assertIn("geral/esportes", cobertos)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -111,6 +111,10 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 - Os feeds são nacionais; alguns estados quase não aparecem.
 - A Agência FAPESP não informa a data no feed. Nesse caso vale a data da coleta, indicada no card.
 
+## Temas emergentes
+
+`python temas_emergentes.py` agrupa as notícias das últimas duas semanas pelo significado (os vetores da busca do agente e HDBSCAN) e aponta os grupos que a lista de temas espalha por vários temas ou joga em Sociedade. O relatório fica em `avaliacao/temas_emergentes.md`. É uma lista de candidatos para revisão humana; nenhum tema novo entra sem aprovação. A ideia vem da clusterização de notícias regulatórias com TF-IDF e K-Means que fiz na ANTT, agora com vetores de significado e sem escolher o número de grupos.
+
 ## Rastreamento do LLM
 
 A página `rastreamento.html` do painel (link no rodapé) mostra, a partir de `dados/llm/chamadas.jsonl`: tokens por dia frente à cota da Groq, chamadas com falha, tempo de processamento por lote (mediana e p95), notícias à espera do LLM, quantas notícias foram classificadas por cada versão do prompt e a situação de cada fonte na última coleta. Ao lado, a qualidade: os resultados guardados em `avaliacao/` da classificação, dos resumos, da busca e do agente. O arquivo `site/dados/rastreamento.json` é refeito a cada coleta e a cada publicação.
