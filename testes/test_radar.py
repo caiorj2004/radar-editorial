@@ -935,12 +935,12 @@ class Rastreamento(unittest.TestCase):
                 {"id": "p1", "kind": "nome", "relevant": ["a"]}, {"id": "p2", "kind": "sem resposta", "relevant": []},
                 {"id": "p3", "kind": "real", "relevant": []}]), encoding="utf-8")
             (pasta / "resultados" / "agente-2026-12-20.json").write_text(json.dumps({"answers": {
-                "p1": {"answered": True, "cited": ["a"], "judge": {"type": "nenhum"}},
+                "p1": {"answered": True, "cited": ["a"], "judge": {"type": "nenhum"}, "usage": {"tokens": 100, "tokens_revisor": 50}},
                 "p2": {"answered": False, "cited": []},
                 "p3": {"answered": True, "cited": ["b"], "judge": {"type": "invencao"}}}}), encoding="utf-8")
             q = rastreamento.qualidade(pasta)
-        self.assertEqual(q["agente"], [{"dia": "2026-12-20", "perguntas": 3, "fatos": [1, 1], "naoSei": [1, 1],
-                                        "reais": [1, 1], "apontadas": [1, 2]}])
+        self.assertEqual(q["agente"], [{"dia": "2026-12-20", "perguntas": 3, "mudanca": rastreamento.MUDANCAS_AGENTE["2026-12-20"],
+                                        "tokens": 50, "fatos": [1, 1], "naoSei": [1, 1], "reais": [1, 1], "apontadas": [1, 2]}])
         self.assertEqual(q["classificacao"], [])
 
 
