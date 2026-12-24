@@ -4,9 +4,22 @@ Painel pessoal de notícias com três seções: notícias gerais do Brasil e do 
 
 **Painel:** https://caiorj2004.github.io/radar-editorial/ (no celular, dá para instalar como aplicativo)
 
-**Situação:** coleta, painel, classificação e resumo por LLM prontos. A qualidade do LLM **ainda não foi medida**.
+**Rastreamento e qualidade:** https://caiorj2004.github.io/radar-editorial/rastreamento.html
 
-**Próximas etapas (ainda não implementadas):** rotular a amostra de 180 notícias e comparar três abordagens no mesmo conjunto rotulado à mão: palavras-chave, modelo supervisionado leve e LLM com taxonomia fixa. Os critérios são F1 por tema, custo e latência.
+O projeto é também um exercício de LLMOps: cada uso de LLM tem um conjunto rotulado à mão, uma métrica, uma avaliação automática no GitHub Actions e um registro de custo e tempo.
+
+## Resultados
+
+| O que | Como foi medido | Resultado |
+|---|---|---|
+| Classificação de tema (LLM) | 60 notícias rotuladas à mão, parte de ajuste | F1 macro 0,81 e 77% de acerto (prompt v5); sem LLM, o melhor foi 0,45 |
+| Resumos por IA | Juiz automático + 30 resumos conferidos às cegas | 1 de 30 com erro: cerca de 2%, podendo chegar a 12% |
+| Busca no histórico | 32 perguntas com resposta conhecida | Notícia certa entre as 5 primeiras em 91% |
+| Agente "pergunte às notícias" | 50 perguntas, avaliação noturna | 31 de 32 fatos com a fonte certa, 6 de 6 "não sei" corretos, 14% das respostas apontadas pelo juiz (eram 32% em 20/12) |
+
+São números otimistas: prompts e regras foram ajustados olhando essas mesmas perguntas e notícias. A parte de teste da classificação (135 notícias) está guardada para uma única medição final. A evolução do agente, medição a medição, está na página de rastreamento.
+
+**Ainda por fazer:** o teste final da classificação, a página pública do agente (Hugging Face Space) e um banco Postgres para registrar perguntas, votos e custos do agente.
 
 ## Como rodar
 
@@ -33,7 +46,7 @@ O painel é um aplicativo web instalável (PWA) e abre sem internet com a últim
 
 ## Avaliação
 
-Compara palavras-chave, TF-IDF + regressão logística e LLM nos mesmos rótulos manuais: F1 por tema, intervalo de confiança, confusões, custo e tempo. **Ainda não há resultados:** a rotulagem está em andamento.
+Compara palavras-chave, editoria da fonte, TF-IDF + regressão logística e LLM nos mesmos 195 rótulos manuais, divididos em ajuste e teste: F1 por tema, intervalo de confiança, confusões, custo e tempo. O relatório da parte de ajuste fica em `avaliacao/resultados/`. A parte de teste só é usada uma vez, no fim.
 
 ```bash
 pip install -r avaliacao/requirements.txt
@@ -60,11 +73,34 @@ Resultados em 17/12/2026, com o prompt `classificacao-v4` e 51 resumos:
 
 O modelo supervisionado treina com notícias fora da amostra, usando o tema dado pela fonte, e com os rótulos manuais da parte de ajuste. Nenhuma notícia da parte de teste entra no treino. O relatório lista os temas com poucos exemplos de treino: o histórico ainda é curto.
 
-## Agente "pergunte às notícias" (em construção)
+## Agente "pergunte às notícias" (ainda sem página pública)
 
-`radar/agente.py` decide o que consultar: até 3 buscas no histórico, com filtros de assunto, local e período, e as cotações de dólar (PTAX, Banco Central) e bitcoin (CoinGecko). Cada frase da resposta aponta suas fontes, e frases sem fonte ou com números que não estão nas fontes são descartadas em código. Uma oração de comentário no fim da frase (", refletindo…") é cortada quando a fonte não usa esse verbo. Depois, um segundo modelo (`gpt-oss-120b`) compara cada frase com as notícias citadas e corrige ou corta o que não confere; o Nova Pro, pelo AWS Bedrock, é a reserva quando a Groq recusa (como segunda opinião, não pegou erros a mais no teste do revisor). `python avaliar_agente.py` mede as respostas. Toda noite, a avaliação continua na main de onde parou até responder todas as perguntas, e o resultado aparece na página de rastreamento. `python avaliar_revisor.py` mede só o revisor, em frases rotuladas à mão; o conjunto de validação não é usado para ajustar nada.
+`radar/agente.py` decide o que consultar: até 3 buscas no histórico, com filtros de assunto, local e período, e as cotações de dólar (PTAX, Banco Central) e bitcoin (CoinGecko). Cada frase da resposta aponta suas fontes, e frases sem fonte ou com números que não estão nas fontes são descartadas em código. Uma oração de comentário no fim da frase (", refletindo…") é cortada quando a fonte não usa esse verbo. Se a pergunta cita um nome que nenhuma notícia encontrada menciona, o agente avisa antes de trazer notícias parecidas. Depois, um segundo modelo (`gpt-oss-120b`) compara cada frase com as notícias citadas e corrige ou corta o que não confere; o Nova Pro, pelo AWS Bedrock, é a reserva quando a Groq recusa (como segunda opinião, não pegou erros a mais no teste do revisor). `python avaliar_agente.py` mede as respostas. Toda noite, a avaliação continua na main de onde parou até responder todas as perguntas, e o resultado aparece na página de rastreamento. `python avaliar_revisor.py` mede só o revisor, em frases rotuladas à mão; o conjunto de validação não é usado para ajustar nada.
 
 `agente/dicionario.jsonl` é um dicionário de termos: liga o jeito de perguntar ("treta de IA") às palavras que as notícias usam (processo, *lawsuit*, OpenAI, Grok). O significado ajuda o modelo a entender a pergunta, mas não vale como fonte. Em "últimas notícias do Brasil", que não traz assunto, entram as de maior repercussão: as que têm mais notícias parecidas na semana.
+
+### AWS Bedrock (opcional)
+
+Modelos Amazon Nova servem para medir e comparar o revisor do agente (`python avaliar_revisor.py`). O agente público continua na Groq, porque os créditos da AWS acabam.
+
+O usuário IAM do projeto só pode chamar modelos Nova:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "SoModelosNova",
+    "Effect": "Allow",
+    "Action": "bedrock:InvokeModel",
+    "Resource": [
+      "arn:aws:bedrock:*:*:inference-profile/us.amazon.nova-*",
+      "arn:aws:bedrock:*::foundation-model/amazon.nova-*"
+    ]
+  }]
+}
+```
+
+As chaves vão nos secrets do GitHub (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) e, no computador, no `.env`. Cada chamada fica em `dados/llm/bedrock.jsonl`, com tokens e custo estimado.
 
 ### Busca
 
@@ -80,9 +116,20 @@ As perguntas foram escritas por quem desenvolveu a busca, com ajuda de IA, e o m
 
 ## Como funciona
 
-```
-RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
-                          └→ últimos 31 dias (site/dados/noticias.json) → painel (site/index.html)
+```mermaid
+flowchart LR
+  F[RSS e APIs<br/>36 fontes] --> C[Coleta<br/>GitHub Actions]
+  C --> H[(Histórico<br/>JSONL por mês)]
+  H --> L[LLM: tema, local<br/>e resumo]
+  L --> H
+  H --> P[Painel PWA<br/>GitHub Pages]
+  H --> B[Busca híbrida<br/>BM25 + vetores]
+  B --> A[Agente: plano, resposta<br/>com fontes, conferência<br/>em código e revisor]
+  R[(Rótulos e perguntas<br/>feitos à mão)] --> E[Avaliações<br/>na CI e toda noite]
+  L -.-> E
+  A -.-> E
+  E --> T[Rastreamento:<br/>custo, tempo e qualidade]
+  L -.-> T
 ```
 
 | Arquivo | Papel |
@@ -113,32 +160,10 @@ RSS e APIs → coletor → histórico (dados/historico/AAAA-MM.jsonl)
 
 ## Limitações conhecidas
 
-- A classificação por palavras-chave erra quando o texto é ambíguo. Esse erro ainda não foi medido, nem o do LLM.
+- As medidas de qualidade usam conjuntos pequenos (60 notícias, 50 perguntas), com intervalos largos, e foram usadas para ajustar prompts.
+- O juiz automático também erra: nas respostas do agente, parte do que ele aponta é alarme falso, e só uma conferência manual separa os dois.
 - Os feeds são nacionais; alguns estados quase não aparecem.
 - A Agência FAPESP não informa a data no feed. Nesse caso vale a data da coleta, indicada no card.
-
-### AWS Bedrock (opcional)
-
-Modelos Amazon Nova servem para medir e comparar o revisor do agente (`python avaliar_revisor.py`). O agente público continua na Groq, porque os créditos da AWS acabam.
-
-O usuário IAM do projeto só pode chamar modelos Nova:
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Sid": "SoModelosNova",
-    "Effect": "Allow",
-    "Action": "bedrock:InvokeModel",
-    "Resource": [
-      "arn:aws:bedrock:*:*:inference-profile/us.amazon.nova-*",
-      "arn:aws:bedrock:*::foundation-model/amazon.nova-*"
-    ]
-  }]
-}
-```
-
-As chaves vão nos secrets do GitHub (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) e, no computador, no `.env`. Cada chamada fica em `dados/llm/bedrock.jsonl`, com tokens e custo estimado.
 
 ## Temas emergentes
 
