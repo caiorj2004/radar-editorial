@@ -813,6 +813,18 @@ class Agente(unittest.TestCase):
             r = self.perguntar(plano, resposta, groq)
         self.assertEqual(len(r["revisao"]), 1)
 
+    def test_avisa_nome_que_nenhuma_noticia_cita(self):
+        base = [{"id": str(i), "title": t, "summary": "", "source": "X", "publishedAt": "2026-12-20T10:00:00-03:00"}
+                for i, t in enumerate(["Vazamento expõe dados de jogadores de EVE Online",
+                                       "Nova recompilação de Zelda para PC", "GTA 6 adiado de novo"])]
+        indice = busca.Busca(base)
+        faltam = agente.sem_noticia("últimas do cyberleek e vazamentos AAA?", indice, base[:1], [])
+        self.assertIn("cyberleek", faltam)
+        self.assertNotIn("vazamentos", faltam)  # forma da palavra que a notícia traz
+        self.assertEqual(agente.sem_noticia("e as recompilações?", indice, base[1:2], []), [])
+        self.assertEqual(agente.sem_noticia("e o GTA 6?", indice, base[2:], []), [])
+        self.assertEqual(agente.sem_noticia("cyberleek", object(), [], []), [])  # índice sem contagem
+
     def test_corta_comentario_no_fim_da_frase(self):
         fonte = "The year AI got better, and the backlash got worse."
         self.assertEqual(agente.sem_comentario("A crítica à IA cresceu, refletindo um clima de debate intenso.", fonte),

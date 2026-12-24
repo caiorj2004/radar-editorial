@@ -19,7 +19,7 @@ from . import bedrock, busca, coleta, cotacoes, dicionario, juiz, llm, taxonomia
 
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
 MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
-PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v4"
+PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v5"
 # O revisor é maior que o redator e não é o juiz da avaliação (Qwen), para a medida não ser feita por quem corrigiu.
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
 ESFORCO_REVISOR = "low"  # com "medium", a Groq recusou o JSON do revisor (teste de 21/12)
@@ -329,6 +329,31 @@ def revisar(frases: list[dict], noticias: list[dict], chave: str, hoje: datetime
     return saida, mudancas, True
 
 
+def _contem(termos: set[str], termo: str) -> bool:
+    """O termo, ou outra forma da mesma palavra ("recompilacoe" e "recompilacao"), está entre os termos."""
+    raiz = termo[:6] if len(termo) >= 7 else termo
+    return termo in termos or (len(termo) >= 7 and any(t.startswith(raiz) for t in termos))
+
+
+def sem_noticia(pergunta: str, indice, noticias: list[dict], verbetes: list[dict]) -> list[str]:
+    """Palavras raras da pergunta (nomes, apelidos) que nenhuma notícia recebida menciona.
+
+    Rara = aparece em no máximo 2 notícias de toda a base. O redator decide se é o assunto pedido;
+    se for, avisa que não encontrou notícia sobre ele antes de trazer notícias parecidas."""
+    em_quantas = getattr(indice, "em_quantas", None)
+    if em_quantas is None:
+        return []
+    do_dicionario = {t for v in verbetes for termo in v["termos"] for t in busca.termos(termo.rstrip("*"))}
+    recebidas = {t for n in noticias for t in busca.termos(texto_da_fonte(n))}
+    saida = []
+    for palavra in re.findall(r"[\w\-.]+", pergunta):
+        ts = busca.termos(palavra)
+        if (len(palavra) >= 4 and ts and not any(c.isdigit() for c in palavra) and not set(ts) & (GENERICAS | do_dicionario)
+                and all(em_quantas.get(t, 0) <= 2 and not _contem(recebidas, t) for t in ts) and palavra not in saida):
+            saida.append(palavra)
+    return saida
+
+
 def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, espera: int = 15, modelos=None, revisores=None,
               segundo: str | None = None) -> dict:
     """{"respondeu", "frases": [{"texto", "fontes"}], "noticias", "buscas", "descartadas", "revisao", "revisado", "uso"}"""
@@ -347,7 +372,9 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
     resposta = {"respondeu": False, "frases": [], "outra_busca": ""}
     for rodada in range(2):
         if noticias:
+            faltam = sem_noticia(pergunta, indice, noticias, verbetes)
             material = {"pergunta": pergunta, **({"termos": termos} if termos else {}),
+                        **({"sem_noticia": faltam} if faltam else {}),
                         "noticias": [{"n": i, "texto": texto_da_fonte(n)} for i, n in enumerate(noticias, 1)]}
             resposta = _pedir(_prompt(PROMPT_RESPOSTA, hoje), json.dumps(material, ensure_ascii=False), "resposta",
                               ESQUEMA_RESPOSTA, chave, espera, uso, modelos)
