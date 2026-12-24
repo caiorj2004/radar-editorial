@@ -123,7 +123,8 @@
   </section>
   <section class="cartao" style="margin-top:12px">
     <h2>Agente "pergunte às notícias"</h2>
-    <p class="sub">Cada linha é uma medição completa, com o mesmo conjunto de perguntas.</p>
+    <p class="sub">Cada medição usa o mesmo conjunto de perguntas. Fatos: perguntas com resposta conhecida em que o agente citou a notícia certa. Apontadas: respostas em que o juiz (outro LLM) viu algo que a fonte não diz.</p>
+    <div class="grafico" style="margin-bottom:12px"><canvas id="g-agente" aria-label="Evolução do agente: fatos com a fonte certa e respostas apontadas pelo juiz, em porcentagem"></canvas></div>
     <table id="q-agente"></table>
   </section>
 
@@ -262,9 +263,31 @@ async function iniciar() {
   if (b) el('q-busca-sub').textContent = `Em quantas das ${b.perguntas} perguntas a notícia certa aparece.`;
   tabela('q-busca', [['Método'], ['Entre as 5 primeiras', 1], ['Em 1º', 1]],
     b ? Object.entries(b.metodos).map(([m, v]) => [esc(nomes[m] || m), pc(v.top5), pc(v.top1)]) : [], 'Sem avaliação guardada.');
-  tabela('q-agente', [['Medição'], ['Perguntas', 1], ['Fatos com a fonte certa', 1], ['"Não sei" quando não há resposta', 1],
-                      ['Perguntas reais respondidas', 1], ['Respostas apontadas pelo juiz', 1]],
-    (q.agente || []).map(a => [dia(a.dia), a.perguntas, fra(a.fatos), fra(a.naoSei), fra(a.reais), fra(a.apontadas)]),
+  const ag = q.agente || [], taxa = ([a, b]) => b ? Math.round(1000 * a / b) / 10 : null;
+  if (ag.length > 1) {
+    new Chart(el('g-agente'), {
+      type: 'line',
+      data: { labels: ag.map(a => dia(a.dia)), datasets: [
+        { label: 'Fatos com a fonte certa', data: ag.map(a => taxa(a.fatos)), borderColor: cor('--series-1'), backgroundColor: cor('--series-1'),
+          borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointBorderColor: cor('--surface-1'), pointBorderWidth: 2 },
+        { label: 'Respostas apontadas pelo juiz', data: ag.map(a => taxa(a.apontadas)), borderColor: cor('--series-2'), backgroundColor: cor('--series-2'),
+          borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointBorderColor: cor('--surface-1'), pointBorderWidth: 2, pointStyle: 'rectRot' },
+      ] },
+      options: { ...comuns,
+        scales: { x: eixos('tempo').x, y: { min: 0, max: 100, grid: { color: cor('--grade') }, border: { display: false },
+                                            ticks: { color: cor('--text-secondary'), callback: v => `${v}%` } } },
+        plugins: { ...comuns.plugins, tooltip: { callbacks: {
+          label: x => { const a = ag[x.dataIndex], par = x.datasetIndex ? a.apontadas : a.fatos;
+                        return `${x.dataset.label}: ${fmt.format(x.parsed.y)}% (${fra(par)})`; },
+          afterBody: xs => ag[xs[0].dataIndex].mudanca ? `Mudança: ${ag[xs[0].dataIndex].mudanca}` : '' } } } },
+    });
+  } else {
+    el('g-agente').parentElement.style.display = 'none';
+  }
+  tabela('q-agente', [['Medição'], ['O que mudou'], ['Perguntas', 1], ['Fatos com a fonte certa', 1], ['"Não sei" quando não há resposta', 1],
+                      ['Perguntas reais respondidas', 1], ['Respostas apontadas pelo juiz', 1], ['Tokens por pergunta', 1]],
+    ag.map(a => [dia(a.dia), esc(a.mudanca || '—'), a.perguntas, fra(a.fatos), fra(a.naoSei), fra(a.reais), fra(a.apontadas),
+                 a.tokens ? fmt.format(a.tokens) : '—']),
     'Ainda sem medição publicada: o agente está em desenvolvimento.');
   const fontes = [...d.fontes].sort((a, b) => a.ok - b.ok || a.name.localeCompare(b.name, 'pt-BR'));
   tabela('tab-fontes', [['Fonte'], ['Situação'], ['Itens lidos', 1]], fontes.map(f => [esc(f.name),

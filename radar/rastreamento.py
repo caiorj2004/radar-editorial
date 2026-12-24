@@ -86,6 +86,17 @@ def _ler_jsonl(caminho: Path) -> list[dict]:
     return [json.loads(linha) for linha in caminho.read_text(encoding="utf-8").splitlines() if linha.strip()]
 
 
+# O que mudou no agente antes de cada medição. Uma linha nova a cada medição completa.
+MUDANCAS_AGENTE = {
+    "2026-12-18": "Planejamento das buscas (v2)",
+    "2026-12-19": "Lê o trecho da fonte; a pergunta original sempre entra na busca",
+    "2026-12-20": "Revisor gpt-oss-120b e dicionário de termos",
+    "2026-12-22": "Revisor confere quem, quando, certeza e acréscimo (v3)",
+    "2026-12-23": "Redator sem comentário final e com o verbo da fonte (v4)",
+    "2026-12-24": "Avisa nome sem notícia, preserva o alcance e mostra números divergentes (v5)",
+}
+
+
 def qualidade(pasta: Path = AVALIACAO) -> dict:
     """Últimos resultados de cada avaliação. O que não existe fica de fora."""
     saida = {"classificacao": [], "agente": []}
@@ -118,6 +129,9 @@ def qualidade(pasta: Path = AVALIACAO) -> dict:
         respondidas = [a for _, a in feitas if a["answered"] and "judge" in a]
         saida["agente"].append({
             "dia": arquivo.stem.removeprefix("agente-"), "perguntas": len(feitas),
+            "mudanca": MUDANCAS_AGENTE.get(arquivo.stem.removeprefix("agente-"), ""),
+            "tokens": round(sum(a.get("usage", {}).get("tokens", 0) + a.get("usage", {}).get("tokens_revisor", 0)
+                                for _, a in feitas) / max(1, len(feitas))),
             "fatos": [sum(a["answered"] and bool(set(p["relevant"]) & set(a["cited"])) for p, a in com), len(com)],
             "naoSei": [sum(not a["answered"] for _, a in sem), len(sem)],
             "reais": [sum(a["answered"] for _, a in reais), len(reais)],
