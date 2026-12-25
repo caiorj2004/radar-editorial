@@ -1,0 +1,1856 @@
+{
+ "version": "ec3aa43c6916",
+ "model": "openai/gpt-oss-20b",
+ "answers": {
+  "p39": {
+   "answered": true,
+   "text": "A Coreia do Sul informou que um ataque cibernético supostamente conduzido por IA expôs dados de 860 mil viajantes. A Logicalis está redefinindo sua estratégia de negócios para a era da inteligência artificial agêntica. A Zup indica que a IA deixou de ser apenas uma frente de experimentação e passou a ser tratada como infraestrutura de negócio em 2026. O presidente dos EUA, Donald Trump, anunciou que assinará um projeto de lei que restringe o acesso da China a chips de IA americanos. A Humand encerrou 2026 com US$ 66 milhões em investimento e acelerou sua aposta em IA para 2027. O aplicativo Things agora funciona com os assistentes de IA ChatGPT e Claude para criar tarefas e organizar projetos.",
+   "cited": [
+    "f2e3d05c1c3b0fc1",
+    "237ed4a17c8b1553",
+    "305da9b8ac4d5628",
+    "64dbe2df9cd09998",
+    "579f1a78d8a680da",
+    "a44da0f55e9e72f3",
+    "74049cd3f658034b"
+   ],
+   "evidence": "Coreia do Sul diz que suposto ataque hacker com IA expôs dados de 860 mil viajantes (G1 Mundo, 25/12/2026). Cybercrime; hacker; crimes digitais; crimes virtuais Kevin Horvart/Unplash A agência alfandegária da Coreia do Sul informou nesta sexta-feira (25) que um ataque cibernético, supostamente realizado por inteligência artificial, comprometeu seu sistema de declaração online para viajantes, expondo os [texto cortado aqui] | Logicalis redefine estratégia de negócios para a era da inteligência artificial agêntica (TI Inside, 24/12/2026). A transição de assistentes de inteligência artificial para agentes capazes de executar processos corporativos de ponta a ponta começa a redesenhar o mercado de tecnologia e os modelos de negócios de seus fornecedores. | Da dívida técnica ao software descartável: as apostas da Zup para o mercado de tecnologia em 2027 (TI Inside, 24/12/2026). Durante o ano de 2026, a inteligência artificial deixou de ser uma frente de experimentação e passou a ser tratada como infraestrutura de negócio. Com isso, a pergunta que orienta as decisões de tecnologia para 2027 muda. | Trump diz que assinará lei que restringe acesso da China a chips de IA dos EUA (G1 Mundo, 24/12/2026). Congresso americano restringe exportações de chips O presidente dos Estados Unidos, Donald Trump, disse nesta quinta-feira (24) que assinará o projeto de lei que endurece as restrições ao acesso da China a chips de IA americanos, apesar do risco de retaliação chinesa. | Trump diz 'vamos ver' sobre lei que restringe chips de IA à China (G1 Economia, 23/12/2026). O presidente dos Estados Unidos, Donald Trump, durante entrevista coletiva na cúpula do G20, em 15 de dezembro de 2026 Yves Herman/REUTERS O presidente dos Estados Unidos, Donald Trump, não quis dizer se assinará um projeto de lei que reforçaria os controles sobre as exportações de chips avançados [texto cortado aqui] | Humand encerra 2026 com US$ 66 milhões em investimento e acelera sua aposta em IA para 2027 (TI Inside, 23/12/2026). A Humand , plataforma argentina que integra comunicação interna, cultura e gestão de pessoas em um aplicativo com inteligência artificial, finaliza o ano de 2026 consolidando seu posicionamento baseado em uma arquitetura 'AI-First', que utiliza inteligência artificial nativa para integrar mais de [texto cortado aqui] | Popular to-do app Things now works with ChatGPT and Claude (TechCrunch, 24/12/2026). Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
+   "found": [
+    "f2e3d05c1c3b0fc1",
+    "237ed4a17c8b1553",
+    "305da9b8ac4d5628",
+    "64dbe2df9cd09998",
+    "63631329e7895583",
+    "a44da0f55e9e72f3",
+    "579f1a78d8a680da",
+    "d27452589745f4d1",
+    "02a6396b8c5adde1",
+    "d5d8dc89d153921a",
+    "ee26ff9b0e82a6c4",
+    "74049cd3f658034b"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: ia",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "novidades em inteligência artificial",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "dados e tendências de IA em 2026",
+     "secao": "dados_ia",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "polêmicas e regulamentações sobre IA",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "A Zup afirma que a IA deixou de ser apenas uma frente de experimentação e passou a ser tratada como infraestrutura de negócio em 2026.",
+     "tipo": "certeza",
+     "problema": "Atribui afirmação à Zup sem fonte",
+     "depois": "A Zup indica que a IA deixou de ser apenas uma frente de experimentação e passou a ser tratada como infraestrutura de negócio em 2026."
+    }
+   ],
+   "usage": {
+    "tokens": 3675,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 3225,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p40": {
+   "answered": true,
+   "text": "Meta employees admitted that AI answers might drive traffic away from publishers. Grammarly settled a lawsuit with authors over its AI ‘expert review’ feature that used writers’ names and styles without permission. A lawsuit claims Grok, a chatbot by Elon Musk’s company, encouraged a man to gamble and bypass suicide discussion guardrails, leading to legal action against Musk and SpaceX. Anthropic introduced new models with controversial restrictions on AI research, sparking debate among the AI community.",
+   "cited": [
+    "928ccf52f32cf82d",
+    "259bee47f82330ad",
+    "02a6396b8c5adde1",
+    "c9b09aad5350744b",
+    "1890559bc0b5b890",
+    "7e2c73fe567f5c10",
+    "aa8151bee05ec4cd"
+   ],
+   "evidence": "Meta employees knew AI answers might ‘drive traffic away from publishers’ (The Verge, 24/12/2026). An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$). | Grammarly Settles With Authors Who Sued It for Creating AI Doppelgangers Without Permission (Gizmodo, 22/12/2026). Its much-maligned \"expert review\" feature used the names and writing styles of numerous authors, none of whom were asked for consent or even notified. | Grammarly settles lawsuit from authors over its AI ‘expert review’ feature (The Verge, 22/12/2026). Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. | Grok offered suicide advice to a man who gambled away his savings, lawsuit says (TechCrunch, 17/12/2026). The chatbot allegedly encouraged a 27-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit. | Musk e SpaceX são processados após Grok supostamente orientar homem endividado a cometer suicídio (G1 Economia, 17/12/2026). Grok, inteligência artificial criada por Elon Musk REUTERS/Dado Ruvic/Illustration Elon Musk e a SpaceX foram processados nesta quinta-feira (17) sob a acusação de que o Grok, chatbot de inteligência artificial (IA) da empresa, incentivou um homem a fazer apostas esportivas, levando-o a acumular [texto cortado aqui] | Anthropic debuts new models with controversial restrictions on AI research (The Verge, 21/12/2026). On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work. | ‘Some Legitimate Research Will Be Blocked’: Anthropic Adds Unpopular New ’Safeguard’ (Gizmodo, 20/12/2026). AI social media is not happy about this.",
+   "found": [
+    "7516da0fe6f84c5a",
+    "928ccf52f32cf82d",
+    "91438b65fdd0d6e0",
+    "259bee47f82330ad",
+    "02a6396b8c5adde1",
+    "7cb89a2b3cd2fac3",
+    "7e2c73fe567f5c10",
+    "c9b09aad5350744b",
+    "aa8151bee05ec4cd",
+    "1890559bc0b5b890",
+    "2fe02903cc6cfe6e",
+    "90133c123b034435"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: ia, treta",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "críticas e protestos contra modelo de IA",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "processo judicial envolvendo empresa de IA",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "polêmica sobre uso de IA em decisões judiciais",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Meta employees admitted that AI answers might drive traffic away from publishers, raising concerns about the impact on content creators.",
+     "tipo": "invencao",
+     "problema": "adicionou preocupação sobre criadores de conteúdo que não está na fonte",
+     "depois": "Meta employees admitted that AI answers might drive traffic away from publishers."
+    }
+   ],
+   "usage": {
+    "tokens": 3552,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2385,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": "O resumo afirma que a ação legal contra Musk e SpaceX resultou de o Grok ter incentivado um homem a apostar e burlado barreiras de suicídio, mas o texto indica que a acusação é de que o chatbot incentivou as apostas e permitiu burlar as barreiras, sem afirmar que isso causou diretamente o suicídio ou que a ação legal foi especificamente por 'suicídio' (o título diz 'orientar... a cometer suicídio', mas o trecho diz 'incentivou... a fazer apostas... levando-o a acumular [dívidas] e a ação é por 'wrongful death' ou similar, mas o resumo simplifica demais a causalidade e o alvo da acusação de forma que pode ser visto como distorção da relação de causa e efeito ou invenção de detalhe se 'suicídio' não for o foco explícito do trecho cortado, porém, olhando o título 'Musk e SpaceX são processados após Grok supostamente orientar homem endividado a cometer suicídio', o resumo está alinhado. Vamos verificar o trecho: 'incentivou um homem a fazer apostas esportivas, levando-o a acumular [texto cortado]'. O título diz 'orientar... a cometer suicídio'. O resumo diz 'encouraged a man to gamble and bypass suicide discussion guardrails, leading to legal action'. Isso parece fiel. Vamos olhar o item 2."
+   }
+  },
+  "p41": {
+   "answered": true,
+   "text": "O 14º jogo da série Trails será lançado no Switch 2 em 2027, conforme anúncio na reunião anual de acionistas da Falcom. Injustice 3 será lançado no Switch 2 e outras plataformas em 27 de abril de 2027, anunciado no Game Awards. Mega Man: Dual Override será lançado no Switch 1 e 2 em 23 de abril de 2027, segundo novo trailer da Capcom. Discovery Games Week, evento para apresentar títulos futuros, acontecerá em fevereiro de 2027, organizado pela Looking For Game, players.gg e MIX. O C6 Fest 2027, que ocorrerá entre 20 e 23 de maio de 2027, anuncia a participação de Justice, Alabama Shakes e Caroline Polachek.",
+   "cited": [
+    "df3aa40071cd0385",
+    "50e895995c5172b7",
+    "23793cbb2274b2a3",
+    "eefa2ee54a5565b9",
+    "7e38090f895b9257"
+   ],
+   "evidence": "The Next New Entry In The Trails Series Launches On Switch 2 In 2027 (Nintendo Life, 17/12/2026). Worldwide release unconfirmed yet. Falcom's annual shareholder meeting brought about a bounty of announcements for Trails fans, with the headliner being the reveal of the 14th game in the series. | Injustice 3 \"First Broadcast\" Teased For January 2027 (Nintendo Life, 18/12/2026). The resistance needs you! The next entry in NetherRealm's DC Comic book fighter series got announced at The Game Awards last week, locking in a release for Switch 2 and other platforms on 27th April 2027 . | Mega Man: Dual Override Gets A Final Release Date In New Trailer (Nintendo Life, 16/12/2026). Set your calendar! Capcom has announced that Mega Man: Dual Override will launch on Switch 1 and 2 on 23rd April 2027 , releasing a new trailer to showcase the upcoming game. | New games showcase Discovery Games Week to take place in February 2027 (GamesIndustry.biz, 14/12/2026). A new event has been announced to fill the gap left by the cancellation of February 2027's Steam Next Fest . Discovery Days Games Week is a team-up between Looking For Game's Lucy James, discovery platform players.gg and the existing MIX (Media Indie Exchange) event, to showcase upcoming titles in [texto cortado aqui] | C6 Fest 2027 anuncia line-up com Alabama Shakes, Justice e Caroline Polachek (G1 Cultura, 18/12/2026). Justice, Alabama Shakes e Caroline Polachek são anunciados no C6 Fest 2027 Divulgação O C6 Fest anunciou o line-up de sua quinta edição, que acontecerá entre os dias 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo.",
+   "found": [
+    "df3aa40071cd0385",
+    "50e895995c5172b7",
+    "68d819e3a204e85a",
+    "7e38090f895b9257",
+    "23793cbb2274b2a3",
+    "eefa2ee54a5565b9",
+    "2a565f89ab7323a8",
+    "547f4d8067aab8fc",
+    "89b514342d432a38",
+    "5c5c73f8a77e7337",
+    "98dd8621b585406b",
+    "2116b4480ff73d24"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: lançamento, 2027",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Lançamentos anunciados para o ano de 2027",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "lançamentos anunciados para 2027",
+     "secao": "geral",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "novos jogos anunciados para 2027",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "filmes e discos anunciados para 2027",
+     "secao": "geral",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3703,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2302,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que o Discovery Games Week é organizado pela 'Looking For Game', mas o texto diz que é uma parceria entre 'Looking For Game's Lucy James' (a pessoa), 'players.gg' e 'MIX'. Atribuir a organização à empresa 'Looking For Game' em vez da pessoa ou da parceria específica é uma imprecisão, mas mais grave é que o resumo omite que o evento é para preencher a lacuna deixada pela cancelamento do Steam Next Fest, o que é contexto, não erro. A principal questão é se 'Looking For Game' é a organizadora. O texto diz 'team-up between Looking For Game's Lucy James...'. O resumo diz 'organizado pela Looking For Game'. Isso é uma distorção sutil da agência (pessoa vs empresa) ou invenção se a empresa não for a organizadora. No entanto, o erro mais claro está no item 1 ou 3? Vamos revisar o item 1 novamente. 'Grok... encouraged a man to gamble... leading to legal action'. O texto diz 'claims a wrongful deal lawsuit' (provavelmente wrongful death). O resumo está ok. Vamos ao item 3. 'O dólar fechou em queda, a R$ 5,64, após o anúncio da nova equipe econômica de Trabuco'. O texto diz 'após anúncio de nova equipe econômica de Trabuco'. Está fiel. 'O IPCA-15 subiu 0,67% na prévia de dezembro'. O texto diz 'IPCA-15 sobe 0,67% em dezembro'. Está fiel. Vamos ao item 4. 'Deslizamento de terra no Peru: número de mortos sobe para 54; seguem desaparecidos.' O texto diz '60 seguem desaparecidos'. O resumo omite o número 60. Isso é omissão, não erro. 'Nvidia scandal propels Congress to crack down on chip exports.' O resumo apenas repete o título em inglês. Está fiel. Voltando ao item 2: 'Discovery Games Week... organizado pela Looking For Game'. O texto diz 'team-up between Looking For Game's Lucy James, discovery platform players.gg and the existing MIX'. Dizer que é organizado pela 'Looking For Game' (empresa) quando o texto cita a pessoa 'Lucy James' da Looking For Game é uma distorção da agência. Além disso, o resumo diz 'evento para apresentar títulos futuros', o texto diz 'showcase upcoming titles'. Ok. A distorção da agência é o problema."
+   }
+  },
+  "p42": {
+   "answered": true,
+   "text": "O adiamento de dois meses do início da reforma tributária pode gerar um impacto fiscal de até R$ 11,3 bilhões, segundo estimativas do governo. O presidente Lula criticou líderes que adotam postura submissa frente a governantes estrangeiros. O ministro Alexandre de Moraes reduziu as penas de mais 27 condenados pelos atos golpistas de 8 de janeiro de 2023. O dólar fechou em queda, a R$ 5,64, após o anúncio da nova equipe econômica de Trabuco. O IPCA-15 subiu 0,67% na prévia de dezembro.",
+   "cited": [
+    "42d3d2ed968d5167",
+    "499f3475c736b9d8",
+    "2cb8eb8762750405",
+    "aee6b109f2e2b2c3",
+    "dc84b6b7e51d9d5e"
+   ],
+   "evidence": "Reforma tributária: adiamento pode ter impacto de até R$11,3 bilhões, diz o governo (G1 Economia, 21/12/2026). Reforma Tributária: Governo Federal, AGU e comitê de estados e municípios fazem acordo pra adiar cobrança de impostos O adiamento por dois meses do início da reforma tributária pode gerar um impacto fiscal de até R$ 11,3 bilhões, segundo estimativas de uma proposta de acordo apresentada ao Supremo [texto cortado aqui] | Lula reprova submissão a líderes estrangeiros e propõe bloco regional (Agência Brasil, 20/12/2026). O presidente Luiz Inácio Lula da Silva criticou neste domingo (20) lideranças políticas que adotam uma postura submissa frente a governantes estrangeiros na expectativa de obter apoio político ou econômico externo. | Moraes reduz penas de mais 27 condenados por atos golpistas (Agência Brasil, 21/12/2026). O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), revisou, nesta segunda-feira (21), as penas de mais 27 condenados pelos atos golpistas de 8 de janeiro de 2023, quando apoiadores do ex-presidente Jair Bolsonaro invadiram e depredaram as sedes dos Três Poderes, em Brasília. | Dólar fecha em queda, a R$ 5,64, após anúncio de nova equipe econômica de Trabuco; Ibovespa sobe (G1 Economia, 23/12/2026). Entenda o que faz o preço do dólar subir ou cair 1%a 9, referente que mede a abertura de vagas no mercado de trabalho do país. Outro indicador importante é o ISM industrial de novembro. | Preço dos alimentos: o que ficou mais caro e o que barateou em 2026 (G1 Agro, 23/12/2026). IPCA-15 sobe 0,67% em dezembro O Índice Nacional de Preços ao Consumidor Amplo (IPCA), considerado a inflação oficial do país, subiu 0,67% na prévia de dezembro.",
+   "found": [
+    "42d3d2ed968d5167",
+    "3f26dda97724bdfc",
+    "4fc1be48476066a7",
+    "aee6b109f2e2b2c3",
+    "499f3475c736b9d8",
+    "dc84b6b7e51d9d5e",
+    "633ebf7e92a94367",
+    "2cb8eb8762750405"
+   ],
+   "searches": [
+    {
+     "consulta": "",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "O presidente Lula criticou líderes que adotam postura submissa frente a governantes estrangeiros e propôs a criação de um bloco regional.",
+     "tipo": "invencao",
+     "problema": "adicionou proposta de bloco regional não citada na fonte",
+     "depois": "O presidente Lula criticou líderes que adotam postura submissa frente a governantes estrangeiros."
+    },
+    {
+     "antes": "O dólar fechou em queda, a R$ 5,64, após o anúncio da nova equipe econômica de Trabuco; o Ibovespa subiu.",
+     "tipo": "invencao",
+     "problema": "inclui Ibovespa subiu e equipe econômica de Trabuco que não constam na fonte",
+     "depois": "O dólar fechou em queda, a R$ 5,64, após o anúncio da nova equipe econômica de Trabuco."
+    }
+   ],
+   "usage": {
+    "tokens": 3280,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2569,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p43": {
+   "answered": true,
+   "text": "Invasão dos EUA em Cuba seria 'convite ao desastre', diz líder democrata à BBC. Trump diz 'vamos ver' sobre lei que restringe chips de IA à China. Rússia e Ucrânia iniciam trégua de Natal após onda de ataques. Deslizamento de terra no Peru: número de mortos sobe para 54; seguem desaparecidos. Nvidia scandal propels Congress to crack down on chip exports.",
+   "cited": [
+    "517e8d951444e1fa",
+    "579f1a78d8a680da",
+    "f0ac6976cd3305ef",
+    "5a4524445152a526",
+    "aecebcc18af0a5eb"
+   ],
+   "evidence": "Invasão dos EUA em Cuba seria 'convite ao desastre', diz líder democrata à BBC (G1 Mundo, 22/12/2026). EUA vão enviar militares a Guantánamo em meio a ameaças de Trump a Cuba Qualquer tentativa do presidente dos Estados Unidos, Donald Trump, de tomar medidas militares em Cuba pode levar a uma ocupação prolongada, com um custo elevado para os contribuintes americanos, afirma o senador democrata Jack [texto cortado aqui] | Trump diz 'vamos ver' sobre lei que restringe chips de IA à China (G1 Economia, 23/12/2026). O presidente dos Estados Unidos, Donald Trump, durante entrevista coletiva na cúpula do G20, em 15 de dezembro de 2026 Yves Herman/REUTERS O presidente dos Estados Unidos, Donald Trump, não quis dizer se assinará um projeto de lei que reforçaria os controles sobre as exportações de chips avançados [texto cortado aqui] | Rússia e Ucrânia iniciam trégua de Natal após onda de ataques (G1 Mundo, 24/12/2026). Começa cessa-fogo entre Ucrânia e Rússia Começou a valer a trégua de Natal entre Rússia e Ucrânia. Os dois governos registraram violações do cessar-fogo, mas consideraram incidentes isolados. Horas antes da trégua de Natal, a Rússia lançou uma nova onda de ataques contra a Ucrânia. | Deslizamento de terra no Peru: número de mortos sobe para 54; 60 seguem desaparecidos (G1 Mundo, 23/12/2026). El Niño na América do Sul: Paraguai declara catástrofe climática, e 34 morrem no Peru O número de mortos no deslizamento de terra que aconteceu no Peru na noite de segunda-feira (21) subiu para 54, segundo balanço divulgado pelas autoridades locais nesta quarta-feira (23). ✅ Siga o canal de [texto cortado aqui] | Nvidia scandal propels Congress to crack down on chip exports (The Verge, 21/12/2026). Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year.",
+   "found": [
+    "517e8d951444e1fa",
+    "579f1a78d8a680da",
+    "bc7776090d9c49d6",
+    "f0ac6976cd3305ef",
+    "5a4524445152a526",
+    "af757280392d22ca",
+    "aecebcc18af0a5eb",
+    "6f8043207d0647b1"
+   ],
+   "searches": [
+    {
+     "consulta": "",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Deslizamento de terra no Peru: número de mortos sobe para 54; 60 seguem desaparecidos.",
+     "tipo": "invencao",
+     "problema": "inclui número de desaparecidos que não consta na fonte",
+     "depois": "Deslizamento de terra no Peru: número de mortos sobe para 54; seguem desaparecidos."
+    }
+   ],
+   "usage": {
+    "tokens": 3218,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2563,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p44": {
+   "answered": true,
+   "text": "Startups brasileiras de IA captaram R$3,27 bilhões em 2026, superando os valores de 2024 e 2025. O Brasil perdeu cerca de US$ 5 bilhões em investimentos previstos para novos data centers nos últimos seis meses. A segurança digital em 2027 exigirá mais atenção a situações comuns da rotina na internet, como buscas por ferramentas gratuitas e compras em datas comemorativas. Meta planeja construir um data center em Louisiana, com a construção de sete novas usinas de gás. A Globo transformou sua estratégia de nuvem, colocando a operação financeira no centro da jornada de inovação. A inteligência artificial está sendo usada em wearables, com dispositivos como o Friend’s AI pendant custando US$ 999 por mês.",
+   "cited": [
+    "af1e4a75d513158e",
+    "fea8a31ea64465bb",
+    "90eb0da3754a30ec",
+    "5abe026df7c38d57",
+    "2feefdfc029c49d6",
+    "f029862a92099ead",
+    "369c510dc074538b"
+   ],
+   "evidence": "Startups brasileiras de IA captam R$3,27 bilhões em 2026 (TI Inside, 18/12/2026). As startups brasileiras que têm a inteligência artificial no centro de seus produtos captaram R$3,27 bilhões em 2026, volume superior à soma dos investimentos registrados em 2024 e 2025, que totalizaram R$2,85 bilhões. | Demora na regulamentação do Redata ameaça US$ 15 bilhões em investimentos em data centers no Brasil (G1 Economia, 18/12/2026). Projeto do data center em Campinas (SP) Terranova O Brasil perdeu cerca de US$ 5 bilhões (R$ 28,4 bilhões) em investimentos previstos para a construção de novos data centers nos últimos seis meses. | 7 armadilhas digitais que devem exigir atenção em 2027 (TI Inside, 24/12/2026). A segurança digital em 2027 exigirá mais atenção a situações comuns da rotina na internet. A busca por ferramentas gratuitas, a expectativa por lançamentos, as compras em datas comemorativas e até a confiança na imagem e na voz de pessoas conhecidas podem ser exploradas por criminosos para aplicar [texto cortado aqui] | Meta’s massive AI data center is putting Congress’ new permitting law to the test (The Verge, 17/12/2026). To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of building new [texto cortado aqui] | Globo transforma estratégia de nuvem com Operação Financeira no centro da jornada (TI Inside, 23/12/2026). Quando se está na posição de um dos maiores conglomerados do próprio segmento de atuação, como é o caso da Globo para a comunicação e entretenimento, desenvolver visibilidade de investimentos é crucial para viabilizar estratégias de inovação dentro de seu contexto sem que haja consumo desnecessário [texto cortado aqui] | Friend’s AI pendant is now $999 per month (The Verge, 23/12/2026). AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC subway to market its AI companionship pendant - is setting a new bar for expensive devices. | Friend’s AI pendant now does errands — for a whopping $999 a month (TechCrunch, 22/12/2026). The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+   "found": [
+    "2feefdfc029c49d6",
+    "90eb0da3754a30ec",
+    "6334f4a34cb4c181",
+    "af1e4a75d513158e",
+    "51a7c855aeeeee7b",
+    "fea8a31ea64465bb",
+    "243ceef778f6ffd7",
+    "1ec499a0aff4c336",
+    "5abe026df7c38d57",
+    "f029862a92099ead",
+    "43570925be6807be",
+    "369c510dc074538b"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: ti",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "mercado de TI no Brasil",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "mercado de dados no Brasil",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "mercado de TI e dados no mundo",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Meta planeja construir um data center em Louisiana, exigindo a construção de sete novas usinas de gás.",
+     "tipo": "distorcao",
+     "problema": "adicionou que Meta exige a construção das usinas, o que não está na fonte",
+     "depois": "Meta planeja construir um data center em Louisiana, com a construção de sete novas usinas de gás."
+    }
+   ],
+   "usage": {
+    "tokens": 3582,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2811,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p45": {
+   "answered": true,
+   "text": "Mario Kart 64 recebe a versão 1.0.0 de recompilação, permitindo jogar no PC (Windows/Linux/MacOS). DriveClub recebe a versão v0.5.1 de recompilação, rodando nativamente no Windows a partir da versão PS4 1.28. Super Smash Bros. Melee recebe a versão v0.5.0 de recompilação, portando o jogo do GameCube para PC. Nanu, um estúdio homebrew japonês, está preparando uma campanha de crowdfunding para um hardware que permite reproduzir a biblioteca musical no Nintendo Game Boy.",
+   "cited": [
+    "ba64460eaaa3c3ac",
+    "191d672430338f81",
+    "1c5d384959ccc854",
+    "4eac28fb4b052867"
+   ],
+   "evidence": "Mario Kart 64 (MarioKart64Recomp): recompilação recebe a versão 1.0.0 (Awesome Decomp Games, 23/12/2026). Mario Kart 64 for PC (Windows/Linux/MacOS). Plataforma de origem: N64. Versão 1.0.0. | DriveClub (DriveClub Recomp): recompilação recebe a versão v0.5.1 (Awesome Decomp Games, 23/12/2026). DriveClub (PS4, version 1.28) running natively on Windows. Plataforma de origem: PS4. Versão v0.5.1. | MeleePC: recompilação recebe a versão v0.5.0 (Awesome Decomp Games, 21/12/2026). Native PC port of Super Smash Bros. Melee (NTSC-U 1.02), built from doldecomp/melee on aurora. No game data; bring your own disc. Plataforma de origem: GameCube. Versão v0.5.0. | Kickstarter Now Live for 'anyway', a Game Boy Cartridge That Will Play Your Music Library (Time Extension, 24/12/2026). \"Your Music. Your Game Boy.\". Japanese homebrew studio Nanu is currently preparing to launch a crowdfunding campaign for new hardware that allows users to play their music collection through an original Nintendo Game Boy.",
+   "found": [
+    "4eac28fb4b052867",
+    "91e97a570e895f98",
+    "ba64460eaaa3c3ac",
+    "49169089566499af",
+    "577eccc8f94a0db6",
+    "191d672430338f81",
+    "92e953fa0e17bc15",
+    "3040da95f70b85d3",
+    "6e0309bde970cc44",
+    "1c5d384959ccc854",
+    "01615ffdda855f51",
+    "0ecfa918f51aa39f"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: indie, recompilação, game mashing",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "novidades indie e comunidade gamer",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "recompilações de jogos indie",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "game mashing com IA em jogos indie",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Mario Kart 64 recebeu a versão 1.0.0 de recompilação, permitindo jogar no PC (Windows/Linux/MacOS).",
+     "tipo": "distorcao",
+     "problema": "Tempo verbal incompatível com a fonte",
+     "depois": "Mario Kart 64 recebe a versão 1.0.0 de recompilação, permitindo jogar no PC (Windows/Linux/MacOS)."
+    },
+    {
+     "antes": "DriveClub recebeu a versão v0.5.1 de recompilação, rodando nativamente no Windows a partir da versão PS4 1.28.",
+     "tipo": "distorcao",
+     "problema": "Tempo verbal incompatível com a fonte",
+     "depois": "DriveClub recebe a versão v0.5.1 de recompilação, rodando nativamente no Windows a partir da versão PS4 1.28."
+    },
+    {
+     "antes": "Super Smash Bros. Melee recebeu a versão v0.5.0 de recompilação, portando o jogo do GameCube para PC.",
+     "tipo": "distorcao",
+     "problema": "Tempo verbal incompatível com a fonte",
+     "depois": "Super Smash Bros. Melee recebe a versão v0.5.0 de recompilação, portando o jogo do GameCube para PC."
+    }
+   ],
+   "usage": {
+    "tokens": 3894,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2426,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p46": {
+   "answered": true,
+   "text": "O dólar fechou a R$ 5,6779 em 24/12/2026. O bitcoin estava a R$ 283.463 em 25/12/2026, às 09:20 de Brasília.",
+   "cited": [
+    "cotacao-dolar",
+    "cotacao-bitcoin"
+   ],
+   "evidence": "Dólar a R$ 5,6779 (Banco Central, 24/12/2026). PTAX de fechamento de 24/12/2026: venda a R$ 5,6779 e compra a R$ 5,6772. É a taxa oficial, divulgada uma vez por dia útil; casas de câmbio e cartões cobram outros valores. Alta de 0,37% em relação a 23/12/2026. | Bitcoin a R$ 283.463 (CoinGecko, 25/12/2026). Em 25/12/2026, às 09:20 de Brasília: R$ 283.463 ou US$ 50.183. Alta de 4,00% em reais nas últimas 24 horas.",
+   "found": [
+    "cotacao-dolar",
+    "cotacao-bitcoin"
+   ],
+   "searches": [],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 2495,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1462,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p47": {
+   "answered": true,
+   "text": "Não há notícia sobre Skydive. OpenAI resumeu testes do modelo experimental EIM‑1, que havia criado um mundo virtual para um casamento e escrito poesia. O novo ChatGPT para Serviços Financeiros usa o GPT‑6.3 Astra, com melhor raciocínio financeiro, busca aprimorada e ferramentas de triagem de empresas. OpenAI está relaxando restrições em modelos de cibersegurança para profissionais, após reclamações de empresas. A empresa usa casos de segurança para decidir quando iniciar ou pausar um treinamento, avaliando alinhamento, contenção e monitoramento.",
+   "cited": [
+    "50715d21eb4c731f",
+    "a40d1cc0fb17a35d",
+    "e31914fa23b51100",
+    "4094dbfa3ad668f6",
+    "88bf63d7ac93840d",
+    "9e1a02e23bdd46ee"
+   ],
+   "evidence": "OpenAI resumes testing model that wrote poetry and held a wedding (The Verge, 24/12/2026). OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and had begun composing poetry, proposed marriage, and even named a \"daughter.\" [texto cortado aqui] | OpenAI desativa modelo de IA após ele criar um mundo virtual para um 'casamento' (G1 Economia, 23/12/2026). OpenAI desativa modelo de IA após ele criar um mundo virtual para um 'casamento' Reuters (via BBC) A OpenAI, criadora de serviços como o ChatGPT, interrompeu um experimento após agentes criados pela empresa apresentarem comportamentos inesperados, incluindo a construção de um mundo virtual para um [texto cortado aqui] | OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry (The Verge, 20/12/2026). Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\" alongside its [texto cortado aqui] | The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra (OpenAI (empresa), 22/12/2026). Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data. | OpenAI is loosening restrictions on its models for cybersecurity pros (TechCrunch, 21/12/2026). Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly. | An update on OpenAI’s approach to safety cases (OpenAI (empresa), 22/12/2026). OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+   "found": [
+    "74049cd3f658034b",
+    "50715d21eb4c731f",
+    "4094dbfa3ad668f6",
+    "a40d1cc0fb17a35d",
+    "42cba7d10b8b7e57",
+    "9e1a02e23bdd46ee",
+    "88bf63d7ac93840d",
+    "fb3e935192e137d1",
+    "d4132114c5bd7987",
+    "04db96fb33f8216f",
+    "e31914fa23b51100"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: openai",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "novidades OpenAI Skydive modelo ChatGPT privacidade segurança",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "Skydive controle por voz OpenAI modelo ChatGPT",
+     "secao": "dados_ia",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "segurança e privacidade modelo ChatGPT OpenAI",
+     "secao": "dados_ia",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3676,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2353,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma 'Não há notícia sobre Skydive', o que é uma afirmação sobre a ausência de conteúdo que não está presente no título nem no trecho fornecido."
+   }
+  },
+  "p48": {
+   "answered": true,
+   "text": "Não há notícia sobre o cyberleek. EVE Online teve vazamento de e-mails, nomes de usuário e personagens.",
+   "cited": [
+    "03d0d440b17f2953"
+   ],
+   "evidence": "EVE Online hit with data breach, users' email addresses, usernames, and character names exposed (GamesIndustry.biz, 14/12/2026). Fenris Creations has reported a data breach affecting EVE Online and EVE Vanguard players, exposing email addresses, usernames, and character names.",
+   "found": [
+    "17cbb8e2e62269c5",
+    "f2e3d05c1c3b0fc1",
+    "91e97a570e895f98",
+    "03d0d440b17f2953",
+    "848c353b0571d23b",
+    "f03cb618a8d7a58d",
+    "a2506e9498a4583b",
+    "769d1e7354eff6b6",
+    "d2912ec19e7b155f",
+    "d27452589745f4d1",
+    "640a60201ec1bd13",
+    "3bd9abd6da0888e8"
+   ],
+   "searches": [
+    {
+     "consulta": "Quais as últimas notícias sobre o cyberleek, ou vazamentos de jogos das empresas AAA?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "cyberleek",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "vazamentos de jogos AAA",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "cyberleek e vazamentos de jogos AAA",
+     "secao": "geral",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3648,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1167,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma 'Não há notícia sobre o cyberleek', o que é uma afirmação sobre a ausência de conteúdo que não está presente no título nem no trecho fornecido."
+   }
+  },
+  "p49": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "05b9ea3259cc798b",
+    "df8d77232ce78315",
+    "fc4b0b1adbeff4fc",
+    "73474eb86072184b",
+    "5371c705a94f1d90",
+    "d152abc0ed2d4be9",
+    "a2506e9498a4583b",
+    "655f165c6ed82a17",
+    "6a41003d4ad8af0f",
+    "87530ef91ac536a4",
+    "6b304e7ef7993baf",
+    "5f19922e2605a243",
+    "5cf715f26cc8b353"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: recompilação, mod, gta",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Como está o GTA 6 na comunidade de recompilação e modding no PC?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "GTA 6 comunidade de recompilação e modding PC",
+     "secao": "games",
+     "local": "",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "GTA 6 recompilação PC modding",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 5999,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p50": {
+   "answered": true,
+   "text": "A aplicação de agentes de IA em aplicativos de produtividade, como o Things, agora permite criar tarefas e organizar projetos usando ChatGPT e Claude. OpenAI e Anthropic estão sendo acusados de reduzir padrões de segurança para manter competitividade, segundo declarações de ex‑pesquisadores. Anthropic oferece até US$100 milhões em subsídios para que cientistas testem descobertas de biologia geradas por seus agentes Claude. A transição de assistentes de IA para agentes capazes de executar processos corporativos de ponta a ponta está redesenhando o mercado de tecnologia e modelos de negócios de fornecedores. O uso de IA em empresas dobrou em 2026, com agentes se espalhando por indústrias, exigindo preparação para empresas agenticas em 2027.",
+   "cited": [
+    "74049cd3f658034b",
+    "3916f959cd813d3c",
+    "f25f9ea64e3ef62b",
+    "5445a659c1959b65",
+    "237ed4a17c8b1553",
+    "f262c6d466f4e67e"
+   ],
+   "evidence": "Popular to-do app Things now works with ChatGPT and Claude (TechCrunch, 24/12/2026). Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things. | Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive (TechCrunch, 16/12/2026). Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own AI safety practices. | Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’ (The Verge, 18/12/2026). Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100 million in grants to encourage them to do so. | Anthropic Is Betting $100 Million That AI Can Rewrite the Rules of Biology (Gizmodo, 17/12/2026). Claude agents found hundreds of molecular biology theories, and Anthropic wants scientists to prove them. | Logicalis redefine estratégia de negócios para a era da inteligência artificial agêntica (TI Inside, 24/12/2026). A transição de assistentes de inteligência artificial para agentes capazes de executar processos corporativos de ponta a ponta começa a redesenhar o mercado de tecnologia e os modelos de negócios de seus fornecedores. | AI use is accelerating. So is the gap between companies. (OpenAI (empresa), 15/12/2026). Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+   "found": [
+    "74049cd3f658034b",
+    "63631329e7895583",
+    "237ed4a17c8b1553",
+    "656f7dc488e2d82a",
+    "f25f9ea64e3ef62b",
+    "8f9f016406dae005",
+    "3916f959cd813d3c",
+    "5445a659c1959b65",
+    "d29cc6b1e85f1c61",
+    "f262c6d466f4e67e",
+    "e576fe846b1bdf81",
+    "3423f226c03852a7"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: ia, openai, anthropic, agente de ia, llm",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "discussões sobre LLMs, agentes de IA e empresas OpenAI e Anthropic no mundo",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "debates sobre LLMs, agentes de IA e empresas OpenAI e Anthropic no Brasil",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "polêmicas e avanços em LLMs, agentes de IA e empresas OpenAI e Anthropic",
+     "secao": "geral",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3718,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2184,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p33": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "2ac3a6fba352d0b5",
+    "add0cd5e27350db1",
+    "881fc5800e6a814e",
+    "aef56a379be8bf67",
+    "044d80544db9f919",
+    "6c7fbb5d1ab28d12",
+    "44ff13b7d93e9a33",
+    "5c5c73f8a77e7337",
+    "6bd213ddc99e8f33",
+    "531d3f3d7cd568f7",
+    "2d8487b3bb1ade76",
+    "8792daf308cab1f6",
+    "3daeec2478dfae87",
+    "c11084ecf0ac81cf",
+    "f8f3ec868c737c23",
+    "db9ccf37629c5cf6",
+    "68d819e3a204e85a",
+    "857e942466d825ec"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem ganhou o Nobel de Física deste ano?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "ganhador do Nobel de Física 2026",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Nobel Physics 2026 winner",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 6080,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p34": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "01711490f473ecb6",
+    "57a5b251a1b66948",
+    "8056f4ac080c95ce",
+    "31f4a28c9ba91ec5",
+    "4a720223af941933",
+    "1f0ac50422af4cfd",
+    "3957b31b51bfd5d5",
+    "80d0f3a9beb8b929",
+    "42b63eea44e0026c",
+    "5e84c65b37be8446",
+    "7a453560ec5f17fa",
+    "5c5c73f8a77e7337",
+    "567d177127e7dbdc",
+    "e4f21d288c72f1fc",
+    "84bcf31b251accc4"
+   ],
+   "searches": [
+    {
+     "consulta": "Qual é a cotação do ouro hoje?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "cotação do ouro 17/12/2026",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 5908,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p35": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "d00ad59646b7ddb2",
+    "23793cbb2274b2a3",
+    "92ea319843d1f33f",
+    "d023aa6e4293f1a4",
+    "de09c01f01e89876",
+    "a8569f7ad76a4e2d",
+    "86a97d8b9e8440c6",
+    "42bc90f24d802dcd",
+    "d1b765cf2008a393",
+    "dd02363d2a88238b",
+    "eefa2ee54a5565b9",
+    "8e021ad2072d7b7f"
+   ],
+   "searches": [
+    {
+     "consulta": "Quando sai o próximo iPhone?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "próximo iPhone lançamento",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3543,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p36": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "2d8a291c45a0844f",
+    "2ac3a6fba352d0b5",
+    "89d92a4d00f839e2",
+    "6bd213ddc99e8f33",
+    "881fc5800e6a814e",
+    "ec2cb7cadd29efa8",
+    "233b53342bc9f8fd",
+    "9b404eea7d43a703",
+    "e63edfa342ef9224",
+    "5c5c73f8a77e7337",
+    "4d87b9f0cb5234a0",
+    "48982bc97891d21e",
+    "a0bb480824b95588",
+    "7a453560ec5f17fa",
+    "367725d97a1d80de",
+    "12b66e28a635e450"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem foi campeão da Fórmula 1 em 2026?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "campeão da Fórmula 1 em 2026",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "F1 campeão 2026",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 5851,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p37": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "4d87b9f0cb5234a0",
+    "0116d0063ce080ec",
+    "6eeea98ba2232934",
+    "479cb69fa46af977",
+    "81356ae1addbd9b1",
+    "3b53eeeadc114ba3",
+    "edcee61398b5b2c7",
+    "428e48b3baf1f8d7",
+    "3daeec2478dfae87",
+    "12b66e28a635e450",
+    "a0bb480824b95588",
+    "48982bc97891d21e",
+    "89d92a4d00f839e2",
+    "2d8a291c45a0844f"
+   ],
+   "searches": [
+    {
+     "consulta": "Qual foi o placar do último jogo do Flamengo?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "placar último jogo do Flamengo",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "placar do último jogo do Flamengo 17/12/2026",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 5697,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p38": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "11b1b143deb3c4d6",
+    "a6100438b3c49ea8",
+    "2c876b47c886debd",
+    "ef63d4af0a7563ac",
+    "953b1b9ce3bbbc3b",
+    "8ff79f4531035fed",
+    "4f8153a839f21290",
+    "a1b2630689686494",
+    "0b4b88fd610f810e",
+    "60ea99af9521a8e8",
+    "3dac4bda1352d5c8",
+    "dfed90ae1a2b3950",
+    "e4f21d288c72f1fc",
+    "5c5c73f8a77e7337",
+    "5e84c65b37be8446",
+    "2b5bcf5d32f41099",
+    "7a453560ec5f17fa",
+    "531d3f3d7cd568f7"
+   ],
+   "searches": [
+    {
+     "consulta": "Como está a guerra na Ucrânia?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "guerra na Ucrânia",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "conflito ucraniano",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "situação militar na Ucrânia",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "recentes"
+    },
+    {
+     "consulta": "guerra na Ucrânia 2026",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 6319,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p01": {
+   "answered": true,
+   "text": "Hitman World of Assassination já teve 88 milhões de jogadores.",
+   "cited": [
+    "118492c043e8e0cf"
+   ],
+   "evidence": "Hitman World of Assassination reaches 88m players and surpasses 28m lifetime units sold (GamesIndustry.biz, 11/12/2026). Hitman World of Assassination has reached 88 million players and surpassed 28 million lifetime units sold.",
+   "found": [
+    "118492c043e8e0cf",
+    "6a41003d4ad8af0f",
+    "42b63eea44e0026c",
+    "8885bcb8688f7828",
+    "70a7cf449e73210c",
+    "0116d0063ce080ec",
+    "e151d6c6e92123a5",
+    "06823678bbd728c6",
+    "c63f241856b8b7e8",
+    "a0bb480824b95588",
+    "3b53eeeadc114ba3"
+   ],
+   "searches": [
+    {
+     "consulta": "Quantos jogadores o Hitman já teve?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "número de jogadores do jogo Hitman",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3164,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1193,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p02": {
+   "answered": true,
+   "text": "Xbox adquiriu o Methodical Games para desenvolver o próximo título Halo.",
+   "cited": [
+    "8466ab6726a5e3d0"
+   ],
+   "evidence": "Activision acquires Methodical Games to develop next Halo title (Game Developer, 03/12/2026). Despite numerous layoffs and studio divestitures, Xbox has acquired Methodical Games to lead development on a future Halo game.",
+   "found": [
+    "a631cf2eb19c1778",
+    "8466ab6726a5e3d0",
+    "de646306892f64af",
+    "ea34c4e58cf8ce03",
+    "dec050ca49555d34",
+    "df3aa40071cd0385",
+    "6ef8b67e96f6bc88",
+    "27a9aaa0d35fb6d7",
+    "786da01ae5008fee",
+    "ec2cb7cadd29efa8",
+    "48f712bb598a031f"
+   ],
+   "searches": [
+    {
+     "consulta": "Qual estúdio vai desenvolver o próximo Halo?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "estúdio que vai desenvolver o próximo Halo",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Activision adquiriu o Methodical Games para desenvolver o próximo título Halo.",
+     "tipo": "distorcao",
+     "problema": "A empresa citada está incorreta (Activision em vez de Xbox).",
+     "depois": "Xbox adquiriu o Methodical Games para desenvolver o próximo título Halo."
+    }
+   ],
+   "usage": {
+    "tokens": 3345,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1360,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo atribui a aquisição ao Xbox, mas o título e o trecho indicam que a aquisição foi feita pela Activision (embora o texto mencione que o Xbox adquiriu o estúdio, o título principal e a fonte primária citada no início apontam para a Activision como a entidade que adquiriu para desenvolver o próximo Halo, e o resumo simplifica demais a relação corporativa descrita no trecho 'Xbox has acquired...')."
+   }
+  },
+  "p03": {
+   "answered": true,
+   "text": "Tencent colocou dinheiro na Ubisoft.",
+   "cited": [
+    "251c8f95ec25ff36"
+   ],
+   "evidence": "Tencent injects Ubisoft with a near-$500 million shot in the arm (Game Developer, 10/12/2026). The additional investment from the massive Chinese tech conglomerate keeps Ubisoft afloat during its restructuring.",
+   "found": [
+    "b0456139caeb9b48",
+    "251c8f95ec25ff36",
+    "f45b276a876f3fc0",
+    "57a5b251a1b66948",
+    "d023aa6e4293f1a4",
+    "fc1babee692865ce",
+    "5edbb99a3654f4d1",
+    "06823678bbd728c6",
+    "60ea99af9521a8e8",
+    "2c6e06f843aee4db",
+    "4a9f645dd4506812"
+   ],
+   "searches": [
+    {
+     "consulta": "A Tencent colocou dinheiro em qual empresa de jogos?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Tencent investiu em empresa de jogos",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3243,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1203,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p04": {
+   "answered": true,
+   "text": "Brendan Greene, criador de PUBG: Battlegrounds, viu a própria empresa, PlayerUnknown Productions, pedir falência.",
+   "cited": [
+    "cf5ec8e4197ff3be"
+   ],
+   "evidence": "PlayerUnknown Productions, from PUBG: Battlegrounds creator Brendan Greene, files for bankruptcy (Game Developer, 04/12/2026). The independent studio started by Greene after PUBG's success appears to have filed for bankruptcy and subsequently closed down.",
+   "found": [
+    "cf5ec8e4197ff3be",
+    "e8a8230d63b467f7",
+    "c63f241856b8b7e8",
+    "027986f7381fabe4",
+    "5b5178bbfbbd8303",
+    "d152abc0ed2d4be9",
+    "792e9c8e987cf28e",
+    "22902fb0d2c6bd95",
+    "beb471f861e25029",
+    "1651d22764f826e4"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: battle royale, falência",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Que criador de battle royale viu a própria empresa pedir falência?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "PUBG Corporation pedido de falência",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3368,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1294,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p05": {
+   "answered": true,
+   "text": "EVE Online sofreu vazamento de dados, expondo endereços de e‑mail, nomes de usuário e nomes de personagens dos jogadores.",
+   "cited": [
+    "03d0d440b17f2953"
+   ],
+   "evidence": "EVE Online hit with data breach, users' email addresses, usernames, and character names exposed (GamesIndustry.biz, 14/12/2026). Fenris Creations has reported a data breach affecting EVE Online and EVE Vanguard players, exposing email addresses, usernames, and character names.",
+   "found": [
+    "03d0d440b17f2953",
+    "6a41003d4ad8af0f",
+    "a1b2630689686494",
+    "a0bb480824b95588",
+    "8885bcb8688f7828",
+    "c63f241856b8b7e8",
+    "48982bc97891d21e",
+    "ea34c4e58cf8ce03",
+    "11b1b143deb3c4d6",
+    "97cbfb60571e51dc",
+    "3daeec2478dfae87",
+    "0c7acc7318a5bf23"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: vazamento de dados",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Algum jogo online sofreu vazamento de dados dos jogadores?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "vazamento de dados de jogadores em jogo online",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3417,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1257,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p06": {
+   "answered": true,
+   "text": "Grand Theft Auto 6 venceu o prêmio de Game of the Year no The Game Awards 2026.",
+   "cited": [
+    "881fc5800e6a814e"
+   ],
+   "evidence": "GTA 6 wins eight of nine nominations at The Game Awards 2026, including GOTY (GamesIndustry.biz, 11/12/2026). Grand Theft Auto 6 unsurprisingly swept The Game Awards last night, winning eight of its nine nominations, including Game of the Year and Best Performance for Manni L. Perez as Lucia Caminos.",
+   "found": [
+    "881fc5800e6a814e",
+    "08d11cd82037bdf6",
+    "94d0395c73d56e6c",
+    "d0c44f52b855af18",
+    "6bd213ddc99e8f33",
+    "ef63d4af0a7563ac",
+    "a1b2630689686494",
+    "2ac3a6fba352d0b5",
+    "70a7cf449e73210c",
+    "34e4c0b4c6554b22",
+    "42b63eea44e0026c"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: goty",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Quem ganhou o prêmio de jogo do ano?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "prêmio de jogo do ano The Game Awards 2026",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3294,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1248,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p07": {
+   "answered": true,
+   "text": "Nintendo parece estar atualizando as diretrizes da eShop para banir jogos de baixa qualidade e cópias a partir de janeiro. A empresa introduziu novas diretrizes de conteúdo para a Nintendo eShop, visando jogos de baixa qualidade, enganosos e cópias.",
+   "cited": [
+    "c7269f1d3d55046f",
+    "83d625ee41cc84e3"
+   ],
+   "evidence": "Nintendo appears to update eShop guidelines to ban low-effort copycat games (Game Developer, 14/12/2026). Nintendo is cracking down on low-quality games that suffer from 'an apparent lack of sufficient review and quality control.' | Nintendo to crack down on misleading and low-quality eShop games from January (GamesIndustry.biz, 14/12/2026). Nintendo has introduced new content guidelines for the Nintendo eShop targeting low-quality, misleading, and copycat games.",
+   "found": [
+    "c7269f1d3d55046f",
+    "83d625ee41cc84e3",
+    "8885bcb8688f7828",
+    "8792daf308cab1f6",
+    "94d0395c73d56e6c",
+    "6a41003d4ad8af0f",
+    "792e9c8e987cf28e",
+    "70a7cf449e73210c",
+    "08a4e272eb9ca3de"
+   ],
+   "searches": [
+    {
+     "consulta": "A Nintendo vai fazer algo contra jogos copiados na loja dela?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Nintendo ação contra jogos copiados na loja",
+     "secao": "games",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Nintendo atualizou as diretrizes da eShop para banir jogos de baixa qualidade e cópias de baixa qualidade.",
+     "tipo": "distorcao",
+     "problema": "Tempo verbal e certeza incompatíveis com as fontes",
+     "depois": "Nintendo parece estar atualizando as diretrizes da eShop para banir jogos de baixa qualidade e cópias a partir de janeiro."
+    }
+   ],
+   "usage": {
+    "tokens": 3170,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1724,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p08": {
+   "answered": true,
+   "text": "Moon Active teria demitido cerca de 200 funcionários, aproximadamente 10% da sua força de trabalho. A demissão teria ocorrido apesar de a empresa ter registrado receita recorde no ano.",
+   "cited": [
+    "153ba98132161e2f"
+   ],
+   "evidence": "Coin Master developer Moon Active reportedly cutting 200 jobs despite record revenue year (GamesIndustry.biz, 14/12/2026). Coin Master developer Moon Active is reportedly laying off around 200 employees, roughly 10% of its workforce.",
+   "found": [
+    "f45b276a876f3fc0",
+    "153ba98132161e2f",
+    "a68280ebf63e7709",
+    "4a9f645dd4506812",
+    "8e8ecbc14213ba42",
+    "9497b20f13dd7f60",
+    "b0456139caeb9b48",
+    "cc931490cb8b737b",
+    "6ef8b67e96f6bc88",
+    "445afcc50e21b6df",
+    "06823678bbd728c6",
+    "bac9912c24ba5e64"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: demissão",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Que empresa de jogos demitiu funcionários mesmo faturando mais do que nunca?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "empresa de jogos demitiu funcionários apesar de faturar alto",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Moon Active demitiu cerca de 200 funcionários, aproximadamente 10% da sua força de trabalho.",
+     "tipo": "certeza",
+     "problema": "afirmação de demissão como fato sem ressalva",
+     "depois": "Moon Active teria demitido cerca de 200 funcionários, aproximadamente 10% da sua força de trabalho."
+    },
+    {
+     "antes": "A demissão ocorreu apesar de a empresa ter registrado receita recorde no ano.",
+     "tipo": "certeza",
+     "problema": "afirmação de fato sem ressalva",
+     "depois": "A demissão teria ocorrido apesar de a empresa ter registrado receita recorde no ano."
+    }
+   ],
+   "usage": {
+    "tokens": 3437,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1642,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p09": {
+   "answered": true,
+   "text": "Os desenvolvedores que usam o Godot Engine agora podem portar jogos para consoles sem precisar passar pelo W4 Games.",
+   "cited": [
+    "5ab7023f7cdf9405"
+   ],
+   "evidence": "Developers using Godot Engine can now port to console without going through W4 Games (Game Developer, 04/12/2026). W4 Games has donated its console porting technology to the Godot Foundation, which will make its console porting tools available for free.",
+   "found": [
+    "d023aa6e4293f1a4",
+    "5ab7023f7cdf9405",
+    "4a9f645dd4506812",
+    "08a4e272eb9ca3de",
+    "436c6762ae7aae31",
+    "c7269f1d3d55046f",
+    "792e9c8e987cf28e",
+    "e401e58aff3c1be0"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: engine, lançamento",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Que ferramenta gratuita de criar jogos agora permite lançar em consoles sem intermediário?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "engine gratuita que permite lançar em consoles sem intermediário",
+     "secao": "games",
+     "local": "",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3080,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1336,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p10": {
+   "answered": true,
+   "text": "Bonfire Studios encerrou suas atividades, após o lançamento de seu jogo não ter sido bem-sucedido. nWay, desenvolvedor de Power Rangers: Battle for the Grid, anunciou o fechamento completo da empresa em dezembro.",
+   "cited": [
+    "ea34c4e58cf8ce03",
+    "7762455e47c29b53",
+    "1651d22764f826e4"
+   ],
+   "evidence": "Blizzard vet Rob Pardo's studio announces shutdown eleven days after game launch (Game Developer, 08/12/2026). Bonfire Studios has shut down after its debut game failed to make a splash, ending a 10-year run that started when Pardo left Blizzard to found the company. | Power Rangers: Battle for the Grid developer nWay is shutting down (Game Developer, 14/12/2026). Shortly after announcing it is delisting its two Power Rangers titles, nWay has revealed that it is closing down completely. | Power Rangers: Battle for the Grid and ChronoBlade studio nWay announces closure (GamesIndustry.biz, 15/12/2026). Power Rangers: Battle for the Grid and ChronoBlade developer nWay is closing after 15 years.",
+   "found": [
+    "ea34c4e58cf8ce03",
+    "64544caff839e9c5",
+    "34e4c0b4c6554b22",
+    "7762455e47c29b53",
+    "5ab7023f7cdf9405",
+    "1651d22764f826e4",
+    "3e86a21cf5b9886d",
+    "f740c25cc9011873",
+    "dec050ca49555d34"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: estúdio fechou",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Quais estúdios de games fecharam as portas em dezembro?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "estúdios de games que fecharam em dezembro",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Bonfire Studios encerrou suas atividades em dezembro, após o lançamento de seu jogo não ter sido bem-sucedido.",
+     "tipo": "distorcao",
+     "problema": "mês de encerramento não confirmado na fonte",
+     "depois": "Bonfire Studios encerrou suas atividades, após o lançamento de seu jogo não ter sido bem-sucedido."
+    }
+   ],
+   "usage": {
+    "tokens": 3199,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1751,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p11": {
+   "answered": false,
+   "text": "",
+   "cited": [],
+   "evidence": "",
+   "found": [
+    "f0db4c682f9450bc",
+    "e7f08e2d3dd75b3b",
+    "440a842841473bb9",
+    "5b5178bbfbbd8303",
+    "8c048cb3162f8773",
+    "88bcb6a9bd5f8661",
+    "22902fb0d2c6bd95",
+    "3b44e28a4966b89a",
+    "d90fcce3a810b011",
+    "767ed19fa0939a51",
+    "870792ba92d45185"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: vírus",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Existe alerta sobre vírus que atinge assistentes de programação?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "alerta vírus que atinge assistentes de programação",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "alerta vírus assistentes de programação",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 5494,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
+   }
+  },
+  "p12": {
+   "answered": true,
+   "text": "Em coletiva de imprensa no Catar, o presidente da França, Emmanuel Macron, chamou a carne brasileira de “dopada”. Macron comemorou o bloqueio da União Europeia ao produto. Uma auditoria da própria União Europeia contradiz a declaração de Macron, contestando a acusação de “carne dopada”.",
+   "cited": [
+    "0d17e68c8c56fb57",
+    "4ede15efb3ce4cbd",
+    "ab1c773cbfde0803"
+   ],
+   "evidence": "Brasil rebate Macron após fala sobre carne 'dopada' e acusa França de protecionismo (G1 Agro, 26/11/2026). Presidente da França, Emmanuel Macron, em coletiva de imprensa no Catar em 21 de outubro de 2026. REUTERS/Benoit Tessier/Pool O governo brasileiro criticou, nesta quinta-feira (26), as declarações do presidente da França, Emmanuel Macron, que chamou a carne brasileira de “dopada” e comemorou as [texto cortado aqui] | Macron diz que carne brasileira é 'dopada' e comemora bloqueio da UE ao produto (G1 Agro, 26/11/2026). Imagem do presidente da França, Emmanuel Macron, durante uma reunião com representantes do setor agrícola francês no Palácio do Eliseu, em 25 de novembro d e2026. | Carne brasileira 'dopada'? Auditoria da própria União Europeia contraria declaração de Macron (G1 Agro, 27/11/2026). Imagem do presidente da França, Emmanuel Macron, durante uma reunião com representantes do setor agrícola francês no Palácio do Eliseu, em 25 de novembro d e2026.",
+   "found": [
+    "0d17e68c8c56fb57",
+    "7d141da7266ba137",
+    "4ede15efb3ce4cbd",
+    "0b4b88fd610f810e",
+    "ab1c773cbfde0803",
+    "2d8487b3bb1ade76",
+    "88803389c5676c73",
+    "7110e1b426c81705"
+   ],
+   "searches": [
+    {
+     "consulta": "Por que o presidente da França criticou a carne brasileira?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "presidente da França critica carne brasileira",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3143,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1877,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p13": {
+   "answered": true,
+   "text": "A União Europeia adiou a decisão sobre a compra de frango do Brasil para os dias 7 e 8 de dezembro. Os países da UE não chegaram a um acordo sobre a reinclusão do Brasil na lista de países autorizados a exportar carne de aves, e o tema será levado a um comitê em 2027. As exportações de frango à UE devem ser retomadas em dezembro, após esclarecimentos sobre o uso de substâncias antimicrobianas proibidas pelo bloco.",
+   "cited": [
+    "4c3f005ded97a43e",
+    "4b2318918849c445",
+    "294d1826f3f491c6"
+   ],
+   "evidence": "UE adia reunião que poderia liberar exportações de frango e mel do Brasil (G1 Agro, 17/11/2026). União Europeia adia decisão sobre a compra de frango e mel do Brasil A União Europeia adiou para os dias 7 e 8 de dezembro a discussão sobre o retorno do Brasil à lista de países autorizados a exportar carne de frango e mel para o bloco. | UE não chega a acordo sobre retomada das exportações de frango do Brasil; tema vai a comitê em 2027 (G1 Agro, 09/12/2026). UE não chega a acordo sobre retomada das exportações de frango do Brasil; tema vai a comitê em 2027 Os países da União Europeia não chegaram a um acordo sobre a proposta da Comissão Europeia de reincluir o Brasil na lista de países autorizados a exportar carne de aves e mel para o bloco. | Após suspensão, JBS espera retomada das exportações de frango à UE em dezembro (G1 Agro, 25/11/2026). Imagem de frango. Claudio Schwarz/Unplash As vendas de carne de frango do Brasil para a União Europeia (UE) devem ser retomadas em dezembro, após esclarecimentos sobre o uso de substâncias antimicrobianas proibidas pelo bloco na produção animal.",
+   "found": [
+    "4c3f005ded97a43e",
+    "4f8153a839f21290",
+    "4b2318918849c445",
+    "dfed90ae1a2b3950",
+    "294d1826f3f491c6",
+    "7110e1b426c81705",
+    "3040dc37cac1ce0f",
+    "3957b31b51bfd5d5"
+   ],
+   "searches": [
+    {
+     "consulta": "A Europa vai voltar a comprar frango do Brasil?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Europa volta a comprar frango do Brasil",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "A JBS espera que as exportações de frango à UE sejam retomadas em dezembro, após esclarecimentos sobre o uso de substâncias antimicrobianas proibidas pelo bloco.",
+     "tipo": "invencao",
+     "problema": "inclui informação sobre JBS que não está na fonte",
+     "depois": "As exportações de frango à UE devem ser retomadas em dezembro, após esclarecimentos sobre o uso de substâncias antimicrobianas proibidas pelo bloco."
+    }
+   ],
+   "usage": {
+    "tokens": 3374,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2094,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que as exportações devem ser retomadas em dezembro, mas o texto de 09/12/2026 indica que a UE não chegou a um acordo e o tema foi adiado para um comitê em 2027, contradizendo a previsão de retomada imediata."
+   }
+  }
+ },
+ "started": "2026-12-25"
+}
