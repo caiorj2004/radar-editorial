@@ -19,7 +19,7 @@ from . import bedrock, busca, coleta, cotacoes, dicionario, juiz, llm, taxonomia
 
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
 MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
-PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v5"
+PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v6"
 # O revisor é maior que o redator e não é o juiz da avaliação (Qwen), para a medida não ser feita por quem corrigiu.
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
 ESFORCO_REVISOR = "low"  # com "medium", a Groq recusou o JSON do revisor (teste de 21/12)
@@ -335,23 +335,65 @@ def _contem(termos: set[str], termo: str) -> bool:
     return termo in termos or (len(termo) >= 7 and any(t.startswith(raiz) for t in termos))
 
 
-def sem_noticia(pergunta: str, indice, noticias: list[dict], verbetes: list[dict]) -> list[str]:
-    """Palavras raras da pergunta (nomes, apelidos) que nenhuma notícia recebida menciona.
-
-    Rara = aparece em no máximo 2 notícias de toda a base. O redator decide se é o assunto pedido;
-    se for, avisa que não encontrou notícia sobre ele antes de trazer notícias parecidas."""
+def _raras(pergunta: str, indice, noticias: list[dict], verbetes: list[dict], ate: int,
+           com_dicionario: bool = False) -> list[tuple[str, int]]:
+    """(palavra, em quantas notícias da base aparece) das palavras raras da pergunta que nenhuma notícia recebida contém."""
     em_quantas = getattr(indice, "em_quantas", None)
     if em_quantas is None:
         return []
-    do_dicionario = {t for v in verbetes for termo in v["termos"] for t in busca.termos(termo.rstrip("*"))}
+    do_dicionario = set() if com_dicionario else {t for v in verbetes for termo in v["termos"] for t in busca.termos(termo.rstrip("*"))}
     recebidas = {t for n in noticias for t in busca.termos(texto_da_fonte(n))}
     saida = []
     for palavra in re.findall(r"[\w\-.]+", pergunta):
         ts = busca.termos(palavra)
         if (len(palavra) >= 4 and ts and not any(c.isdigit() for c in palavra) and not set(ts) & (GENERICAS | do_dicionario)
-                and all(em_quantas.get(t, 0) <= 2 and not _contem(recebidas, t) for t in ts) and palavra not in saida):
-            saida.append(palavra)
+                and all(em_quantas.get(t, 0) <= ate and not _contem(recebidas, t) for t in ts)
+                and palavra not in [p for p, _ in saida]):
+            saida.append((palavra, max(em_quantas.get(t, 0) for t in ts)))
     return saida
+
+
+def sem_noticia(pergunta: str, indice, noticias: list[dict], verbetes: list[dict]) -> list[str]:
+    """Palavras da pergunta (nomes, apelidos) que nenhuma notícia da base menciona.
+
+    O redator decide se é o assunto pedido; se for, avisa que não encontrou notícia sobre ele."""
+    return [p for p, n in _raras(pergunta, indice, noticias, verbetes, 2) if n == 0]
+
+
+def buscar_raras(pergunta: str, indice, noticias: list[dict], verbetes: list[dict], hoje: datetime) -> list[dict]:
+    """Nome pouco citado que existe na base, mas não veio nas buscas: busca por ele também, sem filtros.
+
+    Em 25/12, as buscas da pergunta sobre o Skydive da OpenAI filtraram os últimos 7 dias e as notícias dele, mais
+    antigas, ficaram de fora; o agente disse que não havia notícia. Vale também para termos do dicionário."""
+    do_dicionario = {t for v in verbetes for termo in v["termos"] for t in busca.termos(termo.rstrip("*"))}
+    for palavra, n in _raras(pergunta, indice, noticias, verbetes, 5, com_dicionario=True):
+        # Só nomes: com maiúscula fora do começo da frase, ou do dicionário. "curiosidade" é rara na base, mas não é assunto.
+        nome = palavra[:1].isupper() and not re.search(rf"(^|[.?!]\s+){re.escape(palavra)}\b", pergunta)
+        if n and (nome or set(busca.termos(palavra)) & do_dicionario):
+            noticias = intercalar([consultar(indice, sem_filtros(palavra), hoje)], noticias)
+    return noticias
+
+
+def sem_falsa_ausencia(frases: list[dict], descartadas: int, existem: list[str]) -> tuple[list[dict], int]:
+    """Tira "não há notícia sobre X" quando X é um nome da pergunta que existe no histórico."""
+    saida = []
+    for f in frases:
+        if (not f["fontes"] and re.search(r"\bnão\b.*\bnotícia", f["texto"], re.IGNORECASE)
+                and any(re.search(rf"\b{re.escape(p)}\b", f["texto"], re.IGNORECASE) for p in existem)):
+            descartadas += 1
+            continue
+        saida.append(f)
+    return saida, descartadas
+
+
+# Palavras que só aparecem em texto em inglês: muitas delas numa resposta indicam que o redator trocou de língua.
+INGLES = re.compile(r"\b(the|and|with|which|that|was|were|has|have|its|their|from|by|after|over)\b", re.IGNORECASE)
+
+
+def em_ingles(frases: list[dict]) -> bool:
+    texto = " ".join(f["texto"] for f in frases)
+    palavras = len(texto.split())
+    return palavras >= 8 and len(INGLES.findall(texto)) / palavras > 0.08
 
 
 def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, espera: int = 15, modelos=None, revisores=None,
@@ -368,7 +410,7 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
     listas = []
     if buscas or not valores:
         buscas, listas = planejar(pergunta, buscas, verbetes, indice, hoje)
-    noticias = intercalar(listas, valores)
+    noticias = buscar_raras(pergunta, indice, intercalar(listas, valores), verbetes, hoje)
     resposta = {"respondeu": False, "frases": [], "outra_busca": ""}
     for rodada in range(2):
         if noticias:
@@ -376,8 +418,11 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
             material = {"pergunta": pergunta, **({"termos": termos} if termos else {}),
                         **({"sem_noticia": faltam} if faltam else {}),
                         "noticias": [{"n": i, "texto": texto_da_fonte(n)} for i, n in enumerate(noticias, 1)]}
-            resposta = _pedir(_prompt(PROMPT_RESPOSTA, hoje), json.dumps(material, ensure_ascii=False), "resposta",
-                              ESQUEMA_RESPOSTA, chave, espera, uso, modelos)
+            conteudo = json.dumps(material, ensure_ascii=False)
+            resposta = _pedir(_prompt(PROMPT_RESPOSTA, hoje), conteudo, "resposta", ESQUEMA_RESPOSTA, chave, espera, uso, modelos)
+            if em_ingles(resposta["frases"]):  # aconteceu em 25/12: notícias em inglês puxaram a resposta para o inglês
+                resposta = _pedir(_prompt(PROMPT_RESPOSTA, hoje), conteudo + "\n\nResponda em português do Brasil, traduzindo o que vier em inglês.",
+                                  "resposta", ESQUEMA_RESPOSTA, chave, espera, uso, modelos)
         outra = resposta["outra_busca"].strip()
         if resposta["respondeu"] or rodada or not outra:
             break
@@ -387,6 +432,8 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
             break
         buscas, noticias = buscas + [nova], mais
     frases, descartadas = conferir(resposta["frases"], noticias)
+    existem = [p for p, n in _raras(pergunta, indice, [], verbetes, 5, com_dicionario=True) if n]
+    frases, descartadas = sem_falsa_ausencia(frases, descartadas, existem)
     mudancas, revisado = [], True
     if resposta["respondeu"]:
         frases, mudancas, revisado = revisar(frases, noticias, chave, hoje, espera, uso, revisores or REVISORES, segundo or SEGUNDO_REVISOR)
