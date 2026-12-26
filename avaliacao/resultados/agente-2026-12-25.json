@@ -1850,6 +1850,1001 @@
     "type": "distorcao",
     "problem": "O resumo afirma que as exportações devem ser retomadas em dezembro, mas o texto de 09/12/2026 indica que a UE não chegou a um acordo e o tema foi adiado para um comitê em 2027, contradizendo a previsão de retomada imediata."
    }
+  },
+  "p14": {
+   "answered": true,
+   "text": "O Índice Nacional de Preços ao Consumidor Amplo (IPCA) de novembro foi de 0,36%.",
+   "cited": [
+    "a8569f7ad76a4e2d",
+    "dd02363d2a88238b",
+    "42bc90f24d802dcd"
+   ],
+   "evidence": "Com alta em Alimentação e bebidas, inflação acelera para 0,36% em novembro (IBGE Notícias, 11/12/2026). Tomate (43,36%) registra maior impacto individual no IPCA de novembro (0,16 p.p.) e acumula alta de 172,04% em 2026 - Foto: Winfredor/Wikimedia commons O Índice de Preços ao Consumido Amplo (IPCA) acelerou de 0,14% em outubro para 0,36% em novembro, um [texto cortado aqui] | IPCA fica em 0,36% em novembro (IBGE Notícias, 11/12/2026). Período Taxa (%) Novembro de 2026 0,36 Outubro de 2026 0,14 Novembro de 2025 0,18 Acumulado no ano 4,47 Acumulado em 12 meses 4,82 O Índice Nacional de Preços ao Consumidor Amplo (IPCA) de novembro foi de 0,36%, 0,22 ponto percentual (p.p.) acima da [texto cortado aqui] | Tomate, cebola e carnes puxam maior alta no preço dos alimentos desde 2022; veja o que subiu e caiu (G1 Agro, 11/12/2026). Carne, cebola e tomate subiram de preço em novembro Arte/g1 O Índice Nacional de Preços ao Consumidor Amplo (IPCA), considerado a inflação oficial do país, subiu 0,36% em novembro, segundo dados divulgados nesta sexta-feira (11) pelo Instituto Brasileiro de Geografia e Estatística (IBGE).",
+   "found": [
+    "92ea319843d1f33f",
+    "a8569f7ad76a4e2d",
+    "dd02363d2a88238b",
+    "42bc90f24d802dcd",
+    "fc93f32b6f301a27",
+    "57a5b251a1b66948",
+    "1fd7574ba500a30c",
+    "567d177127e7dbdc",
+    "e4f21d288c72f1fc"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: inflação",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Quanto foi a inflação de novembro?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "inflation November",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3418,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1534,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p15": {
+   "answered": true,
+   "text": "O setor de serviços recuou 0,3% em outubro.",
+   "cited": [
+    "6ea9bdd9f903fa70",
+    "d919a57f7c93f46e"
+   ],
+   "evidence": "Serviços recuam 0,3% em outubro, puxados pelo setor de Informação e Comunicação (IBGE Notícias, 10/12/2026). Serviços de Informação e comunicação recuaram 1,2% em outubro. Foto: Joédson Alves/ Agência Brasil Em outubro de 2026, o volume das atividades de serviços no país recuou 0,3% frente a setembro, na série com ajuste sazonal. | Volume dos Serviços varia -0,3% em outubro (IBGE Notícias, 10/12/2026). Período Variação (%) Volume Receita Nominal Outubro 26 / Setembro 26* -0,3 -0,2 Outubro 26 / Outubro 25 -1,3 4,9 Acumulada Janeiro-Outubro 1,2 7,0 Acumulada em 12 Meses 1,5 7,1 * série com ajuste sazonal Em outubro de 2026, o volume de serviços no Brasil [texto cortado aqui]",
+   "found": [
+    "6ea9bdd9f903fa70",
+    "d919a57f7c93f46e",
+    "7ad585b959c247aa",
+    "0de353e3ae00de26",
+    "42bc90f24d802dcd",
+    "567d177127e7dbdc",
+    "51dfc546f43556e5",
+    "c560184efce23f2f",
+    "5edbb99a3654f4d1",
+    "1fd7574ba500a30c"
+   ],
+   "searches": [
+    {
+     "consulta": "O setor de serviços cresceu ou caiu em outubro?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "setor de serviços crescimento ou queda em outubro",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3490,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1429,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p16": {
+   "answered": true,
+   "text": "A colheita de grãos do ano que vem deverá ser menor.",
+   "cited": [
+    "b2467f70c3343d60",
+    "8fb257f963e5206f",
+    "852ebf881c52ecfd"
+   ],
+   "evidence": "Segundo prognóstico indica queda de 2% na safra de 2027, totalizando 348, 9 milhões de toneladas (IBGE Notícias, 15/12/2026). Nova estimativa representa avanço de 0,6% ante o primeiro prognóstico - Foto: Roberto Kazuhiko/Embrapa A safra nacional de grãos (cereais, leguminosas e oleaginosas) para 2027 deve somar 348,9 milhões de toneladas. | IBGE prevê safra de 348,9 milhões de toneladas para 2027, queda de 2,0% frente a 2026 (IBGE Notícias, 15/12/2026). O segundo prognóstico da produção nacional de grãos (cereais, leguminosas e oleaginosas) para 2027 realizado pelo IBGE indica uma safra de 348,9 milhões de toneladas, declínio de 2,0% em relação a 2026 (ou 7,0 milhões de toneladas a menos). | Após safra recorde, produção de grãos deve cair no Brasil em 2027 (G1 Agro, 15/12/2026). Arroz, trigo e milho Reprodução A produção brasileira de grãos deve cair 2% em 2027, após alcançar um recorde histórico em 2026. É o que aponta o segundo prognóstico do Instituto Brasileiro de Geografia e Estatística (IBGE), divulgado nesta terça-feira (15). ➡️ A estimativa é que o país produza [texto cortado aqui]",
+   "found": [
+    "b2467f70c3343d60",
+    "8fb257f963e5206f",
+    "852ebf881c52ecfd",
+    "5e84c65b37be8446",
+    "b3a5d06b7f88ff5e",
+    "c6829900c8bdaf8d",
+    "7058d3dc1e026f06",
+    "80d0f3a9beb8b929"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: safra",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "A colheita de grãos do ano que vem vai ser maior ou menor?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "safra de grãos 2027",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "A colheita de grãos do ano que vem vai ser menor.",
+     "tipo": "certeza",
+     "problema": "Predição apresentada como fato",
+     "depois": "A colheita de grãos do ano que vem deverá ser menor."
+    }
+   ],
+   "usage": {
+    "tokens": 3329,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1706,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p17": {
+   "answered": true,
+   "text": "Nova espécie de perereca foi descoberta em Minas Gerais.",
+   "cited": [
+    "51c3be442fcbfee0"
+   ],
+   "evidence": "Nova espécie de perereca é descoberta em Minas Gerais após cientista ouvir canto incomum (G1 Agro, 22/11/2026). Nova espécie de perereca é identificada em MG Em uma área preservada de Mata Atlântica, em Cataguases, na Zona da Mata mineira, o biólogo Clodoaldo Lopes ouviu uma perereca que não soava como as outras.",
+   "found": [
+    "51c3be442fcbfee0",
+    "8101ebb1a9fb186a",
+    "14e048d025bdd881",
+    "19d6aedc89a38d1c",
+    "b3a5d06b7f88ff5e",
+    "b969574f75f93e8d",
+    "9470733944e65d6e",
+    "9b404eea7d43a703",
+    "6b3d91a76b7cd918"
+   ],
+   "searches": [
+    {
+     "consulta": "Descobriram algum sapo novo em Minas?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "sapo novo descoberto em Minas",
+     "secao": "geral",
+     "local": "MG",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3344,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1252,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p18": {
+   "answered": true,
+   "text": "Morreu uma pessoa em Santarém, no oeste do Pará, vítima de intoxicação causada pelas queimadas.",
+   "cited": [
+    "3c78b07402ecc455"
+   ],
+   "evidence": "Santarém tem segunda morte por intoxicação causada por queimadas (Agência Brasil, 12/12/2026). Mais uma pessoa morreu na cidade de Santarém, no oeste do Pará, vítima de intoxicação causada pelas queimadas que atingem a região, conforme divulgou a prefeitura local neste sábado (12). Não há informações sobre a identidade da vítima. Uma pessoa está internada.",
+   "found": [
+    "3c78b07402ecc455",
+    "2089d37442382735",
+    "f23074d8176307c9",
+    "03197f5936a7dc51",
+    "7990d3c22adb1428",
+    "f06fab9a01eb38a6",
+    "5632e93a6b9215de",
+    "3fa5d01dd74710e1"
+   ],
+   "searches": [
+    {
+     "consulta": "Morreu alguém por causa da fumaça das queimadas no Pará?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "morte causada por fumaça de queimadas no Pará",
+     "secao": "geral",
+     "local": "PA",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3195,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1259,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p19": {
+   "answered": true,
+   "text": "A Anvisa ordenou o recolhimento voluntário de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias.",
+   "cited": [
+    "3cb5afe978092bea"
+   ],
+   "evidence": "Anvisa suspende suplementos e proíbe venda de coxinha contaminada (Agência Brasil, 11/12/2026). A Agência Nacional de Vigilância Sanitária (Anvisa) ordenou, nesta sexta-feira (11), o recolhimento de todos os suplementos alimentares da marca Tomix. Na mesma decisão, a agência informou o recolhimento voluntário de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias.",
+   "found": [
+    "b82527b128c08805",
+    "8c048cb3162f8773",
+    "3cb5afe978092bea",
+    "89054bffeab2bc24",
+    "ef334427be848e49",
+    "870792ba92d45185",
+    "c6829900c8bdaf8d"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: anvisa",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "comida retirada de venda pela vigilância sanitária",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3114,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1237,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "distorcao",
+    "problem": "O resumo afirma que a Anvisa ordenou o recolhimento voluntário, enquanto o texto diz que a agência informou o recolhimento voluntário (distinção entre ordem e informação de ato voluntário da empresa)."
+   }
+  },
+  "p20": {
+   "answered": true,
+   "text": "O cacique Raoni Metuktire morreu em Mato Grosso na segunda-feira (14). Leonardo DiCaprio lamentou a morte do cacique Raoni, descrevendo-o como um dos mais corajosos defensores da vida na Terra.",
+   "cited": [
+    "3dc3633282dc5081",
+    "c59463b470ba3a93",
+    "3014934c8be896b0",
+    "9d106646e6412547"
+   ],
+   "evidence": "De Sting a 'Avatar': relembre como o cacique Raoni marcou a cultura pop (G1 Cultura, 15/12/2026). Cacique Raoni, uma das maiores lideranças indígenas do mundo, morre em Mato Grosso O cacique Raoni Metuktire, que morreu nesta segunda-feira (14), ultrapassou as fronteiras da liderança indígena e do ativismo ambiental, sendo motivo de referência também na cultura pop. | Aldeias do Xingu preparam cerimônias para se despedir do cacique Raoni (Agência Brasil, 15/12/2026). Comunidades indígenas da Bacia do Rio Xingu estão mobilizadas para as últimas homenagens ao cacique Raoni Metuktire, que morreu na segunda-feira (14) , com idade estimada de 94 anos. | Cacique Raoni é enterrado em aldeia depois de dois dias de cerimônias (Agência Brasil, 16/12/2026). O corpo do cacique Raoni Metuktire foi enterrado nesta quarta-feira (16) na aldeia Piaraçú, na Terra Indígena Capoto/Jarinã, no estado de Mato Grosso. | Leonardo DiCaprio lamenta morte do Cacique Raoni: 'mundo perdeu um de seus mais corajosos defensores da vida na Terra' (G1 Cultura, 14/12/2026). Leonardo DiCaprio visita Cacique Raoni no Alto Xingu Reprodução O ator Leonardo DiCaprio lamentou, nesta segunda-feira (14), a morte do cacique Raoni Metuktire, uma das principais lideranças indígenas do Brasil, aos 94 anos.",
+   "found": [
+    "3dc3633282dc5081",
+    "2d53aed7c81328b1",
+    "c59463b470ba3a93",
+    "9d106646e6412547",
+    "3014934c8be896b0",
+    "56eeaff0347e2b02",
+    "6b3d91a76b7cd918",
+    "5b1f8affd4ee7646"
+   ],
+   "searches": [
+    {
+     "consulta": "Que líder indígena morreu e recebeu homenagem de artistas?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "líder indígena morreu recebeu homenagem de artistas",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3154,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1789,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p21": {
+   "answered": true,
+   "text": "Quem trabalhava antes passa a ter dois dias de descanso remunerado por semana. A jornada máxima semanal será reduzida de 44 para 42 horas. A nova escala 5x2 entra em vigor nesta quarta-feira (16).",
+   "cited": [
+    "216f1d6314753180",
+    "98d9b79f058084e2",
+    "5513f690f05c2c2a"
+   ],
+   "evidence": "Escala 5x2: veja o que muda a partir desta quarta-feira (Agência Brasil, 16/12/2026). A escala 5x2 começa a valer no Brasil nesta quarta-feira (16). Com a mudança, os trabalhadores passam a ter direito a dois dias de descanso remunerado por semana, e a jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. | STF conclui julgamento sobre escala 5x2 com flexibilização de regra (Agência Brasil, 16/12/2026). O plenário do Supremo Tribunal Federal (STF) decidiu, por 8 votos a 2, manter a entrada em vigor nesta quarta-feira (16) da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40h. | Maioria do STF mantém para amanhã início da escala 5x2 (Agência Brasil, 15/12/2026). A maioria do plenário do Supremo Tribunal Federal (STF) votou por manter a entrada em vigor na quarta-feira (16) da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana.",
+   "found": [
+    "216f1d6314753180",
+    "98d9b79f058084e2",
+    "5513f690f05c2c2a",
+    "5f3f64e0f6b99507",
+    "a68280ebf63e7709",
+    "153ba98132161e2f",
+    "8ef51294351c4c45",
+    "94bb82f786c0eea9"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: 6x1",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "O que muda para quem trabalhava seis dias por semana?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "mudança jornada de seis para cinco dias de trabalho",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Quem trabalhava seis dias por semana passa a ter dois dias de descanso remunerado por semana.",
+     "tipo": "invencao",
+     "problema": "adiciona detalhe de 'seis dias' que não consta nas fontes",
+     "depois": "Quem trabalhava antes passa a ter dois dias de descanso remunerado por semana."
+    }
+   ],
+   "usage": {
+    "tokens": 3170,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 2467,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p22": {
+   "answered": true,
+   "text": "O presidente do Supremo Tribunal Federal, Edson Fachin, passou a noite em um hospital particular de Brasília após ter sido internado na tarde de terça-feira (15) com um quadro de dor abdominal. Ele recebeu alta e presidiu sessão do STF no dia seguinte.",
+   "cited": [
+    "057c553eb0b5c52a"
+   ],
+   "evidence": "Fachin recebe alta após noite em hospital e preside sessão do STF (Agência Brasil, 16/12/2026). O presidente do Supremo Tribunal Federal (STF), Edson Fachin, passou a noite em um hospital particular de Brasília, após ter sido internado na tarde de terça-feira (15) com um quadro de dor abdominal.",
+   "found": [
+    "a30d875d45bbf31d",
+    "b894ae69d06e9cfc",
+    "9ccbb09fc4f9934e",
+    "057c553eb0b5c52a"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: supremo",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "saúde do presidente do Supremo Tribunal Federal",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 2799,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1525,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p23": {
+   "answered": true,
+   "text": "Naná Silva venceu o duelo contra Venus Williams no jogo de exibição em São Paulo. Carlos Alcaraz venceu Guto Miguel no jogo de exibição.",
+   "cited": [
+    "3daeec2478dfae87",
+    "a0bb480824b95588"
+   ],
+   "evidence": "Naná Silva vence duelo contra lenda Venus Williams em jogo de exibição (Agência Brasil, 12/12/2026). A jovem tenista brasileira Naná Silva, 16 anos, venceu o duelo realizado no final da tarde deste sábado (12) contra a lenda mundial Venus Williams, 46 anos, pelo Super Match 2026. O jogo de exibição ocoreu no Nubank Parque, em São Paulo. | Em partida descontraída, Alcaraz vence Guto Miguel pelo Super Match (Agência Brasil, 13/12/2026). O tenista espanhol Carlos Alcaraz, atual terceiro colocado no ranking da Associação dos Tenistas Profissionais (ATP), venceu o jogo realizado na noite deste sábado (12) contra o tenista brasileiro Guto Miguel.",
+   "found": [
+    "3daeec2478dfae87",
+    "a0bb480824b95588",
+    "48982bc97891d21e",
+    "01711490f473ecb6",
+    "ac175c7f87bc4b4d",
+    "c63f241856b8b7e8",
+    "4d87b9f0cb5234a0",
+    "89dd03487056234c"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem venceu os jogos de exibição de tênis em São Paulo?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "vencedor jogos de exibição de tênis em São Paulo",
+     "secao": "geral",
+     "local": "SP",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Carlos Alcaraz venceu Guto Miguel no jogo de exibição em São Paulo.",
+     "tipo": "invencao",
+     "problema": "acréscimo de local não citado na fonte",
+     "depois": "Carlos Alcaraz venceu Guto Miguel no jogo de exibição."
+    }
+   ],
+   "usage": {
+    "tokens": 3158,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1765,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p24": {
+   "answered": true,
+   "text": "A banda Titãs vai voltar com a formação clássica em 2027, mas sem Arnaldo Antunes.",
+   "cited": [
+    "c3724df1bb8c2683"
+   ],
+   "evidence": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, mas sem Arnaldo Antunes, para festejar os 30 anos do álbum 'Acústico MTV' (G1 Cultura, 14/12/2026). Charles Gavin (à esquerda), Paulo Miklos, Branco Mello, Nando Reis, Tony Bellotto e Sérgio Britto saem em turnê pelo Brasil de agosto a dezembro de 2027 Pedro Dimitrow / Divulgação ♫ ANÁLISE ♬ Tendência que ainda não deu sinais de desgaste na indústria brasileira do entretenimento musical, as [texto cortado aqui]",
+   "found": [
+    "c83f060a86fa4bbf",
+    "30c7f644ea3a9d75",
+    "c3724df1bb8c2683",
+    "a6100438b3c49ea8",
+    "fc2ec187a0dffba6",
+    "0dfdbc9c370e7a0f",
+    "e151d6c6e92123a5",
+    "19abc8a4b15e44b0",
+    "153ba98132161e2f",
+    "7762455e47c29b53"
+   ],
+   "searches": [
+    {
+     "consulta": "Que banda de rock vai voltar com os integrantes antigos?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "banda de rock volta com integrantes antigos",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3385,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1364,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p25": {
+   "answered": true,
+   "text": "Ainda haverá venda geral de ingressos para o The Town 2027.",
+   "cited": [
+    "ac175c7f87bc4b4d"
+   ],
+   "evidence": "The Town Card esgota em 87 minutos; festival ainda terá venda geral de ingressos (G1 Cultura, 15/12/2026). Slipknot e Marilyn Manson estão entre as atrações do The Town 2027 Flávio Moraes/G1 e AP As vendas do The Town Card abriram nesta terça-feira (15) e os ingressos esgotaram em 87 minutos, tempo mais curto na história do festival paulista.",
+   "found": [
+    "ac175c7f87bc4b4d",
+    "e614739d6b6fe0d0",
+    "e6fdcdd9e1392606",
+    "44f41f3d6e348e17",
+    "8792daf308cab1f6",
+    "428e48b3baf1f8d7",
+    "42b63eea44e0026c",
+    "61d6bdf8d7ac2d75",
+    "70a7cf449e73210c",
+    "88948abd0f2a7974",
+    "23793cbb2274b2a3",
+    "057c553eb0b5c52a"
+   ],
+   "searches": [
+    {
+     "consulta": "Ainda dá para comprar ingresso do The Town?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "ingresso The Town",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Ainda há venda geral de ingressos para o The Town 2027.",
+     "tipo": "distorcao",
+     "problema": "Tempo verbal e certeza incompatíveis com a fonte",
+     "depois": "Ainda haverá venda geral de ingressos para o The Town 2027."
+    }
+   ],
+   "usage": {
+    "tokens": 3418,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1658,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p26": {
+   "answered": true,
+   "text": "Terremoto de magnitude 5,8 ocorreu no noroeste da China, matando pelo menos 61 pessoas e danificando milhares de casas.",
+   "cited": [
+    "e349e98887b450d2"
+   ],
+   "evidence": "Terremoto na China mata pelo menos 61 pessoas e danifica casas (Agência Brasil, 14/12/2026). Um terremoto de magnitude 5,8 matou pelo menos 61 pessoas, feriu mais de 100 e danificou milhares de casas no noroeste da China nesta segunda-feira (14), informou a mídia estatal.",
+   "found": [
+    "e349e98887b450d2",
+    "f7a2398e02974ce9",
+    "0b4b88fd610f810e",
+    "dfed90ae1a2b3950",
+    "08a1fd9670f7819a",
+    "88803389c5676c73",
+    "3014934c8be896b0",
+    "2d53aed7c81328b1"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: terremoto",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Teve tremor de terra em algum país da Ásia?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "tremor de terra em país da Ásia",
+     "secao": "geral",
+     "local": "Internacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3272,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1233,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p27": {
+   "answered": true,
+   "text": "O Inep reaplicará o Enem a partir de hoje para quem perdeu provas regulares. Os candidatos que têm direito à reaplicação já podem consultar o local onde farão as provas nesta terça (15) e quarta-feira (16).",
+   "cited": [
+    "98bbab70c828936e",
+    "a08cd4d6db478ea5"
+   ],
+   "evidence": "Inep reaplica Enem a partir de hoje para quem perdeu provas regulares (Agência Brasil, 15/12/2026). O Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep) reaplica nesta terça (15) e quarta-feira (16) o Exame Nacional do Ensino Médio (Enem) 2026 para os inscritos que perderam um ou dois dias de provas da aplicação regular, realizada nos dias 8 e 15 de novembro. | Enem 2026: saiba como consultar local de reaplicação de provas (Agência Brasil, 14/12/2026). Os candidatos que têm direito à reaplicação do Exame Nacional do Ensino Médio (Enem) 2026 já podem consultar o local onde farão as provas nesta terça (15) e quarta-feira (16).",
+   "found": [
+    "98bbab70c828936e",
+    "767ed19fa0939a51",
+    "a08cd4d6db478ea5",
+    "70ade03f6c0c6843",
+    "440a842841473bb9",
+    "db9ccf37629c5cf6",
+    "658ca7ca4c902380"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: enem",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "prova do ensino médio e nova oportunidade",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3050,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1582,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p28": {
+   "answered": true,
+   "text": "O Nubank vai fornecer um servidor MCP para agentes de IA.",
+   "cited": [
+    "f183299ef0ad1356"
+   ],
+   "evidence": "Brazil's Nubank will provide an MCP server for AI agents (Hacker News, 14/12/2026).",
+   "found": [
+    "f183299ef0ad1356",
+    "43570925be6807be",
+    "d34f66cc3ce366de",
+    "547f4d8067aab8fc",
+    "5b1f8affd4ee7646",
+    "8ef51294351c4c45",
+    "10bee80ea76ded73",
+    "4a720223af941933",
+    "8056f4ac080c95ce"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: ia, agente de ia",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Que banco brasileiro vai se conectar com agentes de IA?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "banco brasileiro se conectar com agentes de IA",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3249,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1184,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p29": {
+   "answered": true,
+   "text": "Há modelos de voz de código aberto com tamanhos pequenos, como os três modelos de Text-to-Speech de 12 MB a 22 MB que foram open-sourced.",
+   "cited": [
+    "febeca9a800da64c"
+   ],
+   "evidence": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB (Hugging Face Blog, 14/12/2026).",
+   "found": [
+    "5ee16d538a2f2653",
+    "e7dc04f148e95067",
+    "febeca9a800da64c",
+    "3b44e28a4966b89a",
+    "d78be76ca303dc58",
+    "90dc057e9f257052",
+    "2dc7dc3aad282490",
+    "9d817fa550b99e61",
+    "e151d6c6e92123a5"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: open source",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Há modelos de voz pequenos e de código aberto?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "modelos de voz pequenos e de código aberto",
+     "secao": "geral",
+     "local": "",
+     "dias": 7,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 2935,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1297,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p30": {
+   "answered": true,
+   "text": "Use o LLM Memory Calculator para estimar a memória necessária para rodar um modelo de linguagem.",
+   "cited": [
+    "87733cd60523cd8d"
+   ],
+   "evidence": "LLM Memory Calculator (Hacker News, 14/12/2026).",
+   "found": [
+    "eba462613dbaa32d",
+    "e7dc04f148e95067",
+    "87733cd60523cd8d",
+    "3b44e28a4966b89a",
+    "b4fdd9a55fdc3e41",
+    "44ff13b7d93e9a33",
+    "a782c05ac60fa320",
+    "e64a99819b5dc87e"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: llm",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Como saber quanta memória preciso para rodar um modelo de linguagem?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "memória necessária para rodar modelo de linguagem",
+     "secao": "dados_ia",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 2958,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1126,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma que a ferramenta serve para 'estimar a memória necessária para rodar um modelo de linguagem', detalhe funcional que não está presente no título nem no trecho fornecido."
+   }
+  },
+  "p31": {
+   "answered": true,
+   "text": "O Estado brasileiro pediu desculpas pela chacina da Candelária, ocorrida em 1993.",
+   "cited": [
+    "bc83ee24d929bb8d"
+   ],
+   "evidence": "Estado pede desculpas pela chacina da Candelária e anuncia indenização (Agência Brasil, 14/12/2026). O Estado brasileiro pediu desculpas pela Chacina da Candelária, ocorrida em 1993, e por atentados contra sobreviventes. Em evento na sede do Ministério Público Federal (MPF), no Rio de Janeiro, nesta segunda-feira (14), autoridades de órgãos federais e estaduais pactuaram uma série de medidas de [texto cortado aqui]",
+   "found": [
+    "9d106646e6412547",
+    "bc83ee24d929bb8d",
+    "dce50ba73ce61e48",
+    "63f4163bc526cfb9",
+    "3b53eeeadc114ba3",
+    "4542a63ee7cedf3a",
+    "e2b2b474fda3aedb",
+    "b969574f75f93e8d"
+   ],
+   "searches": [
+    {
+     "consulta": "O Estado reconheceu a culpa pela morte de meninos no Rio nos anos 90?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Estado reconheceu culpa pela morte de meninos no Rio anos 90",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "O Estado brasileiro pediu desculpas pela chacina da Candelária, ocorrida em 1993, em que crianças foram mortas.",
+     "tipo": "invencao",
+     "problema": "inclui detalhe sobre crianças mortas não presente na fonte",
+     "depois": "O Estado brasileiro pediu desculpas pela chacina da Candelária, ocorrida em 1993."
+    }
+   ],
+   "usage": {
+    "tokens": 3211,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1622,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p32": {
+   "answered": true,
+   "text": "Wesley Batista Filho foi nomeado administrador executivo da JBS.",
+   "cited": [
+    "0e43b81def5abfe9"
+   ],
+   "evidence": "Acionistas da JBS aprovam Wesley Batista Filho como administrador executivo com 99,83% dos votos (G1 Agro, 15/12/2026). Wesley Batista Filho, futuro CEO da JBS. Divulgação/JBS A assembleia extraordinária de acionistas da JBS aprovou, nesta terça-feira (15), a nomeação de Wesley Batista Filho como administrador executivo da companhia. A indicação recebeu o apoio de 99,83% dos votos favoráveis.",
+   "found": [
+    "0e43b81def5abfe9",
+    "445afcc50e21b6df",
+    "8a2fcca9484ea427",
+    "84ca76b0f4e82ee5",
+    "c2f0a5a6a4e57325",
+    "cf59872ee692b461",
+    "385df50bbe923b98",
+    "bb1c943e67d81bc3"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem assumiu o comando da JBS?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "assunção de comando da JBS",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 2997,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1278,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
   }
  },
  "started": "2026-12-25"
