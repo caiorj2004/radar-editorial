@@ -93,7 +93,11 @@ MUDANCAS_AGENTE = {
     "2026-12-20": "Revisor gpt-oss-120b e dicionário de termos",
     "2026-12-22": "Revisor confere quem, quando, certeza e acréscimo (v3)",
     "2026-12-23": "Redator sem comentário final e com o verbo da fonte (v4)",
-    "2026-12-24": "Avisa nome sem notícia, preserva o alcance e mostra números divergentes (v5)",
+    "2026-12-25": "Avisa nome sem notícia, preserva o alcance e mostra números divergentes (v5)",
+}
+# Medições novas: pelo prompt do redator gravado no resultado, porque o dia só se sabe quando a execução noturna roda.
+MUDANCAS_PROMPT = {
+    "agente-resposta-v6": "Busca o nome raro que ficou de fora, refaz resposta em inglês, vale a notícia mais recente (v6)",
 }
 
 
@@ -121,7 +125,8 @@ def qualidade(pasta: Path = AVALIACAO) -> dict:
                             "apontados": sum(x.get("type") != "nenhum" for x in (juiz_ or {}).get("items", {}).values())}
     perguntas = {p["id"]: p for p in _ler_jsonl(pasta / "perguntas.jsonl")}
     for arquivo in sorted(pasta.glob("resultados/agente-*.json")):
-        respostas = (_ler_json(arquivo) or {}).get("answers", {})
+        resultado = _ler_json(arquivo) or {}
+        respostas = resultado.get("answers", {})
         feitas = [(perguntas[k], a) for k, a in respostas.items() if k in perguntas]
         com = [(p, a) for p, a in feitas if p.get("relevant")]
         sem = [(p, a) for p, a in feitas if p["kind"] == "sem resposta"]
@@ -129,7 +134,7 @@ def qualidade(pasta: Path = AVALIACAO) -> dict:
         respondidas = [a for _, a in feitas if a["answered"] and "judge" in a]
         saida["agente"].append({
             "dia": arquivo.stem.removeprefix("agente-"), "perguntas": len(feitas),
-            "mudanca": MUDANCAS_AGENTE.get(arquivo.stem.removeprefix("agente-"), ""),
+            "mudanca": MUDANCAS_AGENTE.get(arquivo.stem.removeprefix("agente-")) or MUDANCAS_PROMPT.get(resultado.get("prompt"), ""),
             "tokens": round(sum(a.get("usage", {}).get("tokens", 0) + a.get("usage", {}).get("tokens_revisor", 0)
                                 for _, a in feitas) / max(1, len(feitas))),
             "fatos": [sum(a["answered"] and bool(set(p["relevant"]) & set(a["cited"])) for p, a in com), len(com)],

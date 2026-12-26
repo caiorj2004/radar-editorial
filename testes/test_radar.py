@@ -825,6 +825,17 @@ class Agente(unittest.TestCase):
         self.assertEqual(agente.sem_noticia("e o GTA 6?", indice, base[2:], []), [])
         self.assertEqual(agente.sem_noticia("cyberleek", object(), [], []), [])  # índice sem contagem
 
+    def test_nao_diz_que_falta_noticia_que_existe(self):
+        frases = [{"texto": "Não há notícia sobre o Skydive.", "fontes": []}, {"texto": "Não há notícia sobre o cyberleek.", "fontes": []},
+                  {"texto": "A OpenAI lançou um modelo.", "fontes": [1]}]
+        saida, descartadas = agente.sem_falsa_ausencia(frases, 0, ["Skydive"])
+        self.assertEqual([f["texto"] for f in saida], ["Não há notícia sobre o cyberleek.", "A OpenAI lançou um modelo."])
+        self.assertEqual(descartadas, 1)
+
+    def test_detecta_resposta_em_ingles(self):
+        self.assertTrue(agente.em_ingles([{"texto": "Meta employees admitted that AI answers might drive traffic away from publishers and that was bad.", "fontes": [1]}]))
+        self.assertFalse(agente.em_ingles([{"texto": "A OpenAI lançou o GPT-6.2 Cyber, com acesso pelo Daybreak Red e testes com a The Verge.", "fontes": [1]}]))
+
     def test_corta_comentario_no_fim_da_frase(self):
         fonte = "The year AI got better, and the backlash got worse."
         self.assertEqual(agente.sem_comentario("A crítica à IA cresceu, refletindo um clima de debate intenso.", fonte),

@@ -60,7 +60,8 @@ def coletar_respostas(perguntas: list[dict], dados: dict, chave: str) -> None:
             return
         citadas = [r["noticias"][i - 1] for i in dict.fromkeys(i for f in r["frases"] for i in f["fontes"])]
         dados["answers"][p["id"]] = {
-            "answered": r["respondeu"], "text": " ".join(f["texto"] for f in r["frases"]), "cited": [n["id"] for n in citadas],
+            "answered": r["respondeu"], "text": " ".join(f["texto"] for f in r["frases"]),
+            "sourced": " ".join(f["texto"] for f in r["frases"] if f["fontes"]), "cited": [n["id"] for n in citadas],
             "evidence": " | ".join(agente.texto_da_fonte(n) for n in citadas), "found": [n["id"] for n in r["noticias"]],
             "searches": r["buscas"], "dropped": r["descartadas"], "review": r["revisao"], "usage": r["uso"]}
         guardar(dados)
@@ -68,7 +69,8 @@ def coletar_respostas(perguntas: list[dict], dados: dict, chave: str) -> None:
 
 
 def julgar(dados: dict, chave: str) -> None:
-    itens = [{"id": k, "title": "", "excerpt": a["evidence"], "summary": a["text"]}
+    # Só as frases com fonte: "não há notícia sobre X" não tem fonte a conferir, e o juiz o tomava por invenção.
+    itens = [{"id": k, "title": "", "excerpt": a["evidence"], "summary": a.get("sourced", a["text"])}
              for k, a in dados["answers"].items() if a["answered"] and "judge" not in a]
     if not itens:
         return
@@ -113,6 +115,7 @@ def main() -> None:
     dados = json.loads(RESPOSTAS.read_text(encoding="utf-8")) if RESPOSTAS.exists() else {}
     if dados.get("version") != agente.versao():
         dados = {"version": agente.versao(), "model": agente.MODELOS[0], "answers": {}}
+    dados.setdefault("prompt", agente.PROMPT_RESPOSTA)
     dados.setdefault("started", datetime.now(coleta.BRT).strftime("%Y-%m-%d"))
     chave = llm.ler_chave()
     if chave:
