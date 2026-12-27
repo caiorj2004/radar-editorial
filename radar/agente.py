@@ -24,7 +24,7 @@ PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v6"
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
 ESFORCO_REVISOR = "low"  # com "medium", a Groq recusou o JSON do revisor (teste de 21/12)
 NOVA_PRO = "bedrock/us.amazon.nova-pro-v1:0"
-REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", NOVA_PRO, "qwen/qwen3.8-27b"], "agente-revisao-v3"
+REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", NOVA_PRO, "qwen/qwen3.8-27b"], "agente-revisao-v4"
 # O Nova Pro é reserva, quando a Groq recusa. Como segunda opinião, não pegou nenhum erro a mais nas frases de
 # validação (22/12: 120b 5 de 9, Nova 0 de 9, os dois 5 de 9) e quase dobrava os tokens por pergunta.
 # Com um nome aqui, a frase é corrigida se qualquer um dos dois revisores apontar problema.
@@ -299,7 +299,8 @@ def revisar(frases: list[dict], noticias: list[dict], chave: str, hoje: datetime
     com_fonte = [f for f in frases if f["fontes"]]
     if not com_fonte:
         return frases, [], True
-    itens = [{"n": i, "frase": f["texto"], "noticias": [texto_da_fonte(noticias[k - 1]) for k in f["fontes"]]}
+    itens = [{"n": i, "frase": f["texto"], "noticias": [texto_da_fonte(noticias[k - 1]) for k in f["fontes"]],
+              **({"alertas": a} if (a := alertas(f, noticias)) else {})}
              for i, f in enumerate(com_fonte)]
     gasto = {}
     try:
@@ -386,6 +387,77 @@ def sem_falsa_ausencia(frases: list[dict], descartadas: int, existem: list[str])
     return saida, descartadas
 
 
+# ---- Garantias em código (27/12): o que o prompt pedia e o modelo seguia só às vezes. ----
+
+MARCADOR = "[texto cortado aqui]"
+RELATO_FONTE = re.compile(r"\b(reportedly|allegedly|appears? to|rumou?red|supostamente|teria[m]?|estaria[m]?|segundo relatos|segundo fontes)\b", re.I)
+RELATO_FRASE = re.compile(r"\b(parece[m]?|aparentemente|teria[m]?|estaria[m]?|supostamente|segundo|de acordo com|relat|rumor|afirm|diz(em)?|disse)", re.I)
+UNIDADES = r"(horas?|h|%|por cento|mil|milh(?:ão|ões)|bilh(?:ão|ões)|dias?|anos?|funcionários|empregos|vagas|pessoas)"
+NUMERO = re.compile(r"(?:US\$|R\$|\$)?\s?(\d+(?:[.,]\d+)?)\s?" + UNIDADES + r"\b", re.I)
+
+
+def _so_titulo(n: dict) -> bool:
+    resumo = (n["summary"] if n["source"] != "Hacker News" else "") or (n.get("llm") or {}).get("summary", "")
+    return not resumo.strip()
+
+
+def _conteudo(texto: str) -> set[str]:
+    return {t for t in busca.termos(texto) if len(t) >= 4} - GENERICAS
+
+
+def alem_do_titulo(frase: str, fontes: list[dict]) -> bool:
+    """Fonte só com título (Hacker News): a frase não pode dizer muito mais do que o título."""
+    if not fontes or not all(_so_titulo(n) for n in fontes):
+        return False
+    termos, titulo = _conteudo(frase), {t for n in fontes for t in _conteudo(n["title"] + " " + n["source"])}
+    return len(termos) >= 4 and len(termos & titulo) / len(termos) < 0.5
+
+
+def _numeros(texto: str) -> set[tuple[str, str]]:
+    def unidade(u):
+        u = u.lower()
+        return "hora" if u in ("h", "hora", "horas") else "%" if u in ("%", "por cento") else u.rstrip("s")
+    return {(m.group(1).replace(",", "."), unidade(m.group(2))) for m in NUMERO.finditer(texto)}
+
+
+def alertas(frase: dict, noticias: list[dict]) -> list[str]:
+    """Avisos para o revisor, achados em código, que ele precisa resolver."""
+    fontes = [noticias[i - 1] for i in frase["fontes"]]
+    textos = [texto_da_fonte(n) for n in fontes]
+    avisos = []
+    if any(RELATO_FONTE.search(t) for t in textos) and not RELATO_FRASE.search(frase["texto"]):
+        avisos.append("A fonte trata o fato como relato (reportedly, teria, segundo relatos); a frase o afirma como certo.")
+    na_frase = _numeros(frase["texto"])
+    for valor, unidade in na_frase:
+        if unidade not in ("hora", "%", "dia"):  # valores em dinheiro e contagens mudam de notícia para notícia sem divergir
+            continue
+        for n in noticias:  # qualquer notícia recebida sobre o mesmo assunto
+            if len(_conteudo(frase["texto"]) & _conteudo(texto_da_fonte(n))) < 2:
+                continue
+            outros = {v for v, u in _numeros(texto_da_fonte(n)) if u == unidade and v != valor
+                      and not re.search(rf"(?<![\d.,]){re.escape(v).replace(r'\.', '[.,]')}(?![\d.,])", frase["texto"])}
+            if outros:
+                avisos.append(f"Outra notícia sobre o assunto traz {', '.join(sorted(outros))} {unidade} em vez de {valor}: "
+                              "se for o mesmo dado, a frase deve dizer que as notícias divergem.")
+                break
+    return avisos
+
+
+def garantir(frases: list[dict], noticias: list[dict], descartadas: int) -> tuple[list[dict], int]:
+    """Tira o marcador de trecho cortado e frases que vão além do título quando a fonte só tem título."""
+    saida = []
+    for f in frases:
+        texto = f["texto"].replace(MARCADOR, "").strip()
+        if texto != f["texto"].strip() and not re.search(r"[.!?]$", texto):
+            descartadas += 1  # a frase terminava no marcador: o resto seria inventado
+            continue
+        if alem_do_titulo(texto, [noticias[i - 1] for i in f["fontes"]]):
+            descartadas += 1
+            continue
+        saida.append({**f, "texto": texto})
+    return saida, descartadas
+
+
 # Palavras que só aparecem em texto em inglês: muitas delas numa resposta indicam que o redator trocou de língua.
 INGLES = re.compile(r"\b(the|and|with|which|that|was|were|has|have|its|their|from|by|after|over)\b", re.IGNORECASE)
 
@@ -397,7 +469,7 @@ def em_ingles(frases: list[dict]) -> bool:
 
 
 def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, espera: int = 15, modelos=None, revisores=None,
-              segundo: str | None = None) -> dict:
+              segundo: str | None = None, com_revisor: bool = True) -> dict:
     """{"respondeu", "frases": [{"texto", "fontes"}], "noticias", "buscas", "descartadas", "revisao", "revisado", "uso"}"""
     hoje = hoje or datetime.now(coleta.BRT)
     pergunta = " ".join(pergunta.split())[:TAMANHO_PERGUNTA]
@@ -432,10 +504,11 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
             break
         buscas, noticias = buscas + [nova], mais
     frases, descartadas = conferir(resposta["frases"], noticias)
+    frases, descartadas = garantir(frases, noticias, descartadas)
     existem = [p for p, n in _raras(pergunta, indice, [], verbetes, 5, com_dicionario=True) if n]
     frases, descartadas = sem_falsa_ausencia(frases, descartadas, existem)
     mudancas, revisado = [], True
-    if resposta["respondeu"]:
+    if resposta["respondeu"] and com_revisor:
         frases, mudancas, revisado = revisar(frases, noticias, chave, hoje, espera, uso, revisores or REVISORES, segundo or SEGUNDO_REVISOR)
     respondeu = resposta["respondeu"] and any(f["fontes"] for f in frases)
     return {"respondeu": respondeu, "frases": frases if respondeu else [], "noticias": noticias, "buscas": buscas,

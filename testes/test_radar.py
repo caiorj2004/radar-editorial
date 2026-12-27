@@ -836,6 +836,28 @@ class Agente(unittest.TestCase):
         self.assertTrue(agente.em_ingles([{"texto": "Meta employees admitted that AI answers might drive traffic away from publishers and that was bad.", "fontes": [1]}]))
         self.assertFalse(agente.em_ingles([{"texto": "A OpenAI lançou o GPT-6.2 Cyber, com acesso pelo Daybreak Red e testes com a The Verge.", "fontes": [1]}]))
 
+    def noticia(self, titulo, resumo="", fonte="Game Developer"):
+        return {"id": titulo[:8], "title": titulo, "summary": resumo, "source": fonte, "publishedAt": "2026-12-16T10:00:00-03:00"}
+
+    def test_garantias_em_codigo(self):
+        hn = self.noticia("LLM Memory Calculator", fonte="Hacker News")
+        cortada = self.noticia("Humand aposta em IA", "A Humand usa IA para integrar mais de…")
+        frases = [{"texto": "Use o LLM Memory Calculator para estimar a memória necessária para rodar um modelo de linguagem.", "fontes": [1]},
+                  {"texto": "Saiu o LLM Memory Calculator.", "fontes": [1]},
+                  {"texto": "A Humand integra mais de [texto cortado aqui]", "fontes": [2]}]
+        saida, descartadas = agente.garantir(frases, [hn, cortada], 0)
+        self.assertEqual(([f["texto"] for f in saida], descartadas), (["Saiu o LLM Memory Calculator."], 2))
+
+    def test_alertas_para_o_revisor(self):
+        relato = self.noticia("Moon Active reportedly cutting 200 jobs", "Moon Active is reportedly laying off 200 employees.")
+        lei = self.noticia("Escala 5x2: o que muda", "A jornada máxima semanal será reduzida de 44 para 42 horas.")
+        stf = self.noticia("STF mantém escala 5x2", "O STF manteve a jornada semanal de 40 horas.")
+        self.assertEqual(len(agente.alertas({"texto": "A Moon Active está demitindo 200 funcionários.", "fontes": [1]}, [relato])), 1)
+        self.assertEqual(agente.alertas({"texto": "A Moon Active teria demitido 200 funcionários.", "fontes": [1]}, [relato]), [])
+        aviso = agente.alertas({"texto": "A jornada máxima semanal cai de 44 para 42 horas.", "fontes": [1]}, [lei, stf])
+        self.assertIn("40 hora", aviso[0])
+        self.assertEqual(agente.alertas({"texto": "A jornada semanal será de 42 ou 40 horas, segundo as notícias.", "fontes": [1, 2]}, [lei, stf]), [])
+
     def test_corta_comentario_no_fim_da_frase(self):
         fonte = "The year AI got better, and the backlash got worse."
         self.assertEqual(agente.sem_comentario("A crítica à IA cresceu, refletindo um clima de debate intenso.", fonte),
