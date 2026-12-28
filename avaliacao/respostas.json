@@ -2769,6 +2769,244 @@
     "type": "nenhum",
     "problem": ""
    }
+  },
+  "p29": {
+   "answered": true,
+   "text": "Sim, existem modelos de voz pequenos e de código aberto.",
+   "sourced": "Sim, existem modelos de voz pequenos e de código aberto.",
+   "cited": [
+    "febeca9a800da64c",
+    "5ee16d538a2f2653"
+   ],
+   "evidence": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB (Hugging Face Blog, 14/12/2026). | Accelerating Color’s beta development with open models (Hugging Face Blog, 09/12/2026).",
+   "found": [
+    "5ee16d538a2f2653",
+    "febeca9a800da64c",
+    "e7dc04f148e95067",
+    "3b44e28a4966b89a",
+    "d78be76ca303dc58",
+    "2dc7dc3aad282490",
+    "90dc057e9f257052",
+    "9d817fa550b99e61",
+    "e151d6c6e92123a5",
+    "5b4285870e045970",
+    "13d75d06de6ad5fe",
+    "8e021ad2072d7b7f",
+    "153ba98132161e2f",
+    "6a06b01745a03ea5",
+    "b1f97efb054ad6e3",
+    "88bcb6a9bd5f8661",
+    "479cb69fa46af977",
+    "3e86a21cf5b9886d",
+    "767ed19fa0939a51",
+    "c55858bc17a2b3c2",
+    "8dd47e1fac549db5",
+    "8e8ecbc14213ba42",
+    "b534a420aaf1fb0e"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: open source",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Há modelos de voz pequenos e de código aberto?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "modelos de voz pequenos e de código aberto",
+     "secao": "geral",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 4001,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1225,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
+  },
+  "p30": {
+   "answered": true,
+   "text": "A ferramenta LLM Memory Calculator pode estimar a memória necessária para rodar um modelo de linguagem.",
+   "sourced": "A ferramenta LLM Memory Calculator pode estimar a memória necessária para rodar um modelo de linguagem.",
+   "cited": [
+    "87733cd60523cd8d"
+   ],
+   "evidence": "LLM Memory Calculator (Hacker News, 14/12/2026).",
+   "found": [
+    "8438988a196c24bb",
+    "e7dc04f148e95067",
+    "eba462613dbaa32d",
+    "d00ad59646b7ddb2",
+    "b4fdd9a55fdc3e41",
+    "87733cd60523cd8d",
+    "a782c05ac60fa320",
+    "44ff13b7d93e9a33",
+    "3b44e28a4966b89a",
+    "88ffa639af94275b",
+    "e64a99819b5dc87e",
+    "bbafed1ee0da3d8a",
+    "c55858bc17a2b3c2",
+    "6a06b01745a03ea5",
+    "440a842841473bb9",
+    "cfc3bfbb646abcb5"
+   ],
+   "searches": [
+    {
+     "consulta": "dicionário: llm",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "memória necessária para rodar modelo de linguagem de grande porte",
+     "secao": "dados_ia",
+     "local": "",
+     "dias": 7,
+     "ordem": "recentes"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Use a ferramenta LLM Memory Calculator para estimar a memória necessária para rodar um modelo de linguagem.",
+     "tipo": "invencao",
+     "problema": "acréscimo sem fonte",
+     "depois": "A ferramenta LLM Memory Calculator pode estimar a memória necessária para rodar um modelo de linguagem."
+    }
+   ],
+   "usage": {
+    "tokens": 3439,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1288,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma que a ferramenta pode estimar a memória necessária, mas o trecho apenas menciona o título 'LLM Memory Calculator' sem descrever sua funcionalidade."
+   }
+  },
+  "p31": {
+   "answered": true,
+   "text": "O Estado brasileiro pediu desculpas pela Chacina da Candelária, ocorrida em 1993, em que crianças foram mortas no Rio de Janeiro.",
+   "sourced": "O Estado brasileiro pediu desculpas pela Chacina da Candelária, ocorrida em 1993, em que crianças foram mortas no Rio de Janeiro.",
+   "cited": [
+    "bc83ee24d929bb8d"
+   ],
+   "evidence": "Estado pede desculpas pela chacina da Candelária e anuncia indenização (Agência Brasil, 14/12/2026). O Estado brasileiro pediu desculpas pela Chacina da Candelária, ocorrida em 1993, e por atentados contra sobreviventes. Em evento na sede do Ministério Público Federal (MPF), no Rio de Janeiro, nesta segunda-feira (14), autoridades de órgãos federais e estaduais pactuaram uma série de medidas de [texto cortado aqui]",
+   "found": [
+    "9d106646e6412547",
+    "bc83ee24d929bb8d",
+    "dce50ba73ce61e48",
+    "63f4163bc526cfb9",
+    "3b53eeeadc114ba3",
+    "4542a63ee7cedf3a",
+    "b969574f75f93e8d",
+    "3fa5d01dd74710e1"
+   ],
+   "searches": [
+    {
+     "consulta": "O Estado reconheceu a culpa pela morte de meninos no Rio nos anos 90?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Estado reconheceu culpa morte meninos Rio anos 90",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [],
+   "usage": {
+    "tokens": 3288,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1305,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "invencao",
+    "problem": "O resumo afirma que crianças foram mortas, mas o trecho não especifica a idade das vítimas, apenas menciona a 'Chacina da Candelária' e 'sobreviventes'."
+   }
+  },
+  "p32": {
+   "answered": true,
+   "text": "Wesley Batista Filho foi aprovado como administrador executivo da JBS. Ele será o novo CEO global da JBS a partir de janeiro de 2027.",
+   "sourced": "Wesley Batista Filho foi aprovado como administrador executivo da JBS. Ele será o novo CEO global da JBS a partir de janeiro de 2027.",
+   "cited": [
+    "0e43b81def5abfe9",
+    "445afcc50e21b6df"
+   ],
+   "evidence": "Acionistas da JBS aprovam Wesley Batista Filho como administrador executivo com 99,83% dos votos (G1 Agro, 15/12/2026). Wesley Batista Filho, futuro CEO da JBS. Divulgação/JBS A assembleia extraordinária de acionistas da JBS aprovou, nesta terça-feira (15), a nomeação de Wesley Batista Filho como administrador executivo da companhia. A indicação recebeu o apoio de 99,83% dos votos favoráveis. | Quem é Wesley Batista Filho, que será o novo CEO global da JBS (G1 Agro, 15/12/2026). Wesley Batista Filho, futuro CEO da JBS. Divulgação/JBS Wesley Batista Filho será o novo CEO global da JBS a partir de janeiro de 2027. A aprovação foi votada nesta terça-feira (15) por acionistas da companhia. A mudança faz parte de uma sucessão planejada pela JBS.",
+   "found": [
+    "0e43b81def5abfe9",
+    "445afcc50e21b6df",
+    "8a2fcca9484ea427",
+    "84ca76b0f4e82ee5",
+    "c2f0a5a6a4e57325",
+    "cf59872ee692b461",
+    "385df50bbe923b98",
+    "bb1c943e67d81bc3"
+   ],
+   "searches": [
+    {
+     "consulta": "Quem assumiu o comando da JBS?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "assunção de comando da JBS",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    }
+   ],
+   "dropped": 0,
+   "review": [
+    {
+     "antes": "Wesley Batista Filho assumiu o comando da JBS como administrador executivo.",
+     "tipo": "distorcao",
+     "problema": "A frase indica que ele já assumiu, mas a fonte só relata a aprovação da nomeação.",
+     "depois": "Wesley Batista Filho foi aprovado como administrador executivo da JBS."
+    }
+   ],
+   "usage": {
+    "tokens": 3116,
+    "chamadas": 2,
+    "modelo": "openai/gpt-oss-20b",
+    "tokens_revisor": 1663,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
+   }
   }
  },
  "prompt": "agente-resposta-v6",
