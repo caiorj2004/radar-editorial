@@ -274,3 +274,10 @@
 {"at": "2026-12-29T01:53:54-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.74, "groqTime": 1.472950646, "tokensIn": 3275, "tokensOut": 1056}
 {"at": "2026-12-29T01:53:54-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.75, "groqTime": 1.5080606140000001, "tokensIn": 3238, "tokensOut": 1062}
 {"at": "2026-12-29T01:53:54-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 8, "ok": true, "done": 8, "seconds": 1.34, "groqTime": 1.279440885, "tokensIn": 2923, "tokensOut": 981}
+{"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 2.37, "groqTime": 2.093426824, "tokensIn": 3218, "tokensOut": 1494}
+{"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.86, "groqTime": 1.6806930580000001, "tokensIn": 3289, "tokensOut": 1136}
+{"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.87, "groqTime": 1.6820558860000001, "tokensIn": 3242, "tokensOut": 1121}
+{"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.9, "groqTime": 1.598740831, "tokensIn": 3200, "tokensOut": 1085}
+{"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.75, "groqTime": 1.566302751, "tokensIn": 3158, "tokensOut": 1059}
+{"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.79, "groqTime": 1.589269598, "tokensIn": 3171, "tokensOut": 1101}
+{"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 3, "ok": true, "done": 3, "seconds": 0.91, "groqTime": 0.645177574, "tokensIn": 2417, "tokensOut": 395}
