@@ -858,6 +858,10 @@ class Agente(unittest.TestCase):
         self.assertIn("40 hora", aviso[0])
         self.assertEqual(agente.alertas({"texto": "A jornada semanal será de 42 ou 40 horas, segundo as notícias.", "fontes": [1, 2]}, [lei, stf]), [])
 
+    def test_bedrock_completa_campos_obrigatorios(self):
+        dados = bedrock.completar({"respondeu": True, "frases": [{"texto": "A."}]}, agente.ESQUEMA_RESPOSTA)
+        self.assertEqual((dados["outra_busca"], dados["frases"][0]["fontes"]), ("", []))
+
     def test_corta_comentario_no_fim_da_frase(self):
         fonte = "The year AI got better, and the backlash got worse."
         self.assertEqual(agente.sem_comentario("A crítica à IA cresceu, refletindo um clima de debate intenso.", fonte),

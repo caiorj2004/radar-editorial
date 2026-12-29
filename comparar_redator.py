@@ -5,7 +5,8 @@ Cada modelo responde todas as perguntas reais duas vezes: a diferença entre as 
 que precisa ser menor que a diferença entre os modelos para a comparação valer. O juiz (outro LLM) aponta o que a fonte
 não diz; as respostas completas ficam em avaliacao/resultados/redatores-<dia>.json para conferência manual.
 
-Uso: python comparar_redator.py [--rodadas 2] [modelo ...]
+Uso: python comparar_redator.py [--rodadas 2] [modelo[@prompt] ...]
+"modelo@agente-resposta-v5" usa outro prompt do redator. Os resultados são gravados a cada rodada.
 """
 import json
 import sys
@@ -16,7 +17,7 @@ from pathlib import Path
 import avaliar_busca
 from radar import agente, bedrock, busca, coleta, historico, juiz, llm
 
-CANDIDATOS = ["openai/gpt-oss-20b", agente.NOVA_PRO]
+CANDIDATOS = ["openai/gpt-oss-20b", agente.NOVA_PRO, "openai/gpt-oss-20b@agente-resposta-v5"]
 PAUSA = 20
 
 
@@ -28,6 +29,9 @@ def responder(modelo: str, perguntas: list[dict], indice, hoje, chave: str) -> d
         except (llm.LimiteAtingido, llm.ChaveInvalida, bedrock.SemAcesso) as erro:
             print(f"{modelo} parou em {p['id']}: {str(erro)[:120]}")
             break
+        except Exception as erro:  # uma pergunta com problema não derruba a comparação inteira
+            print(f"{modelo} falhou em {p['id']}: {type(erro).__name__}: {str(erro)[:120]}")
+            continue
         citadas = [r["noticias"][i - 1] for i in dict.fromkeys(i for f in r["frases"] for i in f["fontes"])]
         saida[p["id"]] = {"question": p["question"], "answered": r["respondeu"], "text": " ".join(f["texto"] for f in r["frases"]),
                           "sourced": " ".join(f["texto"] for f in r["frases"] if f["fontes"]),
@@ -49,12 +53,17 @@ def main() -> None:
     hoje = max(datetime.fromisoformat(n["collectedAt"]) for n in atuais)
     chave = llm.ler_chave()
     resultado = {"questions": len(perguntas), "runs": {}}
+    destino = Path("avaliacao/resultados") / f"redatores-{hoje:%Y-%m-%d}.json"
+    padrao = agente.PROMPT_RESPOSTA
     for rodada in range(1, rodadas + 1):
-        for modelo in modelos:
+        for nome in modelos:
+            modelo, _, prompt = nome.partition("@")
             if modelo.startswith(bedrock.PREFIXO) and not bedrock.disponivel():
                 print(f"{modelo}: sem credenciais da AWS")
                 continue
+            agente.PROMPT_RESPOSTA = prompt or padrao
             respostas = responder(modelo, perguntas, indice, hoje, chave)
+            agente.PROMPT_RESPOSTA = padrao
             itens = [{"id": k, "title": "", "excerpt": a["evidence"], "summary": a["sourced"]}
                      for k, a in respostas.items() if a["answered"] and a["sourced"]]
             try:
@@ -62,9 +71,8 @@ def main() -> None:
                     respostas[k]["judge"] = d
             except (llm.LimiteAtingido, llm.ChaveInvalida) as erro:
                 print(f"Juiz parou: {erro}")
-            resultado["runs"][f"{modelo} #{rodada}"] = respostas
-    destino = Path("avaliacao/resultados") / f"redatores-{hoje:%Y-%m-%d}.json"
-    destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+            resultado["runs"][f"{modelo.split('/')[-1]} ({prompt or padrao}) #{rodada}"] = respostas
+            destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     linhas = [f"{len(perguntas)} perguntas reais, sem o revisor.", "",
               "| Redator e rodada | Respondidas | Apontadas pelo juiz | Frases cortadas em código | Tokens por pergunta |",
               "|---|---|---|---|---|"]

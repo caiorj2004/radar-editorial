@@ -60,6 +60,21 @@ def cliente():
     return _cliente
 
 
+def completar(dados, esquema: dict):
+    """A Groq garante os campos obrigatórios do esquema; o Bedrock não (em 29/12 o Nova omitiu "outra_busca").
+    Campo obrigatório que faltar recebe o valor vazio do seu tipo."""
+    vazio = {"string": "", "boolean": False, "array": [], "integer": 0, "number": 0, "object": {}}
+    if esquema.get("type") == "object" and isinstance(dados, dict):
+        for campo, sub in esquema.get("properties", {}).items():
+            if campo not in dados and campo in esquema.get("required", []):
+                dados[campo] = vazio.get(sub.get("type"), None)
+            if campo in dados:
+                dados[campo] = completar(dados[campo], sub)
+    elif esquema.get("type") == "array" and isinstance(dados, list):
+        return [completar(x, esquema.get("items", {})) for x in dados]
+    return dados
+
+
 def pedir(modelo: str, sistema: str, usuario: str, nome: str, esquema: dict, max_tokens: int = 3000) -> tuple[dict, int]:
     """(resposta no esquema, tokens usados). A saída estruturada vem de uma ferramenta que o modelo é obrigado a usar."""
     try:
@@ -95,5 +110,5 @@ def pedir(modelo: str, sistema: str, usuario: str, nome: str, esquema: dict, max
         raise ValueError("Bedrock: resposta cortada pelo limite de tokens")
     for bloco in r["output"]["message"]["content"]:
         if "toolUse" in bloco:
-            return bloco["toolUse"]["input"], entrada + saida
+            return completar(bloco["toolUse"]["input"], esquema), entrada + saida
     raise ValueError("Bedrock: o modelo respondeu sem usar a ferramenta")
