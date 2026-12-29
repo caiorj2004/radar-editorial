@@ -18,12 +18,14 @@ from datetime import datetime, timedelta
 from . import bedrock, busca, coleta, cotacoes, dicionario, juiz, llm, taxonomia
 
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
-MODELOS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v6"
 # O revisor é maior que o redator e não é o juiz da avaliação (Qwen), para a medida não ser feita por quem corrigiu.
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
 ESFORCO_REVISOR = "low"  # com "medium", a Groq recusou o JSON do revisor (teste de 21/12)
 NOVA_PRO = "bedrock/us.amazon.nova-pro-v1:0"
+# Redator e planejador. Nova Pro desde 29/12: na comparação sem revisor (12 perguntas reais, 2 rodadas), o juiz apontou
+# 2 de 10 respostas nas duas rodadas, contra 5 de 11 e 4 de 10 do gpt-oss-20b. Sem credenciais da AWS, segue o 20b.
+MODELOS = [NOVA_PRO, "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", NOVA_PRO, "qwen/qwen3.8-27b"], "agente-revisao-v4"
 # O Nova Pro é reserva, quando a Groq recusa. Como segunda opinião, não pegou nenhum erro a mais nas frases de
 # validação (22/12: 120b 5 de 9, Nova 0 de 9, os dois 5 de 9) e quase dobrava os tokens por pergunta.

@@ -676,6 +676,10 @@ class TesteBusca(unittest.TestCase):
 
 class Agente(unittest.TestCase):
     def setUp(self):
+        # Os testes simulam a Groq; o redator de produção (Nova Pro, Bedrock) tem teste próprio.
+        modelos = mock.patch.object(agente, "MODELOS", ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"])
+        modelos.start()
+        self.addCleanup(modelos.stop)
         self.noticias = [noticia(t, f"https://a.com/{i}", AGORA - timedelta(days=d), resumo=r, fonte=f, pais=p, local=l) for i, (t, r, d, f, p, l) in enumerate([
             ("Dólar fecha a R$ 5,10", "Moeda caiu 0,4% na terça.", 1, "Agência Brasil", "Brasil", "Nacional"),
             ("Terremoto na China mata 61", "", 3, "Agência Brasil", "Global", "Internacional"),
@@ -857,6 +861,10 @@ class Agente(unittest.TestCase):
         aviso = agente.alertas({"texto": "A jornada máxima semanal cai de 44 para 42 horas.", "fontes": [1]}, [lei, stf])
         self.assertIn("40 hora", aviso[0])
         self.assertEqual(agente.alertas({"texto": "A jornada semanal será de 42 ou 40 horas, segundo as notícias.", "fontes": [1, 2]}, [lei, stf]), [])
+
+    def test_bedrock_completa_campos_obrigatorios(self):
+        dados = bedrock.completar({"respondeu": True, "frases": [{"texto": "A."}]}, agente.ESQUEMA_RESPOSTA)
+        self.assertEqual((dados["outra_busca"], dados["frases"][0]["fontes"]), ("", []))
 
     def test_corta_comentario_no_fim_da_frase(self):
         fonte = "The year AI got better, and the backlash got worse."

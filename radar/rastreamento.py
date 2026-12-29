@@ -99,6 +99,7 @@ MUDANCAS_AGENTE = {
 MUDANCAS_PROMPT = {
     "agente-resposta-v6": "Busca o nome raro que ficou de fora, refaz resposta em inglês, vale a notícia mais recente (v6)",
     "agente-resposta-v6+agente-revisao-v4": "Garantias em código: trecho cortado, fonte só com título, relato e números divergentes avisados ao revisor",
+    "bedrock/us.amazon.nova-pro-v1:0|agente-resposta-v6+agente-revisao-v4": "Redator Nova Pro (AWS Bedrock) no lugar do gpt-oss-20b, com as garantias em código",
 }
 
 
@@ -135,7 +136,7 @@ def qualidade(pasta: Path = AVALIACAO) -> dict:
         respondidas = [a for _, a in feitas if a["answered"] and "judge" in a]
         saida["agente"].append({
             "dia": arquivo.stem.removeprefix("agente-"), "perguntas": len(feitas),
-            "mudanca": MUDANCAS_AGENTE.get(arquivo.stem.removeprefix("agente-")) or MUDANCAS_PROMPT.get(resultado.get("prompt"), ""),
+            "mudanca": MUDANCAS_AGENTE.get(arquivo.stem.removeprefix("agente-")) or MUDANCAS_PROMPT.get(f"{resultado.get('model')}|{resultado.get('prompt')}") or MUDANCAS_PROMPT.get(resultado.get("prompt"), ""),
             "tokens": round(sum(a.get("usage", {}).get("tokens", 0) + a.get("usage", {}).get("tokens_revisor", 0)
                                 for _, a in feitas) / max(1, len(feitas))),
             "fatos": [sum(a["answered"] and bool(set(p["relevant"]) & set(a["cited"])) for p, a in com), len(com)],
