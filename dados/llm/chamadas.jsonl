@@ -281,3 +281,10 @@
 {"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.75, "groqTime": 1.566302751, "tokensIn": 3158, "tokensOut": 1059}
 {"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.79, "groqTime": 1.589269598, "tokensIn": 3171, "tokensOut": 1101}
 {"at": "2026-12-29T10:54:29-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 3, "ok": true, "done": 3, "seconds": 0.91, "groqTime": 0.645177574, "tokensIn": 2417, "tokensOut": 395}
+{"at": "2026-12-29T18:29:52-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 2.09, "groqTime": 1.780294161, "tokensIn": 3202, "tokensOut": 1220}
+{"at": "2026-12-29T18:29:52-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.42, "groqTime": 1.092066769, "tokensIn": 3206, "tokensOut": 815}
+{"at": "2026-12-29T18:29:52-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.73, "groqTime": 1.622262571, "tokensIn": 3238, "tokensOut": 1102}
+{"at": "2026-12-29T18:29:52-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.83, "groqTime": 1.751799955, "tokensIn": 3125, "tokensOut": 1241}
+{"at": "2026-12-29T18:29:52-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.86, "groqTime": 1.594168362, "tokensIn": 3114, "tokensOut": 1116}
+{"at": "2026-12-29T18:29:52-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 10, "ok": true, "done": 10, "seconds": 1.66, "groqTime": 1.568788122, "tokensIn": 3284, "tokensOut": 1138}
+{"at": "2026-12-29T18:29:52-03:00", "model": "openai/gpt-oss-120b", "prompt": "classificacao-v5", "items": 7, "ok": true, "done": 7, "seconds": 1.5, "groqTime": 1.176840525, "tokensIn": 2882, "tokensOut": 805}
