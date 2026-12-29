@@ -98,6 +98,7 @@ MUDANCAS_AGENTE = {
 # Medições novas: pelo prompt do redator gravado no resultado, porque o dia só se sabe quando a execução noturna roda.
 MUDANCAS_PROMPT = {
     "agente-resposta-v6": "Busca o nome raro que ficou de fora, refaz resposta em inglês, vale a notícia mais recente (v6)",
+    "agente-resposta-v6+agente-revisao-v4": "Garantias em código: trecho cortado, fonte só com título, relato e números divergentes avisados ao revisor",
 }
 
 
