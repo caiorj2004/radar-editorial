@@ -676,6 +676,10 @@ class TesteBusca(unittest.TestCase):
 
 class Agente(unittest.TestCase):
     def setUp(self):
+        # Os testes simulam a Groq; o redator de produção (Nova Pro, Bedrock) tem teste próprio.
+        modelos = mock.patch.object(agente, "MODELOS", ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"])
+        modelos.start()
+        self.addCleanup(modelos.stop)
         self.noticias = [noticia(t, f"https://a.com/{i}", AGORA - timedelta(days=d), resumo=r, fonte=f, pais=p, local=l) for i, (t, r, d, f, p, l) in enumerate([
             ("Dólar fecha a R$ 5,10", "Moeda caiu 0,4% na terça.", 1, "Agência Brasil", "Brasil", "Nacional"),
             ("Terremoto na China mata 61", "", 3, "Agência Brasil", "Global", "Internacional"),
