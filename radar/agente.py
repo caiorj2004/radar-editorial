@@ -26,6 +26,10 @@ NOVA_PRO = "bedrock/us.amazon.nova-pro-v1:0"
 # Redator e planejador. Nova Pro desde 29/12: na comparação sem revisor (12 perguntas reais, 2 rodadas), o juiz apontou
 # 2 de 10 respostas nas duas rodadas, contra 5 de 11 e 4 de 10 do gpt-oss-20b. Sem credenciais da AWS, segue o 20b.
 MODELOS = [NOVA_PRO, "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+# O Nova Pro prefere não responder: em 30 e 31/12 disse "não sei" em 4 a 6 perguntas de fato cuja notícia a busca
+# tinha trazido, e a regra do prompt v7 não mudou isso. Quando ele não responde, o gpt-oss-20b tenta com as mesmas
+# notícias (ele acertou 30 de 32 fatos e 6 de 6 "não sei" no v6); a resposta dele passa pelas mesmas conferências.
+SEGUNDO_REDATOR = "openai/gpt-oss-20b"
 REVISORES, PROMPT_REVISAO = ["openai/gpt-oss-120b", NOVA_PRO, "qwen/qwen3.8-27b"], "agente-revisao-v4"
 # O Nova Pro é reserva, quando a Groq recusa. Como segunda opinião, não pegou nenhum erro a mais nas frases de
 # validação (22/12: 120b 5 de 9, Nova 0 de 9, os dois 5 de 9) e quase dobrava os tokens por pergunta.
@@ -45,7 +49,7 @@ def versao() -> str:
     """Muda quando mudam os prompts, os modelos ou os limites: respostas avaliadas antes deixam de valer."""
     partes = [_prompt(p, datetime(2026, 1, 1)) for p in (PROMPT_BUSCAS, PROMPT_RESPOSTA, PROMPT_REVISAO)]
     partes.append(dicionario.ARQUIVO.read_text(encoding="utf-8"))
-    partes.append(str((MODELOS, REVISORES, SEGUNDO_REVISOR, ESFORCO_REVISOR, POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE)))
+    partes.append(str((MODELOS, SEGUNDO_REDATOR, REVISORES, SEGUNDO_REVISOR, ESFORCO_REVISOR, POR_BUSCA, MAXIMO_DE_NOTICIAS, POR_FONTE)))
     return hashlib.sha256("\n".join(partes).encode("utf-8")).hexdigest()[:12]
 
 
@@ -514,10 +518,24 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
         if len(mais) == len(noticias):
             break
         buscas, noticias = buscas + [nova], mais
-    frases, descartadas = conferir(resposta["frases"], noticias)
-    frases, descartadas = garantir(frases, noticias, descartadas)
     existem = [p for p, n in _raras(pergunta, indice, [], verbetes, 5, com_dicionario=True) if n]
-    frases, descartadas = sem_falsa_ausencia(frases, descartadas, existem)
+
+    def conferidas(r: dict, descartadas: int = 0) -> tuple[list[dict], int]:
+        frases, descartadas = conferir(r["frases"], noticias)
+        frases, descartadas = garantir(frases, noticias, descartadas)
+        return sem_falsa_ausencia(frases, descartadas, existem)
+
+    frases, descartadas = conferidas(resposta)
+    if (noticias and SEGUNDO_REDATOR and SEGUNDO_REDATOR not in modelos[:1]
+            and not (resposta["respondeu"] and any(f["fontes"] for f in frases))):
+        try:
+            outra = _pedir(_prompt(PROMPT_RESPOSTA, hoje), conteudo, "resposta", ESQUEMA_RESPOSTA, chave, espera, uso, [SEGUNDO_REDATOR])
+            novas, cortadas = conferidas(outra, descartadas)
+            if outra["respondeu"] and any(f["fontes"] for f in novas):
+                resposta, frases, descartadas = outra, novas, cortadas
+                uso["segundo_redator"] = SEGUNDO_REDATOR
+        except llm.LimiteAtingido:
+            pass  # sem cota para a segunda tentativa, fica o "não sei"
     mudancas, revisado = [], True
     if resposta["respondeu"] and com_revisor:
         frases, mudancas, revisado = revisar(frases, noticias, chave, hoje, espera, uso, revisores or REVISORES, segundo or SEGUNDO_REVISOR)

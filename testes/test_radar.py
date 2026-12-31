@@ -852,6 +852,28 @@ class Agente(unittest.TestCase):
         saida, descartadas = agente.garantir(frases, [hn, cortada], 0)
         self.assertEqual(([f["texto"] for f in saida], descartadas), (["Saiu o LLM Memory Calculator."], 2))
 
+    def test_segundo_redator_quando_o_primeiro_nao_responde(self):
+        plano = {"cotacoes": [], "buscas": [self.b()]}
+        nao = {"respondeu": False, "frases": [], "outra_busca": ""}
+        sim = {"respondeu": True, "frases": [{"texto": "O dólar fechou a R$ 5,10.", "fontes": [1]}], "outra_busca": ""}
+        chamadas = []
+
+        def pedir(sistema, usuario, nome, esquema, chave, espera, uso, modelos, *a):
+            chamadas.append((nome, modelos[0]))
+            uso["tokens"] = uso.get("tokens", 0) + 10
+            return {"buscas": plano, "resposta": nao if modelos[0] == agente.NOVA_PRO else sim}[nome]
+
+        with mock.patch.object(agente, "_pedir", side_effect=pedir):
+            r = agente.perguntar("Quanto fechou o dólar?", self.indice, "k", AGORA, modelos=[agente.NOVA_PRO], com_revisor=False)
+        self.assertTrue(r["respondeu"])
+        self.assertEqual(r["uso"]["segundo_redator"], agente.SEGUNDO_REDATOR)
+        self.assertEqual(chamadas[-1], ("resposta", agente.SEGUNDO_REDATOR))
+        # O 20b como primeiro redator não chama a si mesmo de novo.
+        chamadas.clear()
+        with mock.patch.object(agente, "_pedir", side_effect=lambda *a, **k: {"buscas": plano, "resposta": nao}[a[2]]):
+            r = agente.perguntar("Quanto fechou o dólar?", self.indice, "k", AGORA, modelos=[agente.SEGUNDO_REDATOR], com_revisor=False)
+        self.assertFalse(r["respondeu"])
+
     def test_corta_texto_corrompido(self):
         self.assertTrue(agente.corrompida("Things agora funciona com o LLMs do tipo LLMs, como o do tipo LLMs e o do tipo LLMs."))
         self.assertTrue(agente.corrompida("Ferramentas do tipo ferramentas."))
