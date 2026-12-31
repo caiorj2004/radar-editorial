@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from . import bedrock, busca, coleta, cotacoes, dicionario, juiz, llm, taxonomia
 
 # Modelos diferentes do que classifica a coleta: na Groq, cada um tem a própria cota. O segundo é reserva.
-PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v6"
+PROMPT_BUSCAS, PROMPT_RESPOSTA = "agente-buscas-v3", "agente-resposta-v7"
 # O revisor é maior que o redator e não é o juiz da avaliação (Qwen), para a medida não ser feita por quem corrigiu.
 # A cota dele é dividida com a coleta, que usa até 130 mil dos 200 mil tokens do dia.
 ESFORCO_REVISOR = "low"  # com "medium", a Groq recusou o JSON do revisor (teste de 21/12)
@@ -445,6 +445,15 @@ def alertas(frase: dict, noticias: list[dict]) -> list[str]:
     return avisos
 
 
+def corrompida(texto: str) -> bool:
+    """Texto que saiu quebrado do modelo: "funciona com o LLMs do tipo LLMs, como o do tipo LLMs" (Nova Pro, 30/12)."""
+    palavras = re.findall(r"\w+", texto.lower())
+    trios = [tuple(palavras[i:i + 3]) for i in range(len(palavras) - 2)]
+    repetido = any(trios.count(t) >= 3 for t in set(trios) if any(len(w) >= 3 for w in t))
+    eco = re.search(r"\b(\w{3,})\s+(?:do|da|de)\s+tipo\s+\1\b", texto, re.IGNORECASE)
+    return bool(repetido or eco)
+
+
 def garantir(frases: list[dict], noticias: list[dict], descartadas: int) -> tuple[list[dict], int]:
     """Tira o marcador de trecho cortado e frases que vão além do título quando a fonte só tem título."""
     saida = []
@@ -453,7 +462,7 @@ def garantir(frases: list[dict], noticias: list[dict], descartadas: int) -> tupl
         if texto != f["texto"].strip() and not re.search(r"[.!?]$", texto):
             descartadas += 1  # a frase terminava no marcador: o resto seria inventado
             continue
-        if alem_do_titulo(texto, [noticias[i - 1] for i in f["fontes"]]):
+        if corrompida(texto) or alem_do_titulo(texto, [noticias[i - 1] for i in f["fontes"]]):
             descartadas += 1
             continue
         saida.append({**f, "texto": texto})
