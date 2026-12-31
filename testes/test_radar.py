@@ -852,6 +852,12 @@ class Agente(unittest.TestCase):
         saida, descartadas = agente.garantir(frases, [hn, cortada], 0)
         self.assertEqual(([f["texto"] for f in saida], descartadas), (["Saiu o LLM Memory Calculator."], 2))
 
+    def test_corta_texto_corrompido(self):
+        self.assertTrue(agente.corrompida("Things agora funciona com o LLMs do tipo LLMs, como o do tipo LLMs e o do tipo LLMs."))
+        self.assertTrue(agente.corrompida("Ferramentas do tipo ferramentas."))
+        self.assertFalse(agente.corrompida("A OpenAI lançou o Skydive para Windows, e o Skydive já estava no macOS."))
+        self.assertFalse(agente.corrompida("O dólar subiu 0,4% e o euro subiu 0,3% na terça."))
+
     def test_alertas_para_o_revisor(self):
         relato = self.noticia("Moon Active reportedly cutting 200 jobs", "Moon Active is reportedly laying off 200 employees.")
         lei = self.noticia("Escala 5x2: o que muda", "A jornada máxima semanal será reduzida de 44 para 42 horas.")

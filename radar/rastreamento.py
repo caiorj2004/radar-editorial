@@ -100,6 +100,7 @@ MUDANCAS_PROMPT = {
     "agente-resposta-v6": "Busca o nome raro que ficou de fora, refaz resposta em inglês, vale a notícia mais recente (v6)",
     "agente-resposta-v6+agente-revisao-v4": "Garantias em código: trecho cortado, fonte só com título, relato e números divergentes avisados ao revisor",
     "bedrock/us.amazon.nova-pro-v1:0|agente-resposta-v6+agente-revisao-v4": "Redator Nova Pro (AWS Bedrock) no lugar do gpt-oss-20b, com as garantias em código",
+    "bedrock/us.amazon.nova-pro-v1:0|agente-resposta-v7+agente-revisao-v4": "Responde quando a notícia traz parte do fato; corta texto corrompido (v7)",
 }
 
 
