@@ -115,7 +115,8 @@ def main() -> None:
     dados = json.loads(RESPOSTAS.read_text(encoding="utf-8")) if RESPOSTAS.exists() else {}
     if dados.get("version") != agente.versao():
         dados = {"version": agente.versao(), "model": agente.MODELOS[0], "answers": {}}
-    dados.setdefault("prompt", f"{agente.PROMPT_RESPOSTA}+{agente.PROMPT_REVISAO}")
+    dados.setdefault("prompt", f"{agente.PROMPT_RESPOSTA}+{agente.PROMPT_REVISAO}"
+                              + (f"+{agente.SEGUNDO_REDATOR.split('-')[-1]}" if agente.SEGUNDO_REDATOR else ""))
     dados.setdefault("started", datetime.now(coleta.BRT).strftime("%Y-%m-%d"))
     chave = llm.ler_chave()
     if chave:
