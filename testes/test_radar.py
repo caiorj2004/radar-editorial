@@ -22,7 +22,7 @@ import avaliar_resumos
 import conferir_resumos
 import rotular
 import testar_juiz
-from radar import agente, amostra, bedrock, busca, coleta, conferencia, cotacoes, dicionario, fontes, historico, juiz, llm, metricas, rastreamento, republicar, supervisionado, taxonomia
+from radar import agente, amostra, bedrock, busca, coleta, conferencia, cotacoes, dicionario, fontes, historico, juiz, llm, metricas, rastreamento, registro, republicar, supervisionado, taxonomia
 
 AGORA = datetime(2026, 12, 15, 16, 0, tzinfo=coleta.BRT)
 CFG = {"nome": "T", "fonte": "T", "url": "https://t", "secao": "geral", "tema": None,
@@ -1043,3 +1043,80 @@ class TemasEmergentes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Registro(unittest.TestCase):
+    def setUp(self):
+        self.pasta = tempfile.mkdtemp()
+        self.reg = registro.Registro(url="", local=Path(self.pasta) / "r.sqlite")
+
+    def resposta(self):
+        n = {"title": "Dólar fecha a R$ 5,10", "url": "https://a.com/1", "source": "Agência Brasil"}
+        return {"respondeu": True, "frases": [{"texto": "O dólar fechou a R$ 5,10.", "fontes": [1]}], "noticias": [n],
+                "sem_noticia": ["cyberleek"], "uso": {"modelo": "bedrock/x", "tokens": 100, "tokens_revisor": 20, "usd": 0.004}}
+
+    def test_visitante_anonimo_muda_por_dia(self):
+        a = registro.visitante("1.2.3.4", "Firefox", "sal", "2027-01-01")
+        self.assertEqual(len(a), 16)
+        self.assertNotIn("1.2.3.4", a)
+        self.assertNotEqual(a, registro.visitante("1.2.3.4", "Firefox", "sal", "2027-01-02"))
+        self.assertNotEqual(a, registro.visitante("1.2.3.4", "Firefox", "outro", "2027-01-01"))
+
+    def test_registra_limita_e_resume(self):
+        pid = self.reg.registrar("v1", "Quanto fechou o dólar?", self.resposta(), 12.3, "abc")
+        self.reg.registrar("v2", "E o euro?", None, 1.0, "abc", erro="cota")
+        self.assertEqual(self.reg.usadas("v1"), (1, 2))
+        self.reg.votar(pid, "v1", 1)
+        self.reg.votar(pid, "v1", -1)  # troca o voto, não soma
+        self.reg.votar(pid, "v2", 1)
+        dia = self.reg.resumo()[0]
+        self.assertEqual((dia["perguntas"], dia["respondidas"], dia["visitantes"], dia["erros"]), (2, 1, 2, 1))
+        self.assertEqual((dia["positivos"], dia["negativos"], dia["usd"]), (1, 1, 0.004))
+        linha = self.reg._executar("SELECT fontes, sem_noticia, tokens FROM perguntas WHERE id = ?", (pid,))[0]
+        self.assertEqual((json.loads(linha[0])[0]["fonte"], json.loads(linha[1]), linha[2]), ("Agência Brasil", ["cyberleek"], 120))
+
+    def test_limites_diarios(self):
+        for i in range(registro.POR_VISITANTE):
+            self.reg.registrar("v1", f"pergunta {i}", None, 1, "abc")
+        self.assertIn("Volte amanhã", self.reg.limite("v1"))
+        self.assertEqual(self.reg.limite("v2"), "")
+        with mock.patch.object(registro, "POR_DIA", registro.POR_VISITANTE):
+            self.assertIn("limite de perguntas de hoje", self.reg.limite("v2"))
+
+    def test_manutencao_apaga_antigos_com_votos(self):
+        pid = self.reg.registrar("v1", "antiga", self.resposta(), 1, "abc")
+        self.reg.votar(pid, "v1", 1)
+        self.reg._executar("UPDATE perguntas SET dia = ?", ("2020-01-01",))
+        self.assertEqual(self.reg.manter(), 1)
+        self.assertEqual(self.reg._executar("SELECT COUNT(*) FROM votos")[0][0], 0)
+
+
+class PaginaDoAgente(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "web"))
+        import servico
+        self.servico = servico
+        self.reg = registro.Registro(url="", local=Path(tempfile.mkdtemp()) / "r.sqlite")
+        self.base = mock.Mock(indice=None, quando=AGORA)
+
+    def test_responde_registra_e_limita(self):
+        r = {"respondeu": True, "frases": [{"texto": "O dólar fechou a R$ 5,10.", "fontes": [1]}], "sem_noticia": [],
+             "noticias": [{"title": "Dólar", "url": "https://a.com", "source": "AB", "publishedAt": "2026-12-30T10:00:00-03:00"}],
+             "uso": {"modelo": "m", "tokens": 10}}
+        with mock.patch.object(agente, "perguntar", return_value=r), mock.patch.object(llm, "ler_chave", return_value="k"):
+            saida = self.servico.responder("Quanto fechou o dólar?", "v1", self.base, self.reg)
+            self.assertTrue(saida["votar"])
+            self.assertIn("**Fontes**", saida["texto"])
+            self.assertEqual(self.servico.responder("oi", "v1", self.base, self.reg)["id"], None)  # curta: nem registra
+            for _ in range(registro.POR_VISITANTE - 1):
+                self.servico.responder("Quanto fechou o dólar?", "v1", self.base, self.reg)
+            self.assertIn("Volte amanhã", self.servico.responder("E o euro hoje?", "v1", self.base, self.reg)["texto"])
+
+    def test_erro_vira_mensagem_simples_e_fica_no_registro(self):
+        with mock.patch.object(agente, "perguntar", side_effect=RuntimeError("falhou")), \
+                mock.patch.object(llm, "ler_chave", return_value="k"), mock.patch("traceback.print_exc"):
+            saida = self.servico.responder("Quanto fechou o dólar?", "v1", self.base, self.reg)
+        self.assertIn("Algo deu errado", saida["texto"])
+        self.assertFalse(saida["votar"])
+        self.assertEqual(self.reg._executar("SELECT erro FROM perguntas")[0][0], "RuntimeError: falhou")
+

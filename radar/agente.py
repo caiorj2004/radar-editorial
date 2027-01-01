@@ -88,6 +88,7 @@ def _pedir(sistema: str, usuario: str, nome: str, esquema: dict, chave: str, esp
                 ultimo = erro
                 continue
             uso["tokens"] = uso.get("tokens", 0) + tokens
+            uso["usd"] = round(uso.get("usd", 0) + bedrock.ULTIMO["usd"], 6)
             uso["chamadas"] = uso.get("chamadas", 0) + 1
             uso["modelo"] = modelo
             return dados
@@ -541,6 +542,7 @@ def perguntar(pergunta: str, indice, chave: str, hoje: datetime | None = None, e
         frases, mudancas, revisado = revisar(frases, noticias, chave, hoje, espera, uso, revisores or REVISORES, segundo or SEGUNDO_REVISOR)
     respondeu = resposta["respondeu"] and any(f["fontes"] for f in frases)
     return {"respondeu": respondeu, "frases": frases if respondeu else [], "noticias": noticias, "buscas": buscas,
+            "sem_noticia": sem_noticia(pergunta, indice, noticias, verbetes),
             "descartadas": descartadas, "revisao": mudancas, "revisado": revisado, "uso": uso}
 
 
