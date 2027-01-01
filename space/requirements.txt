@@ -1,0 +1,5 @@
+gradio>=5.50,<6
+fastembed>=0.7,<1
+numpy>=1.26
+boto3>=1.35
+psycopg[binary]>=3.2

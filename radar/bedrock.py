@@ -19,6 +19,7 @@ REGIAO = "us-east-1"
 PRECOS = {"us.amazon.nova-pro-v1:0": (0.80, 3.20), "us.amazon.nova-2-lite-v1:0": (0.30, 2.50),
           "us.amazon.nova-lite-v1:0": (0.06, 0.24)}
 REGISTRO = llm.RAIZ / "dados" / "llm" / "bedrock.jsonl"
+ULTIMO = {"usd": 0.0}  # custo da última chamada, para quem chamou somar ao uso da pergunta
 VARIAVEIS = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_REGION")
 
 _cliente = None
@@ -102,6 +103,7 @@ def pedir(modelo: str, sistema: str, usuario: str, nome: str, esquema: dict, max
     uso = r.get("usage") or {}
     entrada, saida = uso.get("inputTokens", 0), uso.get("outputTokens", 0)
     preco = PRECOS.get(modelo, (0, 0))
+    ULTIMO["usd"] = round((entrada * preco[0] + saida * preco[1]) / 1e6, 6)
     llm._registrar(REGISTRO, {"at": llm.datetime.now().astimezone().isoformat(timespec="seconds"), "model": modelo,
                               "tool": nome, "tokensIn": entrada, "tokensOut": saida,
                               "usd": round((entrada * preco[0] + saida * preco[1]) / 1e6, 6),

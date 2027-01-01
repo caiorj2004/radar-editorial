@@ -114,6 +114,13 @@ As chaves vão nos secrets do GitHub (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KE
 
 As perguntas foram escritas por quem desenvolveu a busca, com ajuda de IA, e o mesmo conjunto serviu para escolher o método. É um número para comparar métodos, não uma previsão de uso real.
 
+
+### Space e registro de uso
+
+`space/app.py` é a página do agente no Hugging Face Space (Gradio). Ela baixa o histórico do GitHub e o atualiza de hora em hora. O workflow "Publicar Space" envia a pasta ao Space a cada mudança no agente.
+
+Cada pergunta fica registrada em Postgres (Neon, plano grátis) por `radar/registro.py`: pergunta, resposta, fontes, modelo, tokens, custo, tempo e votos 👍/👎. O visitante é um código anônimo que muda todo dia: o IP não é guardado. Os limites diários são de 10 perguntas por pessoa e 100 no total. Registros com mais de um ano são apagados. Sem `DATABASE_URL`, o registro vai para um SQLite local.
+
 ## Como funciona
 
 ```mermaid
