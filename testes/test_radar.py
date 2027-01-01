@@ -3,6 +3,7 @@ import gzip
 import importlib.util
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -1119,4 +1120,19 @@ class PaginaDoAgente(unittest.TestCase):
         self.assertIn("Algo deu errado", saida["texto"])
         self.assertFalse(saida["votar"])
         self.assertEqual(self.reg._executar("SELECT erro FROM perguntas")[0][0], "RuntimeError: falhou")
+
+
+class UsoDoAgente(unittest.TestCase):
+    def test_le_totais_do_registro_e_guarda_o_anterior_sem_banco(self):
+        anterior = {"dias": [{"dia": "2026-12-31"}]}
+        with mock.patch.dict(os.environ, {"DATABASE_URL": ""}):
+            self.assertEqual(rastreamento.uso_do_agente(anterior, AGORA), anterior)
+        falso = mock.Mock(**{"resumo.return_value": [{"dia": "2027-01-01", "perguntas": 3}]})
+        with mock.patch.dict(os.environ, {"DATABASE_URL": "postgresql://x"}), \
+                mock.patch.object(registro, "Registro", return_value=falso):
+            uso = rastreamento.uso_do_agente(anterior, AGORA)
+        self.assertEqual((uso["dias"][0]["perguntas"], uso["limites"]["porDia"]), (3, registro.POR_DIA))
+        with mock.patch.dict(os.environ, {"DATABASE_URL": "postgresql://x"}), \
+                mock.patch.object(registro, "Registro", side_effect=OSError("fora do ar")), mock.patch("builtins.print"):
+            self.assertEqual(rastreamento.uso_do_agente(anterior, AGORA), anterior)
 
