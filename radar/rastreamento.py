@@ -7,6 +7,7 @@ Também junta os resultados das avaliações guardadas em avaliacao/, para a qua
 """
 
 import json
+import os
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -148,10 +149,27 @@ def qualidade(pasta: Path = AVALIACAO) -> dict:
     return saida
 
 
+def uso_do_agente(anterior: dict | None, agora: datetime) -> dict | None:
+    """Totais por dia do uso real da página do agente, lidos do Postgres (radar/registro.py).
+
+    Só totais: nenhum visitante ou pergunta sai do banco. Sem DATABASE_URL, ou se o banco falhar, fica o que a
+    página já mostrava, para que uma publicação sem acesso ao banco não apague os números."""
+    if not os.environ.get("DATABASE_URL"):
+        return anterior
+    try:
+        from . import registro
+        return {"atualizado": agora.isoformat(timespec="seconds"), "dias": registro.Registro().resumo(60),
+                "limites": {"porVisitante": registro.POR_VISITANTE, "porDia": registro.POR_DIA}}
+    except Exception as erro:
+        print(f"Uso do agente: não foi possível ler o registro ({type(erro).__name__})", flush=True)
+        return anterior
+
+
 def gravar(base: dict, fontes: list[dict], agora: datetime, registro: Path = llm.REGISTRO, arquivo: Path = ARQUIVO) -> dict:
     chamadas = []
     if registro.exists():
         chamadas = [json.loads(linha) for linha in registro.read_text(encoding="utf-8").splitlines() if linha.strip()]
     dados = resumir(chamadas, base, fontes, agora)
+    dados["uso"] = uso_do_agente((_ler_json(arquivo) or {}).get("uso"), agora)
     historico._gravar(arquivo, json.dumps(dados, ensure_ascii=False, separators=(",", ":")))
     return dados
