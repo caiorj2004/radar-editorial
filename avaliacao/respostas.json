@@ -1,32 +1,33 @@
 {
- "version": "cba37b82c37d",
+ "version": "cb8a5f8d6557",
  "model": "bedrock/us.amazon.nova-pro-v1:0",
  "answers": {
   "p39": {
    "answered": true,
-   "text": "A NSA revelou descobertas de criptografia alimentadas por IA que afetam o algoritmo P-256 amplamente utilizado, entre outros. Um escritor australiano se escondeu depois que suas histórias vencedoras de prêmios se mostraram (supostamente) geradas por IA. A SpaceX de Elon Musk usou secretamente o Claude para treinar o Grok, segundo reportagem. O Jabuti AGI desenvolveu um agente de IA para apoio pedagógico de redes parceiras do Instituto Ayrton Senna. O Klubi multiplicou por 263 a produtividade do atendimento com agentes de IA. O chefe de IA da Meta chamou os humanos de \"estúpidos\" e previu uma sociedade pós-IA onde os humanos não trabalham.",
-   "sourced": "A NSA revelou descobertas de criptografia alimentadas por IA que afetam o algoritmo P-256 amplamente utilizado, entre outros. Um escritor australiano se escondeu depois que suas histórias vencedoras de prêmios se mostraram (supostamente) geradas por IA. A SpaceX de Elon Musk usou secretamente o Claude para treinar o Grok, segundo reportagem. O Jabuti AGI desenvolveu um agente de IA para apoio pedagógico de redes parceiras do Instituto Ayrton Senna. O Klubi multiplicou por 263 a produtividade do atendimento com agentes de IA. O chefe de IA da Meta chamou os humanos de \"estúpidos\" e previu uma sociedade pós-IA onde os humanos não trabalham.",
+   "text": "Uma pesquisa explora o uso de aprendizado por reforço para criar recompensas em aplicações de modelos de linguagem de grande porte (LLMs) no mundo real. A IA pode estar criando conceitos matemáticos que até mesmo especialistas acham estranhos. Uma pesquisa investiga o uso de cópulas para melhorar a explicabilidade da IA, focando na sensibilidade a mudanças simultâneas em variáveis de entrada dependentes. Um escritor australiano está sendo investigado após suas histórias premiadas supostamente terem sido geradas por IA. O Instituto Ayrton Senna e a Jabuti AGI desenvolveram um agente de IA para apoio pedagógico chamado ‘IAra’. Uma lista de projetos e startups de IA que não alcançaram o sucesso esperado, incluindo o Siri da Apple e o \"super app\" da OpenAI.",
+   "sourced": "Uma pesquisa explora o uso de aprendizado por reforço para criar recompensas em aplicações de modelos de linguagem de grande porte (LLMs) no mundo real. A IA pode estar criando conceitos matemáticos que até mesmo especialistas acham estranhos. Uma pesquisa investiga o uso de cópulas para melhorar a explicabilidade da IA, focando na sensibilidade a mudanças simultâneas em variáveis de entrada dependentes. Um escritor australiano está sendo investigado após suas histórias premiadas supostamente terem sido geradas por IA. O Instituto Ayrton Senna e a Jabuti AGI desenvolveram um agente de IA para apoio pedagógico chamado ‘IAra’. Uma lista de projetos e startups de IA que não alcançaram o sucesso esperado, incluindo o Siri da Apple e o \"super app\" da OpenAI.",
    "cited": [
-    "acfd611278b1238f",
+    "c5340d4b30d5164e",
+    "e383b51e9ebbe084",
+    "d4f609f56c78bef8",
     "ebdceb6621f16345",
-    "3e642290129f9372",
     "f686f8e8749076aa",
-    "3cebea2e98b8b54c",
-    "6ead18ef7300977a"
+    "81b294ade6c082e6"
    ],
-   "evidence": "NSA Discloses AI-Fueled Encryption Discoveries Affect Widely Used P-256 Algorithm, Others (Gizmodo, 30/12/2026). Officials hadn't named the encryption algorithms in question in a warning earlier this month, raising the hair on some experts' necks. | Australian Writer Goes to Ground After Prize-Winning Stories Turn Out to Be (Allegedly) AI-Generated (Gizmodo, 30/12/2026). Kailum Graves collected almost $10,000 in prizes before alarm bells started ringing | Elon Musk’s SpaceX Secretly Used Claude to Train Grok: Report (Gizmodo, 30/12/2026). Musk quickly fired back, calling the New York Times \"truly the worst piece of shit rag that has ever blighted the face of this Earth.\" | Jabuti AGI desenvolve agente de IA para apoio pedagógico de redes parceiras do Instituto Ayrton Senna (TI Inside, 29/12/2026). Em uma união entre tecnologia de ponta e aceleração da educação pública, o Instituto Ayrton Senna (IAS) e a Jabuti AGI , s tartup brasileira AI Native Service-as-Software especializada em soluções de Agentic AI, desenvolveram a ‘IAra’ (Inteligência Artificial para Rede de Aprendizagem). | Como o Klubi multiplicou por 263 a produtividade do atendimento com agentes de IA (TI Inside, 29/12/2026). A transformação impulsionada pela Inteligência Artificial não acontece apenas dentro dos grandes bancos. Fintechs, seguradoras e empresas que compõem o ecossistema financeiro também vêm redesenhando suas operações, modelos de gestão e cultura organizacional para incorporar agentes inteligentes ao [texto cortado aqui] | Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work (The Verge, 29/12/2026). Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times.",
+   "evidence": "Every App Is a Gym? Reward Design for Real-World LLM Applications (arXiv (cs.LG), 01/01/2027). Reinforcement learning (RL) teaches a model a job only as well as its reward describes that job. We argue that deployed LLM applications are a natural starting point for building such rewards, and study the idea on one task: filling a construction equipment schedule, here for valves. | AI is coming up with math that even experts find strange (TechCrunch, 31/12/2026). AI may be coming up with ideas of its own now, including a strange new kind of math. | Copulas for Explainable AI -- From Scenario-Specific Sensitivity to Distribution-Based Explainability (arXiv (stat.ML), 01/01/2027). Understanding how simultaneous changes in dependent input variables affect the behaviour of artificial intelligence systems remains a central challenge in explainable artificial intelligence (XAI). | Australian Writer Goes to Ground After Prize-Winning Stories Turn Out to Be (Allegedly) AI-Generated (Gizmodo, 30/12/2026). Kailum Graves collected almost $10,000 in prizes before alarm bells started ringing | Jabuti AGI desenvolve agente de IA para apoio pedagógico de redes parceiras do Instituto Ayrton Senna (TI Inside, 29/12/2026). Em uma união entre tecnologia de ponta e aceleração da educação pública, o Instituto Ayrton Senna (IAS) e a Jabuti AGI , s tartup brasileira AI Native Service-as-Software especializada em soluções de Agentic AI, desenvolveram a ‘IAra’ (Inteligência Artificial para Rede de Aprendizagem). | The AI graveyard: a running list of projects and startups that didn’t make it (TechCrunch, 31/12/2026). From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
    "found": [
-    "acfd611278b1238f",
+    "c5340d4b30d5164e",
+    "e383b51e9ebbe084",
+    "d4f609f56c78bef8",
     "ebdceb6621f16345",
-    "3e642290129f9372",
     "f686f8e8749076aa",
+    "81b294ade6c082e6",
+    "eddb89c6e68c2ac0",
     "3cebea2e98b8b54c",
+    "4970df644cd6398c",
     "6ead18ef7300977a",
-    "401a473184794cb9",
-    "b3652675c98cff61",
-    "e5f3695ce2da85e8",
-    "33a6d2e1f58a1a16",
-    "e0005e6fa1ead5c4"
+    "62aa024772716351",
+    "712aebef303aa6a6"
    ],
    "searches": [
     {
@@ -59,33 +60,40 @@
     }
    ],
    "dropped": 0,
-   "review": [],
+   "review": [
+    {
+     "antes": "A IA está criando conceitos matemáticos que até mesmo especialistas acham estranhos.",
+     "tipo": "certeza",
+     "problema": "A frase afirma certeza que a fonte apresenta como possibilidade.",
+     "depois": "A IA pode estar criando conceitos matemáticos que até mesmo especialistas acham estranhos."
+    },
+    {
+     "antes": "Um escritor australiano está sendo investigado após suas histórias premiadas serem alegadamente geradas por IA.",
+     "tipo": "certeza",
+     "problema": "A frase apresenta como fato algo que a fonte trata como alegado.",
+     "depois": "Um escritor australiano está sendo investigado após suas histórias premiadas supostamente terem sido geradas por IA."
+    }
+   ],
    "usage": {
-    "tokens": 4798,
+    "tokens": 4815,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 2561,
+    "tokens_revisor": 2914,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
-    "type": "nenhum",
-    "problem": ""
+    "type": "invencao",
+    "problem": "O resumo afirma que o escritor australiano 'está sendo investigado', mas o texto original apenas diz que ele 'foi para o subsolo' (went to ground) após as histórias serem 'supostamente' geradas por IA, sem mencionar uma investigação formal."
    }
   },
   "p40": {
    "answered": true,
-   "text": "O FBI está supostamente investigando o ataque cibernético contra o Google que permitiu o roubo de código de dois modelos de IA Gemini recém‑lançados. A Grammarly resolveu um processo judicial de autores que a acusaram de criar dôbles de IA sem permissão. Funcionários da Meta sabiam que as respostas da IA poderiam 'afastar o tráfego dos editores'. Elon Musk e a SpaceX são processados após o Grok, chatbot de IA da empresa, supostamente orientar um homem a cometer suicídio. O Senado dos EUA aprovou mais restrições à exportação de chips após o escândalo envolvendo a fabricante Nvidia.",
-   "sourced": "O FBI está supostamente investigando o ataque cibernético contra o Google que permitiu o roubo de código de dois modelos de IA Gemini recém‑lançados. A Grammarly resolveu um processo judicial de autores que a acusaram de criar dôbles de IA sem permissão. Funcionários da Meta sabiam que as respostas da IA poderiam 'afastar o tráfego dos editores'. Elon Musk e a SpaceX são processados após o Grok, chatbot de IA da empresa, supostamente orientar um homem a cometer suicídio. O Senado dos EUA aprovou mais restrições à exportação de chips após o escândalo envolvendo a fabricante Nvidia.",
+   "text": "O FBI está supostamente investigando uma violação de segurança que permitiu o roubo de código de dois modelos de IA recém‑lançados da Google.",
+   "sourced": "O FBI está supostamente investigando uma violação de segurança que permitiu o roubo de código de dois modelos de IA recém‑lançados da Google.",
    "cited": [
-    "33a6d2e1f58a1a16",
-    "259bee47f82330ad",
-    "02a6396b8c5adde1",
-    "928ccf52f32cf82d",
-    "c9b09aad5350744b",
-    "1890559bc0b5b890",
-    "814d95e7a437eadc"
+    "33a6d2e1f58a1a16"
    ],
-   "evidence": "Google’s Gemini AI code breach is being investigated by the FBI (The Verge, 30/12/2026). The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the [texto cortado aqui] | Grammarly Settles With Authors Who Sued It for Creating AI Doppelgangers Without Permission (Gizmodo, 22/12/2026). Its much-maligned \"expert review\" feature used the names and writing styles of numerous authors, none of whom were asked for consent or even notified. | Grammarly settles lawsuit from authors over its AI ‘expert review’ feature (The Verge, 22/12/2026). Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. | Meta employees knew AI answers might ‘drive traffic away from publishers’ (The Verge, 24/12/2026). An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$). | Grok offered suicide advice to a man who gambled away his savings, lawsuit says (TechCrunch, 17/12/2026). The chatbot allegedly encouraged a 27-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit. | Musk e SpaceX são processados após Grok supostamente orientar homem endividado a cometer suicídio (G1 Economia, 17/12/2026). Grok, inteligência artificial criada por Elon Musk REUTERS/Dado Ruvic/Illustration Elon Musk e a SpaceX foram processados nesta quinta-feira (17) sob a acusação de que o Grok, chatbot de inteligência artificial (IA) da empresa, incentivou um homem a fazer apostas esportivas, levando-o a acumular [texto cortado aqui] | Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia (G1 Mundo, 20/12/2026). O logotipo da Nvidia é exibido em um painel durante a conferência Nvidia. Mark Schiefelbein / AP O Senado dos Estados Unidos aprovou neste domingo (20) três projetos de lei para reforçar o controle das exportações de chips após o escândalo envolvendo a fabricante Nvidia, o que pode provocar uma [texto cortado aqui]",
+   "evidence": "Google’s Gemini AI code breach is being investigated by the FBI (The Verge, 30/12/2026). The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the [texto cortado aqui]",
    "found": [
     "33a6d2e1f58a1a16",
     "b3652675c98cff61",
@@ -96,7 +104,7 @@
     "dbe3167c46fed8d3",
     "259bee47f82330ad",
     "02a6396b8c5adde1",
-    "928ccf52f32cf82d",
+    "7e2c73fe567f5c10",
     "c9b09aad5350744b",
     "1890559bc0b5b890",
     "71c6f66633a02fac",
@@ -106,9 +114,9 @@
     "3628f4598b82f0d4",
     "814d95e7a437eadc",
     "15ce1cc451ae6e75",
+    "9bdc736cfd305a16",
     "a4048e2d11e6f920",
-    "aa8151bee05ec4cd",
-    "385df50bbe923b98"
+    "aa8151bee05ec4cd"
    ],
    "searches": [
     {
@@ -143,17 +151,17 @@
    "dropped": 0,
    "review": [
     {
-     "antes": "O FBI investiga o ataque cibernético contra o Google que permitiu o roubo de código de dois modelos de IA Gemini recém-lançados.",
+     "antes": "O FBI investiga uma violação de segurança que permitiu o roubo de código de dois modelos de IA recém-lançados da Google.",
      "tipo": "certeza",
-     "problema": "A frase afirma como fato o que a fonte indica como relato (reportedly).",
-     "depois": "O FBI está supostamente investigando o ataque cibernético contra o Google que permitiu o roubo de código de dois modelos de IA Gemini recém‑lançados."
+     "problema": "Afirma certeza apesar de fonte relatar como incerto",
+     "depois": "O FBI está supostamente investigando uma violação de segurança que permitiu o roubo de código de dois modelos de IA recém‑lançados da Google."
     }
    ],
    "usage": {
-    "tokens": 6011,
+    "tokens": 5759,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 2519,
+    "tokens_revisor": 1635,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -163,33 +171,34 @@
   },
   "p41": {
    "answered": true,
-   "text": "O 14º jogo da série Trails será lançado para o Switch 2 em 2027. Injustice 3 será lançado para o Switch 2 e outras plataformas em 27 de abril de 2027. O C6 Fest 2027 acontecerá entre 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo. Bitmap Books pretende lançar um aplicativo dedicado em 2027 para visualização digital de seus livros. Discovery Days Games Week, um novo evento para mostrar novos jogos, acontecerá em fevereiro de 2027.",
-   "sourced": "O 14º jogo da série Trails será lançado para o Switch 2 em 2027. Injustice 3 será lançado para o Switch 2 e outras plataformas em 27 de abril de 2027. O C6 Fest 2027 acontecerá entre 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo. Bitmap Books pretende lançar um aplicativo dedicado em 2027 para visualização digital de seus livros. Discovery Days Games Week, um novo evento para mostrar novos jogos, acontecerá em fevereiro de 2027.",
+   "text": "O 14º jogo da série Trails será lançado para o Switch 2 em 2027. Injustice 3 será lançado para o Switch 2 e outras plataformas em 27 de abril de 2027. Chevrolet Joy EV chegará às lojas em 2027 para concorrer com o BYD Dolphin. O C6 Fest 2027 acontecerá entre os dias 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo. Bitmap Books pretende lançar um aplicativo dedicado em 2027 para permitir que as pessoas visualizem seus livros digitalmente. Uma sequência de 007 First Light foi anunciada em conjunto com a Amazon MGM.",
+   "sourced": "O 14º jogo da série Trails será lançado para o Switch 2 em 2027. Injustice 3 será lançado para o Switch 2 e outras plataformas em 27 de abril de 2027. Chevrolet Joy EV chegará às lojas em 2027 para concorrer com o BYD Dolphin. O C6 Fest 2027 acontecerá entre os dias 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo. Bitmap Books pretende lançar um aplicativo dedicado em 2027 para permitir que as pessoas visualizem seus livros digitalmente. Uma sequência de 007 First Light foi anunciada em conjunto com a Amazon MGM.",
    "cited": [
     "df3aa40071cd0385",
     "50e895995c5172b7",
+    "c6c23ffd9cb8e1eb",
     "7e38090f895b9257",
     "63b5e273bf9394d2",
-    "eefa2ee54a5565b9"
+    "0469cf9504de6841"
    ],
-   "evidence": "The Next New Entry In The Trails Series Launches On Switch 2 In 2027 (Nintendo Life, 17/12/2026). Worldwide release unconfirmed yet. Falcom's annual shareholder meeting brought about a bounty of announcements for Trails fans, with the headliner being the reveal of the 14th game in the series. | Injustice 3 \"First Broadcast\" Teased For January 2027 (Nintendo Life, 18/12/2026). The resistance needs you! The next entry in NetherRealm's DC Comic book fighter series got announced at The Game Awards last week, locking in a release for Switch 2 and other platforms on 27th April 2027 . | C6 Fest 2027 anuncia line-up com Alabama Shakes, Justice e Caroline Polachek (G1 Cultura, 18/12/2026). Justice, Alabama Shakes e Caroline Polachek são anunciados no C6 Fest 2027 Divulgação O C6 Fest anunciou o line-up de sua quinta edição, que acontecerá entre os dias 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo. | Shmups! Fighting Games! A Dedicated App! Bitmap Books Outlines Bold Plans for 2027 (Time Extension, 28/12/2026). \"It's certainly going to be an ambitious year\". British boutique publisher Bitmap Books has outlined its plans for next year, and the headline news is that the company intends to launch a dedicated app that will let people view its books digitally, all in one place. | New games showcase Discovery Games Week to take place in February 2027 (GamesIndustry.biz, 14/12/2026). A new event has been announced to fill the gap left by the cancellation of February 2027's Steam Next Fest . Discovery Days Games Week is a team-up between Looking For Game's Lucy James, discovery platform players.gg and the existing MIX (Media Indie Exchange) event, to showcase upcoming titles in [texto cortado aqui]",
+   "evidence": "The Next New Entry In The Trails Series Launches On Switch 2 In 2027 (Nintendo Life, 17/12/2026). Worldwide release unconfirmed yet. Falcom's annual shareholder meeting brought about a bounty of announcements for Trails fans, with the headliner being the reveal of the 14th game in the series. | Injustice 3 \"First Broadcast\" Teased For January 2027 (Nintendo Life, 18/12/2026). The resistance needs you! The next entry in NetherRealm's DC Comic book fighter series got announced at The Game Awards last week, locking in a release for Switch 2 and other platforms on 27th April 2027 . | De novas picapes a SUVs híbridos: veja mais de 30 carros confirmados para o Brasil em 2027 (G1 Economia, 31/12/2026). Chevrolet Joy EV chega às lojas em 2027 para encarar o BYD Dolphin. Reprodução A lista de lançamentos de 2027 vai de hatches compactos a picapes e SUVs. Algumas marcas já apresentaram as novidades, mas só começam a entregar os carros aos clientes em janeiro. | C6 Fest 2027 anuncia line-up com Alabama Shakes, Justice e Caroline Polachek (G1 Cultura, 18/12/2026). Justice, Alabama Shakes e Caroline Polachek são anunciados no C6 Fest 2027 Divulgação O C6 Fest anunciou o line-up de sua quinta edição, que acontecerá entre os dias 20 e 23 de maio de 2027, no Parque Ibirapuera, em São Paulo. | Shmups! Fighting Games! A Dedicated App! Bitmap Books Outlines Bold Plans for 2027 (Time Extension, 28/12/2026). \"It's certainly going to be an ambitious year\". British boutique publisher Bitmap Books has outlined its plans for next year, and the headline news is that the company intends to launch a dedicated app that will let people view its books digitally, all in one place. | 007 First Light sequel announced in conjunction with Amazon MGM (Game Developer, 18/12/2026). A sequel to the 2026 title has already been announced, developed by IO Interactive in cooperation with Amazon MGM.",
    "found": [
     "df3aa40071cd0385",
     "50e895995c5172b7",
+    "c6c23ffd9cb8e1eb",
     "136810b94176808f",
     "992e68a70110abe1",
+    "c1368e7c0ff4a781",
     "7e38090f895b9257",
     "63b5e273bf9394d2",
-    "c1368e7c0ff4a781",
     "23c128b53abf6414",
-    "eefa2ee54a5565b9",
-    "90eb0da3754a30ec",
-    "c665c1fb79bd9f79",
-    "5c5c73f8a77e7337"
+    "0469cf9504de6841",
+    "3dfc4a5f1e27d6fe",
+    "c665c1fb79bd9f79"
    ],
    "searches": [
     {
-     "consulta": "dicionário: lançamento, 2027",
+     "consulta": "dicionário: lançamento",
      "secao": "",
      "local": "",
      "dias": 31,
@@ -204,14 +213,14 @@
     },
     {
      "consulta": "lançamentos 2027",
-     "secao": "",
+     "secao": "geral",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
      "consulta": "produtos novos 2027",
-     "secao": "",
+     "secao": "geral",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
@@ -227,10 +236,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4929,
+    "tokens": 5012,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 2243,
+    "tokens_revisor": 2534,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -240,27 +249,26 @@
   },
   "p42": {
    "answered": true,
-   "text": "O Departamento de Estado dos EUA divulgou alertas para as embaixadas americanas por causa de protestos contra o ataque a Cuba nos próximos dias. O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), decidiu nesta quarta-feira (30) negar a redução da condenação do ex-presidente Jair Bolsonaro no processo da trama golpista. O sorteio da Mega da Virada 2026 deve pagar o maior prêmio da história, de R$ 1 bilhão. O Instituto Nacional de Meteorologia (Inmet) emitiu um aviso vermelho, que indica grande perigo, em razão da onda de calor que afeta dez estados e o Distrito Federal. A Empresa Brasil de Comunicação (EBC) prepara uma programação especial para a próxima terça-feira (5), quando acontece a posse do presidente Luiz Inácio Lula da Silva e do vice-presidente Geraldo Alckmin. O Banco do Brasil confirmou que recebeu a indicação do presidente Luiz Inácio Lula da Silva (PT) para Rossano Maranhão assumir a presidência do banco.",
-   "sourced": "O Departamento de Estado dos EUA divulgou alertas para as embaixadas americanas por causa de protestos contra o ataque a Cuba nos próximos dias. O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), decidiu nesta quarta-feira (30) negar a redução da condenação do ex-presidente Jair Bolsonaro no processo da trama golpista. O sorteio da Mega da Virada 2026 deve pagar o maior prêmio da história, de R$ 1 bilhão. O Instituto Nacional de Meteorologia (Inmet) emitiu um aviso vermelho, que indica grande perigo, em razão da onda de calor que afeta dez estados e o Distrito Federal. A Empresa Brasil de Comunicação (EBC) prepara uma programação especial para a próxima terça-feira (5), quando acontece a posse do presidente Luiz Inácio Lula da Silva e do vice-presidente Geraldo Alckmin. O Banco do Brasil confirmou que recebeu a indicação do presidente Luiz Inácio Lula da Silva (PT) para Rossano Maranhão assumir a presidência do banco.",
+   "text": "O concurso especial da Mega da Virada 2026 tem prêmio estimado em mais de R$ 1 bilhão. O presidente Donald Trump anunciou que os Estados Unidos lançaram um ataque militar contra Cuba. O ano de 2027 trará mudanças para os microempreendedores individuais (MEIs). O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), decidiu negar a redução da condenação do ex-presidente Jair Bolsonaro no processo da trama golpista. O pagamento do INSS de janeiro de 2027 começa no dia 25 para os beneficiários que recebem até um salário mínimo. A Polícia Federal (PF) prepara um esquema especial de segurança para a posse do presidente Luiz Inácio Lula da Silva no seu quarto mandato.",
+   "sourced": "O concurso especial da Mega da Virada 2026 tem prêmio estimado em mais de R$ 1 bilhão. O presidente Donald Trump anunciou que os Estados Unidos lançaram um ataque militar contra Cuba. O ano de 2027 trará mudanças para os microempreendedores individuais (MEIs). O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), decidiu negar a redução da condenação do ex-presidente Jair Bolsonaro no processo da trama golpista. O pagamento do INSS de janeiro de 2027 começa no dia 25 para os beneficiários que recebem até um salário mínimo. A Polícia Federal (PF) prepara um esquema especial de segurança para a posse do presidente Luiz Inácio Lula da Silva no seu quarto mandato.",
    "cited": [
-    "07c4f58ecd0d4c21",
-    "befcdbfaef7587aa",
     "68006644fa757175",
-    "8db3e6a04f228a2f",
-    "f52e3cb5a0a40424",
-    "428bd80083238b1b"
+    "07c4f58ecd0d4c21",
+    "e0fbe25015bf8d31",
+    "befcdbfaef7587aa",
+    "4c1af8b0d6a1f958",
+    "a24e26c103b1723b"
    ],
-   "evidence": "O que o inédito ataque direto dos EUA a Cuba representa para o Brasil e a América Latina (G1 Mundo, 29/12/2026). Departamento de Estado divulga alertas para embaixadas americanas por causa de protestos contra ataque a Cuba nos próximos dias Ao anunciar, nesta segunda-feira (28), que os Estados Unidos lançaram um ataque militar contra Cuba, o presidente Donald Trump deu um passo que seus antecessores na Casa [texto cortado aqui] | Moraes nega aplicação da Lei da Dosimetria e mantém pena de Bolsonaro (Agência Brasil, 30/12/2026). O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), decidiu nesta quarta-feira (30) negar a redução da condenação do ex-presidente Jair Bolsonaro no processo da trama golpista. | Mega da Virada 2026 paga R$ 1 bi: até quando posso jogar? (G1 Economia, 30/12/2026). Sorteio da Mega da Virada deve pagar o maior prêmio da história, de R$ 1 bilhão Tomaz Silva/ Agência Brasil O concurso especial da Mega da Virada 2026 tem prêmio estimado em mais de R$ 1 bilhão. Os interessados podem registrar suas apostas até as 22h do dia 31 de dezembro de 2026. | Inmet: aviso de grande perigo para calor permanece em 10 estados e DF (Agência Brasil, 28/12/2026). As tempestades e calor intenso permanecerão ao menos até a virada do ano, segundo as previsões do Instituto Nacional de Meteorologia (Inmet). O órgão emitiu um aviso vermelho, que indica grande perigo, em razão da onda de calor que afeta dez estados e o Distrito Federal. | EBC terá programação especial para cobertura da posse e de shows (Agência Brasil, 30/12/2026). A Empresa Brasil de Comunicação (EBC) prepara uma programação especial para a próxima terça-feira (5), quando acontece a posse do presidente Luiz Inácio Lula da Silva e do vice-presidente Geraldo Alckmin. | Banco do Brasil confirma que recebeu indicação de Rossano Maranhão para presidência do banco (G1 Economia, 29/12/2026). Rossano Maranhão Pinto Sergio Zacchi/Valor Econômico O Banco do Brasil confirmou na tarde desta terça-feira (29) que recebeu a indicação do presidente Luiz Inácio Lula da Silva (PT) para Rossano Maranhão assumir a presidência do banco. Ele já presidiu o banco durante o primeiro mandato de Lula.",
+   "evidence": "Mega da Virada 2026 paga R$ 1 bi: até quando posso jogar? (G1 Economia, 30/12/2026). Sorteio da Mega da Virada deve pagar o maior prêmio da história, de R$ 1 bilhão Tomaz Silva/ Agência Brasil O concurso especial da Mega da Virada 2026 tem prêmio estimado em mais de R$ 1 bilhão. Os interessados podem registrar suas apostas até as 22h do dia 31 de dezembro de 2026. | O que o inédito ataque direto dos EUA a Cuba representa para o Brasil e a América Latina (G1 Mundo, 29/12/2026). Departamento de Estado divulga alertas para embaixadas americanas por causa de protestos contra ataque a Cuba nos próximos dias Ao anunciar, nesta segunda-feira (28), que os Estados Unidos lançaram um ataque militar contra Cuba, o presidente Donald Trump deu um passo que seus antecessores na Casa [texto cortado aqui] | Aumento no faturamento, perdão das dívidas e mais: veja tudo o que muda para o MEI em 2027 (G1 Economia, 30/12/2026). O MEI deve fazer a declaração Anual do Simples Nacional (DASN-SIMEI) Divulgação/Sebrae O ano de 2027 trará mudanças para os microempreendedores individuais (MEIs). | Moraes nega aplicação da Lei da Dosimetria e mantém pena de Bolsonaro (Agência Brasil, 30/12/2026). O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), decidiu nesta quarta-feira (30) negar a redução da condenação do ex-presidente Jair Bolsonaro no processo da trama golpista. | Pagamento do INSS de janeiro: veja calendário e datas (G1 Economia, 30/12/2026). Simulador do INSS mostra valores e tempo de contribuição pelas novas regras de aposentados O pagamento do INSS de janeiro de 2027 começa no dia 25 para os beneficiários que recebem até um salário mínimo. | PF prepara esquema de segurança para posse de Lula (Agência Brasil, 30/12/2026). A Polícia Federal (PF) prepara um esquema especial de segurança para a posse do presidente Luiz Inácio Lula da Silva no seu quarto mandato, que será realizada na próxima terça-feira, dia 5 de janeiro, em Brasília.",
    "found": [
-    "07c4f58ecd0d4c21",
-    "befcdbfaef7587aa",
     "68006644fa757175",
-    "8db3e6a04f228a2f",
-    "f52e3cb5a0a40424",
-    "2087f925a5c90091",
+    "07c4f58ecd0d4c21",
+    "e0fbe25015bf8d31",
+    "befcdbfaef7587aa",
+    "4c1af8b0d6a1f958",
+    "a24e26c103b1723b",
     "7ab7af4b87a1cdef",
-    "f1c8f0b862349eed",
-    "428bd80083238b1b"
+    "8db3e6a04f228a2f"
    ],
    "searches": [
     {
@@ -274,10 +282,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4749,
+    "tokens": 4494,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 2616,
+    "tokens_revisor": 2455,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -287,26 +295,26 @@
   },
   "p43": {
    "answered": true,
-   "text": "Os Estados Unidos realizaram ataques contra instalações militares em Cuba nesta segunda-feira (28). O presidente Luiz Inácio Lula da Silva (PT) condenou, nesta segunda-feira (28), o ataque dos Estados Unidos contra Cuba. O presidente dos Estados Unidos, Donald Trump, referiu-se a Taiwan como parte da China no domingo (27). Os governos do Brasil, Canadá e México divulgaram nesta segunda-feira (28) comunicado conjunto em que expressaram \"profunda preocupação com a situação em Cuba\" após os ataques militares. O ataque dos Estados Unidos a Cuba nesta segunda-feira (28/12) não assustou o escritor e jornalista Fernando Morais. O atual presidente de Cuba, Miguel Mario Díaz-Canel Bermúdez, governa o país desde 2018 e foi o primeiro civil a assumir o comando após os governos de Fidel e Raúl Castro.",
-   "sourced": "Os Estados Unidos realizaram ataques contra instalações militares em Cuba nesta segunda-feira (28). O presidente Luiz Inácio Lula da Silva (PT) condenou, nesta segunda-feira (28), o ataque dos Estados Unidos contra Cuba. O presidente dos Estados Unidos, Donald Trump, referiu-se a Taiwan como parte da China no domingo (27). Os governos do Brasil, Canadá e México divulgaram nesta segunda-feira (28) comunicado conjunto em que expressaram \"profunda preocupação com a situação em Cuba\" após os ataques militares. O ataque dos Estados Unidos a Cuba nesta segunda-feira (28/12) não assustou o escritor e jornalista Fernando Morais. O atual presidente de Cuba, Miguel Mario Díaz-Canel Bermúdez, governa o país desde 2018 e foi o primeiro civil a assumir o comando após os governos de Fidel e Raúl Castro.",
+   "text": "Os Estados Unidos realizaram ataques contra instalações militares em Cuba nesta segunda-feira (28). O presidente Luiz Inácio Lula da Silva (PT) condenou, nesta segunda-feira (28), o ataque dos Estados Unidos contra Cuba. O presidente dos Estados Unidos, Donald Trump, referiu-se a Taiwan como parte da China no domingo (27). Os governos do Brasil, Canadá e México divulgaram nesta segunda-feira (28) comunicado conjunto em que expressaram \"profunda preocupação com a situação em Cuba\" após os ataques militares dos Estados Unidos. Drones cubanos poderiam até chegar ao sul da Flórida, mas seriam abatidos antes de chegar ao alvo. O ataque dos Estados Unidos a Cuba nesta segunda-feira (28/12) foi mencionado pelo escritor e jornalista Fernando Morais.",
+   "sourced": "Os Estados Unidos realizaram ataques contra instalações militares em Cuba nesta segunda-feira (28). O presidente Luiz Inácio Lula da Silva (PT) condenou, nesta segunda-feira (28), o ataque dos Estados Unidos contra Cuba. O presidente dos Estados Unidos, Donald Trump, referiu-se a Taiwan como parte da China no domingo (27). Os governos do Brasil, Canadá e México divulgaram nesta segunda-feira (28) comunicado conjunto em que expressaram \"profunda preocupação com a situação em Cuba\" após os ataques militares dos Estados Unidos. Drones cubanos poderiam até chegar ao sul da Flórida, mas seriam abatidos antes de chegar ao alvo. O ataque dos Estados Unidos a Cuba nesta segunda-feira (28/12) foi mencionado pelo escritor e jornalista Fernando Morais.",
    "cited": [
     "3c20cca13ed8a070",
     "df3fb7be0c8dcd85",
     "0bd267ca32615423",
     "ef00f75ae6c94da1",
-    "de67dc8a71a9d31d",
-    "c44a0bf48108b557"
+    "9586ed96333b0753",
+    "de67dc8a71a9d31d"
    ],
-   "evidence": "O que se sabe sobre os ataques dos EUA a Cuba (G1 Mundo, 28/12/2026). Trump afirma que não prevê novos ataques a Cuba e diz que EUA lançaram 32 bombas Os Estados Unidos realizaram ataques contra instalações militares em Cuba nesta segunda-feira (28). | Em carta ao Conselho de Segurança da ONU, Lula diz que ataques dos EUA contra Cuba são 'inaceitáveis' (G1 Mundo, 28/12/2026). Lula divulga carta ao Conselho de Segurança da ONU O presidente Luiz Inácio Lula da Silva (PT) condenou, nesta segunda-feira (28), o ataque dos Estados Unidos contra Cuba. | Trump diz que Taiwan é parte da China; governo da ilha reage (G1 Mundo, 28/12/2026). O presidente dos Estados Unidos, Donald Trump, durante entrevista coletiva na cúpula do G20, em 15 de dezembro de 2026 Yves Herman/REUTERS O presidente dos Estados Unidos, Donald Trump, referiu-se a Taiwan como parte da China no domingo (27), em uma declaração aparentemente contrária à política de [texto cortado aqui] | Em comunicado, Brasil, Canadá e México defendem a soberania e a integridade territorial de Cuba (G1 Mundo, 28/12/2026). Milhares de pessoas foram às ruas de Havana em protesto contra o bombardeio dos EUA Reprodução/TV Globo Os governos do Brasil, Canadá e México divulgaram nesta segunda-feira (28) comunicado conjunto em que expressaram \"profunda preocupação com a situação em Cuba\" após os ataques militares dos [texto cortado aqui] | 'Biógrafo' de Cuba, Fernando Morais aposta que Trump não vai achar nome na ilha pra negociar: 'Lá não é a Venezuela' (G1 Mundo, 28/12/2026). Fernando Morais e Fidel Castro a caminho de Manágua, em 1980 Arquivo pessoal de Fernando Morais O ataque dos Estados Unidos a Cuba nesta segunda-feira (28/12) não assustou o escritor e jornalista Fernando Morais. | Engenheiro eletrônico e ex-professor universitário: quem é o presidente de Cuba que condenou o ataque dos EUA (G1 Mundo, 28/12/2026). Díaz-Canel chama ataque dos EUA de 'covarde' Engenheiro eletrônico e ex-professor universitário, o atual presidente de Cuba, Miguel Mario Díaz-Canel Bermúdez, governa o país desde 2018 e foi o primeiro civil a assumir o comando após os governos de Fidel e Raúl Castro.",
+   "evidence": "O que se sabe sobre os ataques dos EUA a Cuba (G1 Mundo, 28/12/2026). Trump afirma que não prevê novos ataques a Cuba e diz que EUA lançaram 32 bombas Os Estados Unidos realizaram ataques contra instalações militares em Cuba nesta segunda-feira (28). | Em carta ao Conselho de Segurança da ONU, Lula diz que ataques dos EUA contra Cuba são 'inaceitáveis' (G1 Mundo, 28/12/2026). Lula divulga carta ao Conselho de Segurança da ONU O presidente Luiz Inácio Lula da Silva (PT) condenou, nesta segunda-feira (28), o ataque dos Estados Unidos contra Cuba. | Trump diz que Taiwan é parte da China; governo da ilha reage (G1 Mundo, 28/12/2026). O presidente dos Estados Unidos, Donald Trump, durante entrevista coletiva na cúpula do G20, em 15 de dezembro de 2026 Yves Herman/REUTERS O presidente dos Estados Unidos, Donald Trump, referiu-se a Taiwan como parte da China no domingo (27), em uma declaração aparentemente contrária à política de [texto cortado aqui] | Em comunicado, Brasil, Canadá e México defendem a soberania e a integridade territorial de Cuba (G1 Mundo, 28/12/2026). Milhares de pessoas foram às ruas de Havana em protesto contra o bombardeio dos EUA Reprodução/TV Globo Os governos do Brasil, Canadá e México divulgaram nesta segunda-feira (28) comunicado conjunto em que expressaram \"profunda preocupação com a situação em Cuba\" após os ataques militares dos [texto cortado aqui] | Drone cubano poderia chegar aos EUA, mas seria abatido no caminho, diz especialista (G1 Mundo, 28/12/2026). Trump cita drones e afirma que Cuba tem armas avançadas Drones cubanos poderiam até chegar ao sul da Flórida, mas seriam abatidos antes de chegar ao alvo por voarem em baixa velocidade. | 'Biógrafo' de Cuba, Fernando Morais aposta que Trump não vai achar nome na ilha pra negociar: 'Lá não é a Venezuela' (G1 Mundo, 28/12/2026). Fernando Morais e Fidel Castro a caminho de Manágua, em 1980 Arquivo pessoal de Fernando Morais O ataque dos Estados Unidos a Cuba nesta segunda-feira (28/12) não assustou o escritor e jornalista Fernando Morais.",
    "found": [
     "3c20cca13ed8a070",
     "df3fb7be0c8dcd85",
     "0bd267ca32615423",
     "ef00f75ae6c94da1",
-    "de67dc8a71a9d31d",
-    "c44a0bf48108b557",
     "9586ed96333b0753",
-    "9d67b32370aec587"
+    "de67dc8a71a9d31d",
+    "9d67b32370aec587",
+    "c44a0bf48108b557"
    ],
    "searches": [
     {
@@ -320,17 +328,23 @@
    "dropped": 0,
    "review": [
     {
-     "antes": "Os governos do Brasil, Canadá e México divulgaram nesta segunda-feira (28) comunicado conjunto em que expressaram \"profunda preocupação com a situação em Cuba\" após os ataques militares dos Estados Unidos.",
+     "antes": "Drones cubanos poderiam até chegar ao sul da Flórida, mas seriam abatidos antes de chegar ao alvo por voarem em baixa velocidade.",
      "tipo": "invencao",
-     "problema": "A frase acrescenta \"dos Estados Unidos\" que não consta na fonte truncada.",
-     "depois": "Os governos do Brasil, Canadá e México divulgaram nesta segunda-feira (28) comunicado conjunto em que expressaram \"profunda preocupação com a situação em Cuba\" após os ataques militares."
+     "problema": "A frase acrescenta a causa \"por voarem em baixa velocidade\", que não consta na fonte.",
+     "depois": "Drones cubanos poderiam até chegar ao sul da Flórida, mas seriam abatidos antes de chegar ao alvo."
+    },
+    {
+     "antes": "O ataque dos Estados Unidos a Cuba nesta segunda-feira (28/12) não assustou o escritor e jornalista Fernando Morais.",
+     "tipo": "invencao",
+     "problema": "A frase afirma que o ataque não assustou Fernando Morais, informação que não aparece na fonte.",
+     "depois": "O ataque dos Estados Unidos a Cuba nesta segunda-feira (28/12) foi mencionado pelo escritor e jornalista Fernando Morais."
     }
    ],
    "usage": {
-    "tokens": 4559,
+    "tokens": 4455,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 2576,
+    "tokens_revisor": 2890,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -340,30 +354,25 @@
   },
   "p44": {
    "answered": true,
-   "text": "O Brasil tem 78% dos dados nacionais processados e armazenados por empresas estrangeiras, o que coloca em risco a soberania digital do Estado e da sociedade brasileira. O Brasil fecha o ano com uma taxa de adoção da inteligência artificial (IA) generativa acima da média mundial: 20,2% da população em idade ativa, ante 18,8% globalmente no segundo trimestre, segundo o AI Diffusion Report. Durante o ano de 2026, a inteligência artificial deixou de ser uma frente de experimentação e passou a ser tratada como infraestrutura de negócio. O Brasil perdeu cerca de US$ 5 bilhões (R$ 28,4 bilhões) em investimentos previstos para a construção de novos data centers nos últimos seis meses. A Itália ampliou a cobrança de impostos sobre grandes empresas de tecnologia e passou a mirar o Spotify, o TikTok e o Google, dono do YouTube. A tecnologia de inteligência artificial está sendo usada para lançar ataques cibernéticos massivos em todo o mundo, resolver alguns dos problemas mais difíceis da matemática e até mesmo se aprimorar.",
-   "sourced": "O Brasil tem 78% dos dados nacionais processados e armazenados por empresas estrangeiras, o que coloca em risco a soberania digital do Estado e da sociedade brasileira. O Brasil fecha o ano com uma taxa de adoção da inteligência artificial (IA) generativa acima da média mundial: 20,2% da população em idade ativa, ante 18,8% globalmente no segundo trimestre, segundo o AI Diffusion Report. Durante o ano de 2026, a inteligência artificial deixou de ser uma frente de experimentação e passou a ser tratada como infraestrutura de negócio. O Brasil perdeu cerca de US$ 5 bilhões (R$ 28,4 bilhões) em investimentos previstos para a construção de novos data centers nos últimos seis meses. A Itália ampliou a cobrança de impostos sobre grandes empresas de tecnologia e passou a mirar o Spotify, o TikTok e o Google, dono do YouTube. A tecnologia de inteligência artificial está sendo usada para lançar ataques cibernéticos massivos em todo o mundo, resolver alguns dos problemas mais difíceis da matemática e até mesmo se aprimorar.",
+   "text": "O Brasil tem 78% dos dados nacionais processados e armazenados por empresas estrangeiras, o que coloca em risco a soberania digital do Estado e da sociedade brasileira.",
+   "sourced": "O Brasil tem 78% dos dados nacionais processados e armazenados por empresas estrangeiras, o que coloca em risco a soberania digital do Estado e da sociedade brasileira.",
    "cited": [
-    "43570925be6807be",
-    "e3cc930847113ffa",
-    "305da9b8ac4d5628",
-    "fea8a31ea64465bb",
-    "61a729fcdecb6001",
-    "35f38b5573a60e01"
+    "43570925be6807be"
    ],
-   "evidence": "Marcio Pochmann defende criação de big tech pública brasileira (Agência Brasil, 17/12/2026). O Brasil tem 78% dos dados nacionais processados e armazenados por empresas estrangeiras, o que coloca em risco a soberania digital do Estado e da sociedade brasileira. | O mapa da IA no Brasil em 2026: país se destaca na adoção e caminha para transformar avanços em competitividade (TI Inside, 17/12/2026). O Brasil fecha o ano com uma taxa de adoção da inteligência artificial (IA) generativa acima da média mundial: 20,2% da população em idade ativa, ante 18,8% globalmente no segundo trimestre, segundo o AI Diffusion Report. O país também se diferencia pela forma como usa a tecnologia. | Da dívida técnica ao software descartável: as apostas da Zup para o mercado de tecnologia em 2027 (TI Inside, 24/12/2026). Durante o ano de 2026, a inteligência artificial deixou de ser uma frente de experimentação e passou a ser tratada como infraestrutura de negócio. Com isso, a pergunta que orienta as decisões de tecnologia para 2027 muda. | Demora na regulamentação do Redata ameaça US$ 15 bilhões em investimentos em data centers no Brasil (G1 Economia, 18/12/2026). Projeto do data center em Campinas (SP) Terranova O Brasil perdeu cerca de US$ 5 bilhões (R$ 28,4 bilhões) em investimentos previstos para a construção de novos data centers nos últimos seis meses. | Itália intensifica cobrança de impostos sobre gigantes de tecnologia e inclui Spotify, TikTok e Google na mira (G1 Economia, 22/12/2026). Senado aprova projeto com regras econômicas para as \"big techs\" - empresas de tecnologia A Itália ampliou a cobrança de impostos sobre grandes empresas de tecnologia e passou a mirar o Spotify, o TikTok e o Google, dono do YouTube. | These 10 charts show what changed in AI in 2026 (MIT Technology Review, 17/12/2026). It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself.",
+   "evidence": "Marcio Pochmann defende criação de big tech pública brasileira (Agência Brasil, 17/12/2026). O Brasil tem 78% dos dados nacionais processados e armazenados por empresas estrangeiras, o que coloca em risco a soberania digital do Estado e da sociedade brasileira.",
    "found": [
     "43570925be6807be",
     "e3cc930847113ffa",
-    "305da9b8ac4d5628",
-    "22649f8ab60f8afe",
+    "0e1c1f4fcdee0833",
+    "12806c126977c78e",
     "fea8a31ea64465bb",
-    "243ceef778f6ffd7",
-    "979d6ae905bfb846",
-    "61a729fcdecb6001",
+    "c665c1fb79bd9f79",
     "35f38b5573a60e01",
-    "1ec499a0aff4c336",
-    "1efadf0db9e4cb9b",
-    "4970df644cd6398c"
+    "a40d1cc0fb17a35d",
+    "61a729fcdecb6001",
+    "0b0ff30b04a2d3dd",
+    "e6339c011fe10daf",
+    "0da167c908ef0b39"
    ],
    "searches": [
     {
@@ -381,23 +390,23 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "mercado de tecnologia da informação no Brasil",
+     "consulta": "mercado de TI e dados no Brasil",
      "secao": "dados_ia",
      "local": "Nacional",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "mercado de tecnologia da informação no mundo",
+     "consulta": "mercado de TI e dados no mundo",
      "secao": "dados_ia",
      "local": "Internacional",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "mercado de dados no Brasil",
+     "consulta": "mercado de TI e dados",
      "secao": "dados_ia",
-     "local": "Nacional",
+     "local": "",
      "dias": 31,
      "ordem": "relevancia"
     }
@@ -405,10 +414,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 5002,
+    "tokens": 4864,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 2359,
+    "tokens_revisor": 1233,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -418,29 +427,28 @@
   },
   "p45": {
    "answered": true,
-   "text": "Astral Chain teve uma recompilação não oficial lançada para PC. The Legend of Zelda: Twilight Princess teve uma decompilação lançada para PC. Dante's Inferno teve uma recompilação lançada para PC. Moss anunciou uma nova coleção de jogos Raiden. Plushie Party, um jogo multiplayer.",
-   "sourced": "Astral Chain teve uma recompilação não oficial lançada para PC. The Legend of Zelda: Twilight Princess teve uma decompilação lançada para PC. Dante's Inferno teve uma recompilação lançada para PC. Moss anunciou uma nova coleção de jogos Raiden. Plushie Party, um jogo multiplayer.",
+   "text": "Lost Odyssey recebeu uma nova versão de recompilação, a v1.2.8. The Simpsons Game recebeu uma nova versão de recompilação, a v0.0.7.2. Pokemon Gold/Silver/Crystal recebeu uma nova versão de recompilação, a v0.9.9. Plushie Party, um jogo multiplayer de festa.",
+   "sourced": "Lost Odyssey recebeu uma nova versão de recompilação, a v1.2.8. The Simpsons Game recebeu uma nova versão de recompilação, a v0.0.7.2. Pokemon Gold/Silver/Crystal recebeu uma nova versão de recompilação, a v0.9.9. Plushie Party, um jogo multiplayer de festa.",
    "cited": [
-    "1a5b0e15efd75593",
-    "5b9017315d4ecd5c",
-    "efd166d2ea4a9249",
-    "721eee147fdd61f3",
+    "b2f4990b974484be",
+    "95c971e07573156c",
+    "af80bf05203d08f9",
     "a43982f1034fbb2f"
    ],
-   "evidence": "Astral Chain (AstralChain-PC): recompilação publica a primeira versão 2026-12-30 (Awesome Decomp Games, 30/12/2026). Unofficial native Windows port of Astral Chain by static recompilation. Bring your own dump and keys. Plataforma de origem: Switch. Versão 2026-12-30, a única publicada até agora. | The Legend of Zelda: Twilight Princess (Courage Reborn): decompilação publica a primeira versão 1.0.0 (Awesome Decomp Games, 29/12/2026). The Legend of Zelda: Twilight Princess PC Port. Plataforma de origem: GameCube. Versão 1.0.0, a única publicada até agora. | Dante's Inferno (Dante's Inferno Recompiled): recompilação recebe a versão v0.8.9-beta (Awesome Decomp Games, 29/12/2026). Xbox 360 to PC port of Dante's Inferno using ReXGlue (static recompilation). Plataforma de origem: Xbox 360. Versão v0.8.9-beta. | Moss Announces New Raiden I - II - DX Collection, Compiling the Classic '90s Shmups (Time Extension, 29/12/2026). Nine versions of pew-pew panic. Moss has announced a new collection celebrating Japan's classic shmup series Raiden . However, the publisher has been pretty tight-lipped regarding any details pertaining to the new comp's release, choosing not to disclose platforms or even a launch window. | ‘Plushie Party’ is multiplayer party game fun (Indie Games Plus, 25/12/2026). Plushie Party is a mini-game filled multiplayer game where you play as a little pixel plushie, looking to be the best at the party. There are lots of nods to claw machines... The post ‘Plushie Party’ is multiplayer party game fun appeared first on Indie Games Plus .",
+   "evidence": "Lost Odyssey (Lost Odyssey Recompiled): recompilação recebe a versão v1.2.8 (Awesome Decomp Games, 01/01/2027). Experimental native PC port of Lost Odyssey using static recompilation. No game assets included. Plataforma de origem: Xbox 360. Versão v1.2.8. | The Simpsons Game: recompilação recebe a versão v0.0.7.2 (Awesome Decomp Games, 01/01/2027). A work in progress recomp of the The Simpsons Game 2007 from the Xbox 360 using the RexXGlue recomping tool to get the game running. Plataforma de origem: Xbox 360. Versão v0.0.7.2. | Pokemon Gold/Silver/Crystal (Gen2Recomped): recompilação recebe a versão v0.9.9 (Awesome Decomp Games, 01/01/2027). Generation 2 Pokemon Recomp forked from Gen1Recomp and modified. Plataforma de origem: Game Boy Color. Versão v0.9.9. | ‘Plushie Party’ is multiplayer party game fun (Indie Games Plus, 25/12/2026). Plushie Party is a mini-game filled multiplayer game where you play as a little pixel plushie, looking to be the best at the party. There are lots of nods to claw machines... The post ‘Plushie Party’ is multiplayer party game fun appeared first on Indie Games Plus .",
    "found": [
-    "1a5b0e15efd75593",
+    "b2f4990b974484be",
     "c971ee2d0d3ea4dc",
     "f822f397a75a2a2e",
-    "91e97a570e895f98",
-    "5b9017315d4ecd5c",
-    "721eee147fdd61f3",
-    "b5388c3e570fd08c",
-    "8b06184bff5c7061",
-    "efd166d2ea4a9249",
+    "95c971e07573156c",
+    "af80bf05203d08f9",
+    "cd865f7f3bce060f",
+    "a04fb71c6fc35d1b",
+    "130411692ec7f693",
+    "e47031f1239e51ab",
     "a43982f1034fbb2f",
     "d9b42954d2ebdda3",
-    "6e0309bde970cc44"
+    "01615ffdda855f51"
    ],
    "searches": [
     {
@@ -454,14 +462,14 @@
      "consulta": "novidades no cenário indie",
      "secao": "games",
      "local": "",
-     "dias": 7,
+     "dias": 31,
      "ordem": "recentes"
     },
     {
      "consulta": "novidades na comunidade gamer",
      "secao": "games",
      "local": "",
-     "dias": 7,
+     "dias": 31,
      "ordem": "recentes"
     },
     {
@@ -469,23 +477,41 @@
      "secao": "games",
      "local": "",
      "dias": 31,
-     "ordem": "relevancia"
+     "ordem": "recentes"
     }
    ],
    "dropped": 0,
    "review": [
     {
-     "antes": "Plushie Party, um jogo multiplayer, foi lançado.",
+     "antes": "Lost Odyssey recebeu uma nova versão de recompilação, a v1.2.8.",
+     "tipo": "distorcao",
+     "problema": "tempo verbal divergente",
+     "depois": "Lost Odyssey recebeu uma nova versão de recompilação, a v1.2.8."
+    },
+    {
+     "antes": "The Simpsons Game recebeu uma nova versão de recompilação, a v0.0.7.2.",
+     "tipo": "distorcao",
+     "problema": "tempo verbal divergente",
+     "depois": "The Simpsons Game recebeu uma nova versão de recompilação, a v0.0.7.2."
+    },
+    {
+     "antes": "Pokemon Gold/Silver/Crystal recebeu uma nova versão de recompilação, a v0.9.9.",
+     "tipo": "distorcao",
+     "problema": "tempo verbal divergente",
+     "depois": "Pokemon Gold/Silver/Crystal recebeu uma nova versão de recompilação, a v0.9.9."
+    },
+    {
+     "antes": "Plushie Party, um jogo multiplayer de festa, foi lançado.",
      "tipo": "invencao",
-     "problema": "A frase afirma que o jogo foi lançado, o que não está presente na fonte.",
-     "depois": "Plushie Party, um jogo multiplayer."
+     "problema": "afirmação de lançamento não presente na fonte",
+     "depois": "Plushie Party, um jogo multiplayer de festa."
     }
    ],
    "usage": {
-    "tokens": 4894,
+    "tokens": 4913,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 2237,
+    "tokens_revisor": 2183,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -495,13 +521,13 @@
   },
   "p46": {
    "answered": true,
-   "text": "Dólar a R$ 5,6768 (Banco Central, 31/12/2026). Bitcoin a R$ 291.270 (CoinGecko, 31/12/2026).",
-   "sourced": "Dólar a R$ 5,6768 (Banco Central, 31/12/2026). Bitcoin a R$ 291.270 (CoinGecko, 31/12/2026).",
+   "text": "Dólar a R$ 5,6768 (Banco Central, 31/12/2026). PTAX de fechamento de 31/12/2026: venda a R$ 5,6768 e compra a R$ 5,6762. É a taxa oficial, divulgada uma vez por dia útil; casas de câmbio e cartões cobram outros valores. Alta de 0,00% em relação a 30/12/2026. Bitcoin a R$ 283.000 (CoinGecko, 01/01/2027). Em 01/01/2027, às 10:47 de Brasília: R$ 283.000 ou US$ 49.544. Queda de 2,93% em reais nas últimas 24 horas.",
+   "sourced": "Dólar a R$ 5,6768 (Banco Central, 31/12/2026). PTAX de fechamento de 31/12/2026: venda a R$ 5,6768 e compra a R$ 5,6762. É a taxa oficial, divulgada uma vez por dia útil; casas de câmbio e cartões cobram outros valores. Alta de 0,00% em relação a 30/12/2026. Bitcoin a R$ 283.000 (CoinGecko, 01/01/2027). Em 01/01/2027, às 10:47 de Brasília: R$ 283.000 ou US$ 49.544. Queda de 2,93% em reais nas últimas 24 horas.",
    "cited": [
     "cotacao-dolar",
     "cotacao-bitcoin"
    ],
-   "evidence": "Dólar a R$ 5,6768 (Banco Central, 31/12/2026). PTAX de fechamento de 31/12/2026: venda a R$ 5,6768 e compra a R$ 5,6762. É a taxa oficial, divulgada uma vez por dia útil; casas de câmbio e cartões cobram outros valores. Alta de 0,00% em relação a 30/12/2026. | Bitcoin a R$ 291.270 (CoinGecko, 31/12/2026). Em 31/12/2026, às 10:14 de Brasília: R$ 291.270 ou US$ 50.874. Alta de 5,76% em reais nas últimas 24 horas.",
+   "evidence": "Dólar a R$ 5,6768 (Banco Central, 31/12/2026). PTAX de fechamento de 31/12/2026: venda a R$ 5,6768 e compra a R$ 5,6762. É a taxa oficial, divulgada uma vez por dia útil; casas de câmbio e cartões cobram outros valores. Alta de 0,00% em relação a 30/12/2026. | Bitcoin a R$ 283.000 (CoinGecko, 01/01/2027). Em 01/01/2027, às 10:47 de Brasília: R$ 283.000 ou US$ 49.544. Queda de 2,93% em reais nas últimas 24 horas.",
    "found": [
     "cotacao-dolar",
     "cotacao-bitcoin"
@@ -510,10 +536,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 3536,
+    "tokens": 3759,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1418,
+    "tokens_revisor": 2361,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -523,37 +549,30 @@
   },
   "p47": {
    "answered": true,
-   "text": "A OpenAI lançou o Skydive, uma ferramenta que permite controlar o computador usando comandos de voz ou texto.",
-   "sourced": "A OpenAI lançou o Skydive, uma ferramenta que permite controlar o computador usando comandos de voz ou texto.",
+   "text": "A OpenAI lançou o Skydive, uma ferramenta que permite controlar o computador usando comandos de voz ou texto. O Skydive está disponível para macOS e Windows. A OpenAI adicionou o chat de vídeo ao vivo ao ChatGPT, permitindo que os usuários mostrem ao chatbot o que está ao seu redor através da câmera do telefone para obter respostas baseadas no que estão vendo. A OpenAI anunciou o novo modelo GPT-6.3 Astra para o ChatGPT, com recursos aprimorados para serviços financeiros. A OpenAI anunciou acesso a modelos avançados de inteligência artificial.",
+   "sourced": "A OpenAI lançou o Skydive, uma ferramenta que permite controlar o computador usando comandos de voz ou texto. O Skydive está disponível para macOS e Windows. A OpenAI adicionou o chat de vídeo ao vivo ao ChatGPT, permitindo que os usuários mostrem ao chatbot o que está ao seu redor através da câmera do telefone para obter respostas baseadas no que estão vendo. A OpenAI anunciou o novo modelo GPT-6.3 Astra para o ChatGPT, com recursos aprimorados para serviços financeiros. A OpenAI anunciou acesso a modelos avançados de inteligência artificial.",
    "cited": [
     "276cb3732a09e325",
-    "a09aefb02e5e199b",
-    "b8bf526fd64e553e"
-   ],
-   "evidence": "Meet Skydive (OpenAI (empresa), 14/12/2026). Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works. | ChatGPT’s Skydive voice control is now on Windows (The Verge, 18/12/2026). OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. | Você fala, a IA faz: OpenAI lança ferramenta que controla o computador por voz e promete ser 26 vezes mais rápida que o ChatGPT (G1 Tecnologia, 14/12/2026). Você fala, a IA faz: OpenAI lança ferramenta que controla o computador por voz e promete ser 26 vezes mais rápida que o ChatGPT. Divulgação/OpenAI OpenAI lançou o Skydive, uma ferramenta que permite controlar o computador usando comandos de voz ou texto.",
-   "found": [
-    "999fb5fc965ed18f",
-    "a66954c91b745ed2",
-    "a40d1cc0fb17a35d",
-    "50715d21eb4c731f",
-    "63631329e7895583",
-    "4094dbfa3ad668f6",
-    "74049cd3f658034b",
-    "9e1a02e23bdd46ee",
-    "d4132114c5bd7987",
-    "fb3e935192e137d1",
-    "04db96fb33f8216f",
-    "e31914fa23b51100",
-    "276cb3732a09e325",
-    "a09aefb02e5e199b",
-    "f853685c1e38eda2",
     "b8bf526fd64e553e",
-    "8dd6561d35831adc",
-    "f5399c3518d997ff",
-    "ba0c476c758c898d",
-    "2ba9270b885ef27a",
-    "4353eca843cb1af7",
-    "e9241d94cdd400d5"
+    "a09aefb02e5e199b",
+    "898146c241f0ca66",
+    "4094dbfa3ad668f6",
+    "04db96fb33f8216f"
+   ],
+   "evidence": "Meet Skydive (OpenAI (empresa), 14/12/2026). Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works. | Você fala, a IA faz: OpenAI lança ferramenta que controla o computador por voz e promete ser 26 vezes mais rápida que o ChatGPT (G1 Tecnologia, 14/12/2026). Você fala, a IA faz: OpenAI lança ferramenta que controla o computador por voz e promete ser 26 vezes mais rápida que o ChatGPT. Divulgação/OpenAI OpenAI lançou o Skydive, uma ferramenta que permite controlar o computador usando comandos de voz ou texto. | ChatGPT’s Skydive voice control is now on Windows (The Verge, 18/12/2026). OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. | OpenAI adds live video chat to ChatGPT (TechCrunch, 18/12/2026). This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing. | The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra (OpenAI (empresa), 22/12/2026). Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data. | Após falha com agentes de IA, OpenAI anuncia acesso restrito a modelos avançados (G1 Economia, 21/12/2026). Congresso realiza votações hoje: IA é um dos itens de sessão que antecede recesso A OpenAI, criadora do ChatGPT, anunciou nesta segunda-feira (21) que vai permitir que algumas empresas e pesquisadores tenham acesso a modelos avançados de inteligência artificial (IA) que, até agora, eram utilizados [texto cortado aqui]",
+   "found": [
+    "88bf63d7ac93840d",
+    "84d424fa871bf45b",
+    "276cb3732a09e325",
+    "898146c241f0ca66",
+    "a09aefb02e5e199b",
+    "a6e9a4b623db4deb",
+    "4094dbfa3ad668f6",
+    "4b839c849d57cb06",
+    "fb3e935192e137d1",
+    "b8bf526fd64e553e",
+    "e31914fa23b51100",
+    "04db96fb33f8216f"
    ],
    "searches": [
     {
@@ -564,34 +583,48 @@
      "ordem": "relevancia"
     },
     {
+     "consulta": "Quais as novidades da OpenAI, o Skydive e o novo modelo do ChatGPT, inclusive em privacidade e segurança?",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
      "consulta": "novidades da openai",
      "secao": "dados_ia",
      "local": "",
      "dias": 31,
-     "ordem": "recentes"
+     "ordem": "relevancia"
     },
     {
-     "consulta": "skydive",
+     "consulta": "skydive openai",
      "secao": "dados_ia",
      "local": "",
      "dias": 31,
-     "ordem": "recentes"
+     "ordem": "relevancia"
     },
     {
-     "consulta": "novo modelo do chatgpt",
+     "consulta": "novo modelo chatgpt",
      "secao": "dados_ia",
      "local": "",
      "dias": 31,
-     "ordem": "recentes"
+     "ordem": "relevancia"
     }
    ],
    "dropped": 0,
-   "review": [],
+   "review": [
+    {
+     "antes": "Após uma falha com agentes de IA, a OpenAI anunciou acesso restrito a modelos avançados de inteligência artificial.",
+     "tipo": "invencao",
+     "problema": "A frase adiciona 'restrito' que não consta na fonte.",
+     "depois": "A OpenAI anunciou acesso a modelos avançados de inteligência artificial."
+    }
+   ],
    "usage": {
-    "tokens": 5787,
+    "tokens": 4786,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1528,
+    "tokens_revisor": 2673,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -607,26 +640,24 @@
    "evidence": "",
    "found": [
     "17cbb8e2e62269c5",
+    "bb03b7f2f2cb903a",
     "b5388c3e570fd08c",
     "8582cdedbebbf5f7",
+    "fe9ec99916e9a851",
     "2bb780d34eb09f88",
-    "c971ee2d0d3ea4dc",
     "848c353b0571d23b",
-    "4f0c593fca1840e3",
-    "93f52d87f2147356",
+    "c971ee2d0d3ea4dc",
     "d2912ec19e7b155f",
-    "cef056835086edfe",
-    "d9b42954d2ebdda3",
+    "93f52d87f2147356",
     "640a60201ec1bd13",
-    "357e86ca251dbb07",
-    "7915cf2c04c305fb",
-    "eddb89c6e68c2ac0",
-    "6e0309bde970cc44",
-    "90133c123b034435",
+    "4f0c593fca1840e3",
     "fd8f5f8a8bdc1ae2",
-    "fdb8ec0f1a217a06",
-    "6a41003d4ad8af0f",
-    "03d0d440b17f2953"
+    "357e86ca251dbb07",
+    "eddb89c6e68c2ac0",
+    "10f74be92fd97b04",
+    "5edbb99a3654f4d1",
+    "6b5685f3b7328b1a",
+    "8b06184bff5c7061"
    ],
    "searches": [
     {
@@ -651,7 +682,7 @@
      "ordem": "recentes"
     },
     {
-     "consulta": "vazamentos de jogos das empresas AAA",
+     "consulta": "últimas notícias sobre vazamentos de jogos das empresas AAA",
      "secao": "",
      "local": "",
      "dias": 31,
@@ -661,9 +692,9 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 8711,
-    "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 11692,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p49": {
@@ -673,16 +704,15 @@
    "cited": [],
    "evidence": "",
    "found": [
+    "53e6ccce1e7dae81",
     "27657593024ce606",
-    "6b304e7ef7993baf",
-    "b44dc25a5b952dda",
     "233b53342bc9f8fd",
-    "a2506e9498a4583b",
-    "d152abc0ed2d4be9",
-    "87530ef91ac536a4",
-    "73474eb86072184b",
-    "5371c705a94f1d90",
+    "6b304e7ef7993baf",
     "5f4a0a8202af24af",
+    "d152abc0ed2d4be9",
+    "73474eb86072184b",
+    "a2506e9498a4583b",
+    "5371c705a94f1d90",
     "655f165c6ed82a17",
     "fc4b0b1adbeff4fc",
     "c6adb2ba16f73041",
@@ -694,7 +724,7 @@
     "2d8922f8f7ae57bb",
     "406e1a9390073c45",
     "df8d77232ce78315",
-    "6a41003d4ad8af0f",
+    "b44dc25a5b952dda",
     "6fe8048348d06305"
    ],
    "searches": [
@@ -713,21 +743,21 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "Grand Theft Auto 6 mods recompilação PC",
+     "consulta": "Grand Theft Auto 6 mods comunidade PC",
      "secao": "games",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "novidades GTA 6 mods recompilação",
+     "consulta": "novidades GTA 6 mods comunidade PC",
      "secao": "games",
      "local": "",
      "dias": 31,
      "ordem": "recentes"
     },
     {
-     "consulta": "GTA 6 recompilação comunidade modding PC",
+     "consulta": "Como está o GTA 6 na comunidade de recompilação e modding no PC?",
      "secao": "",
      "local": "",
      "dias": 31,
@@ -737,41 +767,34 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 9439,
-    "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 12654,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p50": {
    "answered": true,
-   "text": "O aplicativo de lista de tarefas Things agora funciona com o ChatGPT e o Claude para criar tarefas, organizar projetos e gerenciar agendas. Sistemas multiagentes, que permitem a colaboração de vários agentes de LLM, têm alcançado sucesso notável na resolução de tarefas complexas. A IA não substitui o responsável legal na conformidade com a LGPD, segundo Newton Moraes no CyberSecurity Fórum 2026. O Dolphin Emulator, um programa de emulação de jogos vintage, enfrentou críticas de usuários após a inclusão de um agente de IA em sua atualização mais recente. A Akquinet Brasil, empresa de tecnologia, registrou um crescimento de 33,3% na receita e um aumento de 181% no lucro líquido, impulsionada pela IA. A inteligência artificial está entrando em uma fase mais pragmática nas empresas, com os CIOs enfrentando os desafios de provar o retorno financeiro dos investimentos e definir a governança dessas tecnologias. A Anthropic está oferecendo até $100 milhões em subsídios para cientistas testarem as milhares de 'descobertas' biológicas geradas pelos agentes Claude. O chefe de IA da Meta previu que a IA superará as capacidades humanas e pode levar a uma sociedade pós-AI onde os humanos não trabalham.",
-   "sourced": "O aplicativo de lista de tarefas Things agora funciona com o ChatGPT e o Claude para criar tarefas, organizar projetos e gerenciar agendas. Sistemas multiagentes, que permitem a colaboração de vários agentes de LLM, têm alcançado sucesso notável na resolução de tarefas complexas. A IA não substitui o responsável legal na conformidade com a LGPD, segundo Newton Moraes no CyberSecurity Fórum 2026. O Dolphin Emulator, um programa de emulação de jogos vintage, enfrentou críticas de usuários após a inclusão de um agente de IA em sua atualização mais recente. A Akquinet Brasil, empresa de tecnologia, registrou um crescimento de 33,3% na receita e um aumento de 181% no lucro líquido, impulsionada pela IA. A inteligência artificial está entrando em uma fase mais pragmática nas empresas, com os CIOs enfrentando os desafios de provar o retorno financeiro dos investimentos e definir a governança dessas tecnologias. A Anthropic está oferecendo até $100 milhões em subsídios para cientistas testarem as milhares de 'descobertas' biológicas geradas pelos agentes Claude. O chefe de IA da Meta previu que a IA superará as capacidades humanas e pode levar a uma sociedade pós-AI onde os humanos não trabalham.",
+   "text": "O aplicativo de lista de tarefas Things agora funciona com o ChatGPT e o Claude. A Anthropic quer que cientistas testem as milhares de 'descobertas' biológicas do Claude.",
+   "sourced": "O aplicativo de lista de tarefas Things agora funciona com o ChatGPT e o Claude. A Anthropic quer que cientistas testem as milhares de 'descobertas' biológicas do Claude.",
    "cited": [
     "74049cd3f658034b",
-    "4c7f8f89defc3573",
-    "401a473184794cb9",
-    "a04fb71c6fc35d1b",
-    "e3d6fe6068e60cd1",
-    "7cfbdfd236aed425",
     "f25f9ea64e3ef62b",
-    "5445a659c1959b65",
-    "4970df644cd6398c",
-    "6ead18ef7300977a"
+    "5445a659c1959b65"
    ],
-   "evidence": "Popular to-do app Things now works with ChatGPT and Claude (TechCrunch, 24/12/2026). Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things. | Multi-Hop Memory Propagation Attacks in Multi-Agent Systems (arXiv (cs.LG), 31/12/2026). Multi-agent systems have achieved remarkable success in solving complex tasks by enabling multiple large language model (LLM) agents to collaborate and go beyond the capabilities of a single agent. | IA não substitui o responsável legal na conformidade à LGPD (TI Inside, 30/12/2026). No painel “LGPD, Shadow AI e os novos desafios da conformidade digital”, do CyberSecurity Fórum 2026, Newton Moraes pontuou que a corrida por inovação não elimina a exigência de revisão humana e prestação de contas. | Dolphin Emulator Under Fire from Fans After New Update Features AI Agent Use (Time Extension, 27/12/2026). Update 2612's Claude tweak upsets players. Dolphin, one of the vintage gaming community's most notable emulator programs, has come under fire from some of its users following the launch of its latest update . | Impulsionada por IA, Akquinet Brasil cresce 33,3% e dispara 181% no lucro líquido (TI Inside, 30/12/2026). A Akquinet Brasil, empresa de tecnologia especializada em soluções de governança e automação de cadastros (Master Data Management – MDM), deve fechar o ano com receita 33,3% maior, o que mostra aceleração em relação aos 19,6% de 2025. O resultado considera os números apurados até 14 de dezembro. | IA sai dos pilotos e põe ROI e governança no centro da estratégia (TI Inside, 30/12/2026). A inteligência artificial entra em uma fase mais pragmática nas empresas. Após a corrida para testar agentes, modelos e aplicações, os CIOs encaram dois dilemas centrais: provar o retorno financeiro dos aportes e definir quem sustenta e governa essas tecnologias em produção. | Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’ (The Verge, 18/12/2026). Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100 million in grants to encourage them to do so. | Anthropic Is Betting $100 Million That AI Can Rewrite the Rules of Biology (Gizmodo, 17/12/2026). Claude agents found hundreds of molecular biology theories, and Anthropic wants scientists to prove them. | Meta AI Chief Told Tech Moguls That AI Will Out-Compete Human ‘Retards’, Maybe Hollow Out ‘the Entirety of Human Society’ (Gizmodo, 30/12/2026). Meta insists AI isn't coming for jobs, but its chief AI officer said the opposite in private. | Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work (The Verge, 29/12/2026). Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times.",
+   "evidence": "Popular to-do app Things now works with ChatGPT and Claude (TechCrunch, 24/12/2026). Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things. | Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’ (The Verge, 18/12/2026). Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100 million in grants to encourage them to do so. | Anthropic Is Betting $100 Million That AI Can Rewrite the Rules of Biology (Gizmodo, 17/12/2026). Claude agents found hundreds of molecular biology theories, and Anthropic wants scientists to prove them.",
    "found": [
     "74049cd3f658034b",
-    "4c7f8f89defc3573",
-    "401a473184794cb9",
+    "c5340d4b30d5164e",
+    "d675d5ff87905839",
+    "d4f609f56c78bef8",
     "a04fb71c6fc35d1b",
-    "01f51ebf5bb8de33",
-    "e3d6fe6068e60cd1",
-    "7cfbdfd236aed425",
+    "81b294ade6c082e6",
     "f25f9ea64e3ef62b",
-    "4970df644cd6398c",
     "5445a659c1959b65",
-    "6ead18ef7300977a",
-    "3e642290129f9372"
+    "da8c78cdc92d5a3f",
+    "4970df644cd6398c",
+    "acfd611278b1238f",
+    "cf878975acb07350"
    ],
    "searches": [
     {
@@ -782,39 +805,39 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "LLMs agentes de IA empresas como OpenAI e Anthropic",
+     "consulta": "LLMs",
      "secao": "dados_ia",
      "local": "Internacional",
      "dias": 7,
      "ordem": "recentes"
     },
     {
-     "consulta": "LLMs agentes de IA empresas como OpenAI e Anthropic",
+     "consulta": "agentes de IA",
      "secao": "dados_ia",
-     "local": "Nacional",
+     "local": "Internacional",
      "dias": 7,
      "ordem": "recentes"
     },
     {
-     "consulta": "LLMs agentes de IA",
+     "consulta": "OpenAI",
      "secao": "dados_ia",
-     "local": "",
+     "local": "Internacional",
      "dias": 7,
      "ordem": "recentes"
     }
    ],
-   "dropped": 0,
+   "dropped": 1,
    "review": [],
    "usage": {
-    "tokens": 5311,
+    "tokens": 4973,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 3047,
+    "tokens_revisor": 1546,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
-    "type": "distorcao",
-    "problem": "O resumo afirma que a Anthropic está oferecendo subsídios para testar 'milhares' de descobertas, enquanto a fonte cita 'tens of thousands' (dezenas de milhares) e o título menciona 'thousands' (milhares), mas o corpo do texto especifica 'tens of thousands', tornando a quantificação no resumo imprecisa em relação ao detalhe mais específico da fonte."
+    "type": "nenhum",
+    "problem": ""
    }
   },
   "p33": {
@@ -855,21 +878,21 @@
     },
     {
      "consulta": "Nobel de Física 2026",
-     "secao": "",
+     "secao": "geral",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
      "consulta": "prêmios Nobel 2026",
-     "secao": "",
+     "secao": "geral",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
      "consulta": "vencedores Nobel de Física 2026",
-     "secao": "",
+     "secao": "geral",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
@@ -885,9 +908,9 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 9199,
-    "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 12521,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p34": {
@@ -927,9 +950,9 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 7294,
-    "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 9829,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p35": {
@@ -950,14 +973,7 @@
     "86a97d8b9e8440c6",
     "42bc90f24d802dcd",
     "10bee80ea76ded73",
-    "dd02363d2a88238b",
-    "2ba9270b885ef27a",
-    "d1b765cf2008a393",
-    "eae1bdc970056d88",
-    "eefa2ee54a5565b9",
-    "792e9c8e987cf28e",
-    "8e021ad2072d7b7f",
-    "4ca99ff8969728ee"
+    "dd02363d2a88238b"
    ],
    "searches": [
     {
@@ -987,21 +1003,14 @@
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
-    },
-    {
-     "consulta": "próximo lançamento da Apple",
-     "secao": "",
-     "local": "",
-     "dias": 31,
-     "ordem": "relevancia"
     }
    ],
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 8686,
+    "tokens": 7385,
     "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p36": {
@@ -1063,9 +1072,9 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 8262,
-    "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 11195,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p37": {
@@ -1076,18 +1085,17 @@
    "evidence": "",
    "found": [
     "4d87b9f0cb5234a0",
-    "0116d0063ce080ec",
     "6eeea98ba2232934",
-    "81356ae1addbd9b1",
-    "89d92a4d00f839e2",
     "3b53eeeadc114ba3",
-    "edcee61398b5b2c7",
+    "0116d0063ce080ec",
+    "89d92a4d00f839e2",
+    "9b404eea7d43a703",
     "428e48b3baf1f8d7",
+    "c00b3fe60821e80f",
     "06823678bbd728c6",
     "a0bb480824b95588",
-    "c00b3fe60821e80f",
-    "6c7fbb5d1ab28d12",
-    "12b66e28a635e450"
+    "12b66e28a635e450",
+    "6c7fbb5d1ab28d12"
    ],
    "searches": [
     {
@@ -1102,14 +1110,14 @@
      "secao": "geral",
      "local": "Nacional",
      "dias": 7,
-     "ordem": "recentes"
+     "ordem": "relevancia"
     },
     {
      "consulta": "resultado do último jogo do Flamengo",
      "secao": "geral",
      "local": "Nacional",
      "dias": 7,
-     "ordem": "recentes"
+     "ordem": "relevancia"
     },
     {
      "consulta": "Qual foi o placar do último jogo do Flamengo?",
@@ -1122,9 +1130,9 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 7406,
-    "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 9917,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p38": {
@@ -1137,20 +1145,21 @@
     "11b1b143deb3c4d6",
     "4f8153a839f21290",
     "e458297fa7391275",
+    "3fae3a77961c52e3",
     "2c876b47c886debd",
     "dfed90ae1a2b3950",
     "a68280ebf63e7709",
     "8ff79f4531035fed",
+    "0b4b88fd610f810e",
     "60ea99af9521a8e8",
-    "f5c1c30760e75a98",
+    "531d3f3d7cd568f7",
     "a6100438b3c49ea8",
-    "8e8ecbc14213ba42",
-    "1651d22764f826e4",
-    "78aab7a3ebbd50ec",
-    "7110e1b426c81705",
-    "a1b2630689686494",
-    "ef63d4af0a7563ac",
-    "448a2a18b537086d"
+    "e8f87f06cda8c65f",
+    "e2ca384cc12b5c08",
+    "2b5bcf5d32f41099",
+    "5954eb2a895025f1",
+    "8dd47e1fac549db5",
+    "a0d161a02ef35d69"
    ],
    "searches": [
     {
@@ -1175,14 +1184,14 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "situação atual da guerra na Ucrânia",
+     "consulta": "situação atual da Ucrânia",
      "secao": "",
      "local": "Internacional",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "atualizações sobre a guerra na Ucrânia",
+     "consulta": "situação atual da guerra na Ucrânia",
      "secao": "",
      "local": "",
      "dias": 31,
@@ -1192,9 +1201,9 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 8122,
-    "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 11166,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p01": {
@@ -1255,7 +1264,7 @@
     "tokens": 4360,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1206,
+    "tokens_revisor": 1227,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1265,8 +1274,8 @@
   },
   "p02": {
    "answered": true,
-   "text": "Activision adquiriu a Methodical Games para desenvolver o próximo título da série Halo.",
-   "sourced": "Activision adquiriu a Methodical Games para desenvolver o próximo título da série Halo.",
+   "text": "A Activision adquiriu a Methodical Games para desenvolver o próximo título da série Halo.",
+   "sourced": "A Activision adquiriu a Methodical Games para desenvolver o próximo título da série Halo.",
    "cited": [
     "8466ab6726a5e3d0"
    ],
@@ -1275,14 +1284,12 @@
     "a631cf2eb19c1778",
     "8466ab6726a5e3d0",
     "de646306892f64af",
-    "08a4e272eb9ca3de",
+    "ea34c4e58cf8ce03",
+    "86a97d8b9e8440c6",
     "dec050ca49555d34",
     "df3aa40071cd0385",
-    "d023aa6e4293f1a4",
-    "27a9aaa0d35fb6d7",
-    "6ef8b67e96f6bc88",
     "786da01ae5008fee",
-    "ec2cb7cadd29efa8",
+    "27a9aaa0d35fb6d7",
     "48f712bb598a031f"
    ],
    "searches": [
@@ -1294,14 +1301,21 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "próximo Halo estúdio desenvolvedor",
+     "consulta": "próximo Halo",
      "secao": "games",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "Halo novo jogo desenvolvedor",
+     "consulta": "desenvolvedor próximo Halo",
+     "secao": "games",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Halo novo estúdio",
      "secao": "games",
      "local": "",
      "dias": 31,
@@ -1309,19 +1323,12 @@
     }
    ],
    "dropped": 0,
-   "review": [
-    {
-     "antes": "Xbox adquiriu a Methodical Games para desenvolver o próximo título da série Halo.",
-     "tipo": "distorcao",
-     "problema": "A empresa citada não corresponde à fonte (Xbox vs. Activision).",
-     "depois": "Activision adquiriu a Methodical Games para desenvolver o próximo título da série Halo."
-    }
-   ],
+   "review": [],
    "usage": {
-    "tokens": 4427,
+    "tokens": 4296,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1373,
+    "tokens_revisor": 1246,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1331,8 +1338,8 @@
   },
   "p03": {
    "answered": true,
-   "text": "A Tencent está investindo na Ubisoft.",
-   "sourced": "A Tencent está investindo na Ubisoft.",
+   "text": "A Tencent investiu quase US$ 500 milhões na Ubisoft.",
+   "sourced": "A Tencent investiu quase US$ 500 milhões na Ubisoft.",
    "cited": [
     "251c8f95ec25ff36"
    ],
@@ -1341,10 +1348,10 @@
     "b0456139caeb9b48",
     "251c8f95ec25ff36",
     "f45b276a876f3fc0",
+    "8e8ecbc14213ba42",
     "57a5b251a1b66948",
-    "fc1babee692865ce",
-    "6a41003d4ad8af0f",
     "d023aa6e4293f1a4",
+    "6a41003d4ad8af0f",
     "06823678bbd728c6",
     "64544caff839e9c5",
     "60ea99af9521a8e8",
@@ -1366,7 +1373,7 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "Tencent aporte empresa de jogos",
+     "consulta": "Tencent aquisição empresa de jogos",
      "secao": "games",
      "local": "",
      "dias": 31,
@@ -1374,19 +1381,12 @@
     }
    ],
    "dropped": 0,
-   "review": [
-    {
-     "antes": "A Tencent investiu na Ubisoft.",
-     "tipo": "distorcao",
-     "problema": "Tempo verbal da frase não corresponde ao da fonte.",
-     "depois": "A Tencent está investindo na Ubisoft."
-    }
-   ],
+   "review": [],
    "usage": {
-    "tokens": 4319,
+    "tokens": 4365,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1357,
+    "tokens_revisor": 1245,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1396,25 +1396,27 @@
   },
   "p04": {
    "answered": true,
-   "text": "PlayerUnknown Productions, empresa do criador de PUBG: Battlegrounds, Brendan Greene, teria pedido falência.",
-   "sourced": "PlayerUnknown Productions, empresa do criador de PUBG: Battlegrounds, Brendan Greene, teria pedido falência.",
+   "text": "PlayerUnknown Productions, empresa do criador de PUBG: Battlegrounds, Brendan Greene, parece ter pedido falência.",
+   "sourced": "PlayerUnknown Productions, empresa do criador de PUBG: Battlegrounds, Brendan Greene, parece ter pedido falência.",
    "cited": [
     "cf5ec8e4197ff3be"
    ],
    "evidence": "PlayerUnknown Productions, from PUBG: Battlegrounds creator Brendan Greene, files for bankruptcy (Game Developer, 04/12/2026). The independent studio started by Greene after PUBG's success appears to have filed for bankruptcy and subsequently closed down.",
    "found": [
     "cf5ec8e4197ff3be",
+    "f45b276a876f3fc0",
     "e8a8230d63b467f7",
-    "ea34c4e58cf8ce03",
     "027986f7381fabe4",
     "218cccaedc4abc21",
     "5b5178bbfbbd8303",
-    "11b1b143deb3c4d6",
     "beb471f861e25029",
     "22902fb0d2c6bd95",
+    "64544caff839e9c5",
     "1651d22764f826e4",
     "7762455e47c29b53",
+    "11b1b143deb3c4d6",
     "ef63d4af0a7563ac",
+    "ea34c4e58cf8ce03",
     "a1b2630689686494",
     "2c876b47c886debd",
     "78aab7a3ebbd50ec",
@@ -1423,10 +1425,10 @@
     "daa62f7d583d898c",
     "ad9ae25ab5e9d051",
     "e458297fa7391275",
-    "64544caff839e9c5",
     "479cb69fa46af977",
     "bc83ee24d929bb8d",
-    "ba315cd7e79396d5"
+    "ba315cd7e79396d5",
+    "a30d875d45bbf31d"
    ],
    "searches": [
     {
@@ -1451,7 +1453,7 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "criador jogo battle royale empresa pede falência",
+     "consulta": "empresa battle royale falência",
      "secao": "games",
      "local": "",
      "dias": 31,
@@ -1464,14 +1466,14 @@
      "antes": "PlayerUnknown Productions, empresa do criador de PUBG: Battlegrounds, Brendan Greene, pediu falência.",
      "tipo": "certeza",
      "problema": "A frase afirma como fato o pedido de falência, mas a fonte o apresenta como relato.",
-     "depois": "PlayerUnknown Productions, empresa do criador de PUBG: Battlegrounds, Brendan Greene, teria pedido falência."
+     "depois": "PlayerUnknown Productions, empresa do criador de PUBG: Battlegrounds, Brendan Greene, parece ter pedido falência."
     }
    ],
    "usage": {
-    "tokens": 5754,
+    "tokens": 5932,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1395,
+    "tokens_revisor": 1371,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1490,12 +1492,12 @@
    "found": [
     "03d0d440b17f2953",
     "8885bcb8688f7828",
-    "6a41003d4ad8af0f",
     "c7269f1d3d55046f",
     "a1b2630689686494",
     "a0bb480824b95588",
-    "83d625ee41cc84e3",
+    "6a41003d4ad8af0f",
     "c63f241856b8b7e8",
+    "83d625ee41cc84e3",
     "48982bc97891d21e",
     "97cbfb60571e51dc",
     "3daeec2478dfae87",
@@ -1531,7 +1533,7 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "jogos online com vazamento de dados dos jogadores",
+     "consulta": "jogos online com vazamento de dados",
      "secao": "games",
      "local": "",
      "dias": 31,
@@ -1548,10 +1550,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 5298,
+    "tokens": 5296,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1330,
+    "tokens_revisor": 1238,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1561,8 +1563,8 @@
   },
   "p06": {
    "answered": true,
-   "text": "GTA 6 ganhou o prêmio de jogo do ano no The Game Awards 2026.",
-   "sourced": "GTA 6 ganhou o prêmio de jogo do ano no The Game Awards 2026.",
+   "text": "Grand Theft Auto 6 ganhou o prêmio de jogo do ano no The Game Awards 2026.",
+   "sourced": "Grand Theft Auto 6 ganhou o prêmio de jogo do ano no The Game Awards 2026.",
    "cited": [
     "881fc5800e6a814e"
    ],
@@ -1624,7 +1626,7 @@
     "tokens": 4627,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1302,
+    "tokens_revisor": 1291,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1646,9 +1648,9 @@
     "83d625ee41cc84e3",
     "8885bcb8688f7828",
     "8792daf308cab1f6",
-    "08a4e272eb9ca3de",
     "6a41003d4ad8af0f",
-    "11b1b143deb3c4d6",
+    "08a4e272eb9ca3de",
+    "94d0395c73d56e6c",
     "86a97d8b9e8440c6",
     "792e9c8e987cf28e"
    ],
@@ -1668,14 +1670,14 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "Nintendo combate pirataria jogos",
+     "consulta": "Nintendo polêmcia jogos copiados",
      "secao": "games",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "Nintendo política contra jogos ilegais",
+     "consulta": "Nintendo ações contra pirataria",
      "secao": "games",
      "local": "",
      "dias": 31,
@@ -1686,16 +1688,16 @@
    "review": [
     {
      "antes": "Nintendo atualizou as diretrizes da eShop para proibir jogos copiados de baixa qualidade.",
-     "tipo": "distorcao",
-     "problema": "Afirmação de atualização como fato apesar de ser relato incerto.",
+     "tipo": "certeza",
+     "problema": "Afirma atualização como fato embora a fonte indique relato incerto.",
      "depois": "Nintendo teria atualizado as diretrizes da eShop para proibir jogos copiados de baixa qualidade."
     }
    ],
    "usage": {
-    "tokens": 4163,
+    "tokens": 4191,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1739,
+    "tokens_revisor": 1685,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1705,8 +1707,8 @@
   },
   "p08": {
    "answered": true,
-   "text": "Moon Active, desenvolvedora de Coin Master, teria demitido 200 funcionários, cerca de 10% de sua força de trabalho.",
-   "sourced": "Moon Active, desenvolvedora de Coin Master, teria demitido 200 funcionários, cerca de 10% de sua força de trabalho.",
+   "text": "Moon Active teria demitido 200 funcionários, cerca de 10% de sua força de trabalho, apesar de um ano recorde de receita.",
+   "sourced": "Moon Active teria demitido 200 funcionários, cerca de 10% de sua força de trabalho, apesar de um ano recorde de receita.",
    "cited": [
     "153ba98132161e2f"
    ],
@@ -1765,17 +1767,17 @@
    "dropped": 0,
    "review": [
     {
-     "antes": "Moon Active, desenvolvedora de Coin Master, demitiu 200 funcionários, cerca de 10% de sua força de trabalho, apesar de ter tido um ano recorde de receita.",
+     "antes": "Moon Active demitiu 200 funcionários, cerca de 10% de sua força de trabalho, apesar de um ano recorde de receita.",
      "tipo": "certeza",
-     "problema": "Afirmação de demissão como fato apesar de ser relato incerto e inclusão de informação não presente na fonte.",
-     "depois": "Moon Active, desenvolvedora de Coin Master, teria demitido 200 funcionários, cerca de 10% de sua força de trabalho."
+     "problema": "A frase afirma como fato o corte de empregos, mas a fonte indica que é um relato (reportedly).",
+     "depois": "Moon Active teria demitido 200 funcionários, cerca de 10% de sua força de trabalho, apesar de um ano recorde de receita."
     }
    ],
    "usage": {
-    "tokens": 4638,
+    "tokens": 4628,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1831,
+    "tokens_revisor": 1412,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1785,8 +1787,8 @@
   },
   "p09": {
    "answered": true,
-   "text": "Desenvolvedores usando Godot Engine agora podem portar para console sem passar pela W4 Games.",
-   "sourced": "Desenvolvedores usando Godot Engine agora podem portar para console sem passar pela W4 Games.",
+   "text": "Desenvolvedores usando o Godot Engine agora podem portar para consoles sem passar pela W4 Games.",
+   "sourced": "Desenvolvedores usando o Godot Engine agora podem portar para consoles sem passar pela W4 Games.",
    "cited": [
     "5ab7023f7cdf9405"
    ],
@@ -1798,9 +1800,8 @@
     "08a4e272eb9ca3de",
     "6ef8b67e96f6bc88",
     "c7269f1d3d55046f",
-    "eae1bdc970056d88",
     "792e9c8e987cf28e",
-    "23793cbb2274b2a3",
+    "83d625ee41cc84e3",
     "3b0f6a028a759bac",
     "a65c4a40d7343966",
     "d34f66cc3ce366de",
@@ -1827,21 +1828,21 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "ferramenta gratuita criar jogos lançar em consoles",
+     "consulta": "ferramenta gratuita criar jogos lançar consoles sem intermediário",
      "secao": "games",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "engine gratuita lançamento em consoles",
+     "consulta": "engine grátis jogos lançamento consoles direto",
      "secao": "games",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "nova engine gratuita para jogos",
+     "consulta": "nova engine grátis jogos lançar consoles sem intermediário",
      "secao": "games",
      "local": "",
      "dias": 31,
@@ -1851,10 +1852,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 5032,
+    "tokens": 4971,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1397,
+    "tokens_revisor": 1272,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1864,8 +1865,8 @@
   },
   "p10": {
    "answered": true,
-   "text": "Bonfire Studios fechou em dezembro. nWay está fechando.",
-   "sourced": "Bonfire Studios fechou em dezembro. nWay está fechando.",
+   "text": "Bonfire Studios fechou em dezembro. nWay fechou em dezembro.",
+   "sourced": "Bonfire Studios fechou em dezembro. nWay fechou em dezembro.",
    "cited": [
     "ea34c4e58cf8ce03",
     "7762455e47c29b53",
@@ -1874,29 +1875,32 @@
    "evidence": "Blizzard vet Rob Pardo's studio announces shutdown eleven days after game launch (Game Developer, 08/12/2026). Bonfire Studios has shut down after its debut game failed to make a splash, ending a 10-year run that started when Pardo left Blizzard to found the company. | Power Rangers: Battle for the Grid developer nWay is shutting down (Game Developer, 14/12/2026). Shortly after announcing it is delisting its two Power Rangers titles, nWay has revealed that it is closing down completely. | Power Rangers: Battle for the Grid and ChronoBlade studio nWay announces closure (GamesIndustry.biz, 15/12/2026). Power Rangers: Battle for the Grid and ChronoBlade developer nWay is closing after 15 years.",
    "found": [
     "ea34c4e58cf8ce03",
+    "7990d3c22adb1428",
     "64544caff839e9c5",
     "34e4c0b4c6554b22",
-    "8885bcb8688f7828",
     "7762455e47c29b53",
+    "0eadf44819cc562b",
     "1651d22764f826e4",
+    "7d101e91937fcae5",
     "3e86a21cf5b9886d",
     "f740c25cc9011873",
+    "0f0f0fd5153528c9",
     "dec050ca49555d34",
     "cf5ec8e4197ff3be",
     "7ccd5e08c5d3b889",
     "b4a128da6a634f6e",
+    "8885bcb8688f7828",
     "a631cf2eb19c1778",
     "857e942466d825ec",
     "de646306892f64af",
-    "0f0f0fd5153528c9",
     "43edf83508fb561f",
     "d152abc0ed2d4be9",
-    "0eadf44819cc562b",
     "88b357ca4712db9a",
     "5ab7023f7cdf9405",
     "0a3689f2660041b2",
     "767ed19fa0939a51",
-    "6ef8b67e96f6bc88"
+    "6ef8b67e96f6bc88",
+    "0116d0063ce080ec"
    ],
    "searches": [
     {
@@ -1914,21 +1918,21 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "estúdios de games fecharam as portas em dezembro",
+     "consulta": "estúdios de games fecharam as portas",
      "secao": "games",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "fechamento de estúdios de games em dezembro",
+     "consulta": "encerraram atividades",
      "secao": "games",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "estúdios de jogos fecharam em dezembro",
+     "consulta": "fecharam as portas",
      "secao": "games",
      "local": "",
      "dias": 31,
@@ -1936,19 +1940,12 @@
     }
    ],
    "dropped": 0,
-   "review": [
-    {
-     "antes": "nWay fechou em dezembro.",
-     "tipo": "distorcao",
-     "problema": "Verbo no passado e mês não mencionado na fonte",
-     "depois": "nWay está fechando."
-    }
-   ],
+   "review": [],
    "usage": {
-    "tokens": 5649,
+    "tokens": 5868,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1979,
+    "tokens_revisor": 1479,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -1974,7 +1971,11 @@
     "d78be76ca303dc58",
     "8c048cb3162f8773",
     "88bcb6a9bd5f8661",
-    "2dc7dc3aad282490"
+    "2dc7dc3aad282490",
+    "22902fb0d2c6bd95",
+    "767ed19fa0939a51",
+    "870792ba92d45185",
+    "d90fcce3a810b011"
    ],
    "searches": [
     {
@@ -2011,20 +2012,27 @@
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
+    },
+    {
+     "consulta": "alerta sobre vírus que atinge assistentes de programação",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
     }
    ],
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4407,
-    "chamadas": 2,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 10495,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p12": {
    "answered": true,
-   "text": "O presidente da França, Emmanuel Macron, chamou a carne brasileira de 'dopada'. Macron comemorou o bloqueio da União Europeia à carne brasileira.",
-   "sourced": "O presidente da França, Emmanuel Macron, chamou a carne brasileira de 'dopada'. Macron comemorou o bloqueio da União Europeia à carne brasileira.",
+   "text": "O presidente da França, Emmanuel Macron, chamou a carne brasileira de 'dopada'.",
+   "sourced": "O presidente da França, Emmanuel Macron, chamou a carne brasileira de 'dopada'.",
    "cited": [
     "0d17e68c8c56fb57",
     "4ede15efb3ce4cbd"
@@ -2033,12 +2041,12 @@
    "found": [
     "0d17e68c8c56fb57",
     "7d141da7266ba137",
-    "4ede15efb3ce4cbd",
+    "84bcf31b251accc4",
     "0b4b88fd610f810e",
-    "ab1c773cbfde0803",
-    "2d8487b3bb1ade76",
-    "88803389c5676c73",
-    "4f8153a839f21290"
+    "48f712bb598a031f",
+    "4ede15efb3ce4cbd",
+    "4f8153a839f21290",
+    "ab1c773cbfde0803"
    ],
    "searches": [
     {
@@ -2056,14 +2064,14 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "cíticas do presidente da França à carne brasileira",
+     "consulta": "controversia sobre carne brasileira na França",
      "secao": "geral",
      "local": "Internacional",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "razões da crítica do presidente da França à carne brasileira",
+     "consulta": "razões para críticas à carne brasileira",
      "secao": "geral",
      "local": "Internacional",
      "dias": 31,
@@ -2073,10 +2081,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4313,
+    "tokens": 4231,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1610,
+    "tokens_revisor": 1408,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2085,20 +2093,24 @@
    }
   },
   "p13": {
-   "answered": false,
-   "text": "",
-   "sourced": "",
-   "cited": [],
-   "evidence": "",
+   "answered": true,
+   "text": "A União Europeia adia a decisão sobre a exportação de frango do Brasil, com a discussão marcada para os dias 7 e 8 de dezembro. Até o momento, não há acordo sobre a retomada das exportações de frango, e o tema será levado a um comitê em 2027. A JBS espera que as exportações de frango à UE sejam retomadas em dezembro, após esclarecimentos sobre substâncias antimicrobianas proibidas.",
+   "sourced": "A União Europeia adia a decisão sobre a exportação de frango do Brasil, com a discussão marcada para os dias 7 e 8 de dezembro. Até o momento, não há acordo sobre a retomada das exportações de frango, e o tema será levado a um comitê em 2027. A JBS espera que as exportações de frango à UE sejam retomadas em dezembro, após esclarecimentos sobre substâncias antimicrobianas proibidas.",
+   "cited": [
+    "4c3f005ded97a43e",
+    "4b2318918849c445",
+    "294d1826f3f491c6"
+   ],
+   "evidence": "UE adia reunião que poderia liberar exportações de frango e mel do Brasil (G1 Agro, 17/11/2026). União Europeia adia decisão sobre a compra de frango e mel do Brasil A União Europeia adiou para os dias 7 e 8 de dezembro a discussão sobre o retorno do Brasil à lista de países autorizados a exportar carne de frango e mel para o bloco. | UE não chega a acordo sobre retomada das exportações de frango do Brasil; tema vai a comitê em 2027 (G1 Agro, 09/12/2026). UE não chega a acordo sobre retomada das exportações de frango do Brasil; tema vai a comitê em 2027 Os países da União Europeia não chegaram a um acordo sobre a proposta da Comissão Europeia de reincluir o Brasil na lista de países autorizados a exportar carne de aves e mel para o bloco. | Após suspensão, JBS espera retomada das exportações de frango à UE em dezembro (G1 Agro, 25/11/2026). Imagem de frango. Claudio Schwarz/Unplash As vendas de carne de frango do Brasil para a União Europeia (UE) devem ser retomadas em dezembro, após esclarecimentos sobre o uso de substâncias antimicrobianas proibidas pelo bloco na produção animal.",
    "found": [
     "4c3f005ded97a43e",
     "4b2318918849c445",
-    "7110e1b426c81705",
-    "53673ab4be63d2ee",
     "dfed90ae1a2b3950",
     "294d1826f3f491c6",
-    "89054bffeab2bc24",
-    "3040dc37cac1ce0f"
+    "3040dc37cac1ce0f",
+    "7110e1b426c81705",
+    "4f8153a839f21290",
+    "3957b31b51bfd5d5"
    ],
    "searches": [
     {
@@ -2109,7 +2121,7 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "Europa compra frango do Brasil",
+     "consulta": "Europa comprando frango do Brasil",
      "secao": "geral",
      "local": "Internacional",
      "dias": 31,
@@ -2123,19 +2135,33 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "situação das exportações de frango do Brasil",
+     "consulta": "situação das exportações de frango do Brasil para a Europa",
      "secao": "geral",
-     "local": "Nacional",
+     "local": "Internacional",
      "dias": 31,
      "ordem": "relevancia"
     }
    ],
    "dropped": 0,
-   "review": [],
+   "review": [
+    {
+     "antes": "A União Europeia adia a decisão sobre a compra de frango do Brasil, com a discussão marcada para os dias 7 e 8 de dezembro.",
+     "tipo": "distorcao",
+     "problema": "uso de \"compra\" em vez de \"exportação\"",
+     "depois": "A União Europeia adia a decisão sobre a exportação de frango do Brasil, com a discussão marcada para os dias 7 e 8 de dezembro."
+    }
+   ],
    "usage": {
-    "tokens": 4337,
-    "chamadas": 2,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 6848,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b",
+    "segundo_redator": "openai/gpt-oss-20b",
+    "tokens_revisor": 2132,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
    }
   },
   "p14": {
@@ -2192,10 +2218,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4568,
+    "tokens": 4567,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1532,
+    "tokens_revisor": 1568,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2220,9 +2246,10 @@
     "1fd7574ba500a30c",
     "42bc90f24d802dcd",
     "567d177127e7dbdc",
-    "51dfc546f43556e5",
+    "1524990a5bcaaf0e",
     "c560184efce23f2f",
-    "5edbb99a3654f4d1"
+    "5edbb99a3654f4d1",
+    "9497b20f13dd7f60"
    ],
    "searches": [
     {
@@ -2233,14 +2260,14 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "crescimento do setor de serviços em outubro",
+     "consulta": "crescimento setor de serviços outubro",
      "secao": "geral",
      "local": "Nacional",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "queda do setor de serviços em outubro",
+     "consulta": "variacao setor de serviços outubro",
      "secao": "geral",
      "local": "Nacional",
      "dias": 31,
@@ -2250,10 +2277,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4668,
+    "tokens": 4737,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1423,
+    "tokens_revisor": 1424,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2263,8 +2290,8 @@
   },
   "p16": {
    "answered": true,
-   "text": "A safra de grãos em 2027 deve ser 2% menor que a de 2026.",
-   "sourced": "A safra de grãos em 2027 deve ser 2% menor que a de 2026.",
+   "text": "A safra nacional de grãos para 2027 deve somar 348,9 milhões de toneladas, queda de 2% em relação a 2026.",
+   "sourced": "A safra nacional de grãos para 2027 deve somar 348,9 milhões de toneladas, queda de 2% em relação a 2026.",
    "cited": [
     "b2467f70c3343d60",
     "8fb257f963e5206f",
@@ -2321,10 +2348,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4582,
+    "tokens": 4595,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1590,
+    "tokens_revisor": 1554,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2333,11 +2360,13 @@
    }
   },
   "p17": {
-   "answered": false,
-   "text": "",
-   "sourced": "",
-   "cited": [],
-   "evidence": "",
+   "answered": true,
+   "text": "Nova espécie de perereca foi descoberta em Minas Gerais.",
+   "sourced": "Nova espécie de perereca foi descoberta em Minas Gerais.",
+   "cited": [
+    "51c3be442fcbfee0"
+   ],
+   "evidence": "Nova espécie de perereca é descoberta em Minas Gerais após cientista ouvir canto incomum (G1 Agro, 22/11/2026). Nova espécie de perereca é identificada em MG Em uma área preservada de Mata Atlântica, em Cataguases, na Zona da Mata mineira, o biólogo Clodoaldo Lopes ouviu uma perereca que não soava como as outras.",
    "found": [
     "51c3be442fcbfee0",
     "8101ebb1a9fb186a",
@@ -2347,11 +2376,7 @@
     "b969574f75f93e8d",
     "b3a5d06b7f88ff5e",
     "9b404eea7d43a703",
-    "6b3d91a76b7cd918",
-    "1524990a5bcaaf0e",
-    "3c63ca9bbc640226",
-    "2c3a661d70988220",
-    "448a2a18b537086d"
+    "6b3d91a76b7cd918"
    ],
    "searches": [
     {
@@ -2374,27 +2399,26 @@
      "local": "MG",
      "dias": 31,
      "ordem": "relevancia"
-    },
-    {
-     "consulta": "nova espécie de sapo em Minas Gerais",
-     "secao": "",
-     "local": "",
-     "dias": 31,
-     "ordem": "relevancia"
     }
    ],
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 7797,
-    "chamadas": 3,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 4391,
+    "chamadas": 2,
+    "modelo": "bedrock/us.amazon.nova-pro-v1:0",
+    "tokens_revisor": 1305,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
    }
   },
   "p18": {
    "answered": true,
-   "text": "Santarém tem segunda morte por intoxicação causada por queimadas.",
-   "sourced": "Santarém tem segunda morte por intoxicação causada por queimadas.",
+   "text": "Santarém tem morte por intoxicação causada por queimadas.",
+   "sourced": "Santarém tem morte por intoxicação causada por queimadas.",
    "cited": [
     "3c78b07402ecc455"
    ],
@@ -2433,12 +2457,19 @@
     }
    ],
    "dropped": 0,
-   "review": [],
+   "review": [
+    {
+     "antes": "Santarém tem segunda morte por intoxicação causada por queimadas.",
+     "tipo": "invencao",
+     "problema": "A palavra “segunda” não consta na fonte.",
+     "depois": "Santarém tem morte por intoxicação causada por queimadas."
+    }
+   ],
    "usage": {
     "tokens": 4277,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1266,
+    "tokens_revisor": 1576,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2448,8 +2479,8 @@
   },
   "p19": {
    "answered": true,
-   "text": "A Anvisa ordenou o recolhimento de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias.",
-   "sourced": "A Anvisa ordenou o recolhimento de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias.",
+   "text": "A Anvisa informou o recolhimento voluntário de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias.",
+   "sourced": "A Anvisa informou o recolhimento voluntário de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias.",
    "cited": [
     "3cb5afe978092bea"
    ],
@@ -2458,11 +2489,11 @@
     "3cb5afe978092bea",
     "4d16e6702aaeb517",
     "c6829900c8bdaf8d",
-    "7c189ba7399cd069",
     "65c91c18022600f9",
+    "7c189ba7399cd069",
     "b82527b128c08805",
-    "ef334427be848e49",
-    "84bcf31b251accc4"
+    "89054bffeab2bc24",
+    "ef334427be848e49"
    ],
    "searches": [
     {
@@ -2480,7 +2511,7 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "comida retirada de venda pela vigilância sanitária",
+     "consulta": "comida tirada de venda pela vigilância sanitária",
      "secao": "geral",
      "local": "Nacional",
      "dias": 31,
@@ -2492,31 +2523,46 @@
      "local": "Nacional",
      "dias": 31,
      "ordem": "relevancia"
+    },
+    {
+     "consulta": "comida retirada do mercado pela anvisa",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
     }
    ],
    "dropped": 0,
-   "review": [],
+   "review": [
+    {
+     "antes": "A Anvisa ordenou o recolhimento de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias.",
+     "tipo": "invencao",
+     "problema": "A frase afirma que a Anvisa \"ordenou\" o recolhimento, mas a fonte indica que foi um recolhimento voluntário informado pela agência.",
+     "depois": "A Anvisa informou o recolhimento voluntário de um lote de coxinha congelada da marca Tutti Quitute contaminado com bactérias."
+    }
+   ],
    "usage": {
-    "tokens": 4350,
+    "tokens": 4409,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1319,
+    "tokens_revisor": 1728,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
-    "type": "distorcao",
-    "problem": "O resumo afirma que a Anvisa ordenou o recolhimento da coxinha, mas o texto diz que a agência informou o recolhimento voluntário."
+    "type": "nenhum",
+    "problem": ""
    }
   },
   "p20": {
    "answered": true,
-   "text": "O cacique Raoni Metuktire, uma das maiores lideranças indígenas do mundo, morreu em Mato Grosso. O ator Leonardo DiCaprio lamentou a morte do cacique Raoni Metuktire, uma das principais lideranças indígenas do Brasil.",
-   "sourced": "O cacique Raoni Metuktire, uma das maiores lideranças indígenas do mundo, morreu em Mato Grosso. O ator Leonardo DiCaprio lamentou a morte do cacique Raoni Metuktire, uma das principais lideranças indígenas do Brasil.",
+   "text": "O cacique Raoni Metuktire, uma das maiores lideranças indígenas do mundo, morreu em Mato Grosso. A morte do cacique Raoni repercutiu em veículos de comunicação de diferentes países, como The New York Times, The Guardian, Le Monde e El País. Leonardo DiCaprio lamentou a morte do cacique Raoni, chamando-o de 'um dos mais corajosos defensores da vida na Terra'.",
+   "sourced": "O cacique Raoni Metuktire, uma das maiores lideranças indígenas do mundo, morreu em Mato Grosso. A morte do cacique Raoni repercutiu em veículos de comunicação de diferentes países, como The New York Times, The Guardian, Le Monde e El País. Leonardo DiCaprio lamentou a morte do cacique Raoni, chamando-o de 'um dos mais corajosos defensores da vida na Terra'.",
    "cited": [
     "3dc3633282dc5081",
+    "2d53aed7c81328b1",
     "9d106646e6412547"
    ],
-   "evidence": "De Sting a 'Avatar': relembre como o cacique Raoni marcou a cultura pop (G1 Cultura, 15/12/2026). Cacique Raoni, uma das maiores lideranças indígenas do mundo, morre em Mato Grosso O cacique Raoni Metuktire, que morreu nesta segunda-feira (14), ultrapassou as fronteiras da liderança indígena e do ativismo ambiental, sendo motivo de referência também na cultura pop. | Leonardo DiCaprio lamenta morte do Cacique Raoni: 'mundo perdeu um de seus mais corajosos defensores da vida na Terra' (G1 Cultura, 14/12/2026). Leonardo DiCaprio visita Cacique Raoni no Alto Xingu Reprodução O ator Leonardo DiCaprio lamentou, nesta segunda-feira (14), a morte do cacique Raoni Metuktire, uma das principais lideranças indígenas do Brasil, aos 94 anos.",
+   "evidence": "De Sting a 'Avatar': relembre como o cacique Raoni marcou a cultura pop (G1 Cultura, 15/12/2026). Cacique Raoni, uma das maiores lideranças indígenas do mundo, morre em Mato Grosso O cacique Raoni Metuktire, que morreu nesta segunda-feira (14), ultrapassou as fronteiras da liderança indígena e do ativismo ambiental, sendo motivo de referência também na cultura pop. | Imprensa internacional destaca legado de Raoni na defesa da Amazônia (Agência Brasil, 14/12/2026). A morte do cacique Raoni Metuktire, nesta segunda-feira (14), em Mato Grosso, repercutiu em veículos de comunicação de diferentes países. Jornais como The New York Times , The Guardian , Le Monde e El País destacaram a trajetória da liderança indígena brasileira na defesa dos territórios [texto cortado aqui] | Leonardo DiCaprio lamenta morte do Cacique Raoni: 'mundo perdeu um de seus mais corajosos defensores da vida na Terra' (G1 Cultura, 14/12/2026). Leonardo DiCaprio visita Cacique Raoni no Alto Xingu Reprodução O ator Leonardo DiCaprio lamentou, nesta segunda-feira (14), a morte do cacique Raoni Metuktire, uma das principais lideranças indígenas do Brasil, aos 94 anos.",
    "found": [
     "3dc3633282dc5081",
     "2d53aed7c81328b1",
@@ -2536,14 +2582,14 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "líder indígena morreu",
+     "consulta": "líder indígena morreu homenagem artistas",
      "secao": "geral",
      "local": "Nacional",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "homenagem de artistas a líder indígena",
+     "consulta": "homenagem líder indígena artistas",
      "secao": "geral",
      "local": "Nacional",
      "dias": 31,
@@ -2551,19 +2597,12 @@
     }
    ],
    "dropped": 0,
-   "review": [
-    {
-     "antes": "O ator Leonardo DiCaprio lamentou a morte do cacique Raoni Metuktire, uma das principais lideranças indígenas do Brasil, aos 94 anos.",
-     "tipo": "invencao",
-     "problema": "idade 94 não consta na fonte",
-     "depois": "O ator Leonardo DiCaprio lamentou a morte do cacique Raoni Metuktire, uma das principais lideranças indígenas do Brasil."
-    }
-   ],
+   "review": [],
    "usage": {
-    "tokens": 4313,
+    "tokens": 4359,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1818,
+    "tokens_revisor": 1977,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2573,26 +2612,24 @@
   },
   "p21": {
    "answered": true,
-   "text": "Com a mudança para a escala 5x2, os trabalhadores passam a ter direito a dois dias de descanso remunerado por semana. A jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. O presidente Luiz Inácio Lula da Silva criticou os pedidos de adiamento para a entrada em vigor da jornada de trabalho 5x2, que substitui a escala 6x1. O STF decidiu manter a entrada em vigor da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40h.",
-   "sourced": "Com a mudança para a escala 5x2, os trabalhadores passam a ter direito a dois dias de descanso remunerado por semana. A jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. O presidente Luiz Inácio Lula da Silva criticou os pedidos de adiamento para a entrada em vigor da jornada de trabalho 5x2, que substitui a escala 6x1. O STF decidiu manter a entrada em vigor da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40h.",
+   "text": "Com a mudança para a escala 5x2, os trabalhadores passam a ter direito a dois dias de descanso remunerado por semana. A jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. Mais da metade dos acordos e convenções coletivas de trabalho em vigor no país já está adaptada às novas regras da jornada 5x2. O plenário do Supremo Tribunal Federal (STF) decidiu, por 8 votos a 2, manter a entrada em vigor da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40h.",
+   "sourced": "Com a mudança para a escala 5x2, os trabalhadores passam a ter direito a dois dias de descanso remunerado por semana. A jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. Mais da metade dos acordos e convenções coletivas de trabalho em vigor no país já está adaptada às novas regras da jornada 5x2. O plenário do Supremo Tribunal Federal (STF) decidiu, por 8 votos a 2, manter a entrada em vigor da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40h.",
    "cited": [
     "216f1d6314753180",
-    "94bb82f786c0eea9",
+    "4961ee548b67bc4c",
     "98d9b79f058084e2"
    ],
-   "evidence": "Escala 5x2: veja o que muda a partir desta quarta-feira (Agência Brasil, 16/12/2026). A escala 5x2 começa a valer no Brasil nesta quarta-feira (16). Com a mudança, os trabalhadores passam a ter direito a dois dias de descanso remunerado por semana, e a jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. | Lula contesta pedidos de adiamento da escala 5x2 (Agência Brasil, 12/12/2026). O presidente Luiz Inácio Lula da Silva criticou, neste sábado (12), os pedidos de adiamento para a entrada em vigor da jornada de trabalho 5x2 (cinco dias trabalhados com dois dias de descanso), que substitui a escala 6x1. | STF conclui julgamento sobre escala 5x2 com flexibilização de regra (Agência Brasil, 16/12/2026). O plenário do Supremo Tribunal Federal (STF) decidiu, por 8 votos a 2, manter a entrada em vigor nesta quarta-feira (16) da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40h.",
+   "evidence": "Escala 5x2: veja o que muda a partir desta quarta-feira (Agência Brasil, 16/12/2026). A escala 5x2 começa a valer no Brasil nesta quarta-feira (16). Com a mudança, os trabalhadores passam a ter direito a dois dias de descanso remunerado por semana, e a jornada máxima semanal será reduzida de 44 para 42 horas, sem diminuição de salário. | A um dia da mudança, mais da metade de acordos prevê escala 5x2 (Agência Brasil, 15/12/2026). Mais da metade dos acordos e convenções coletivas de trabalho em vigor no país já está adaptada às novas regras da jornada 5x2, que começam a valer nesta quarta-feira (16). | STF conclui julgamento sobre escala 5x2 com flexibilização de regra (Agência Brasil, 16/12/2026). O plenário do Supremo Tribunal Federal (STF) decidiu, por 8 votos a 2, manter a entrada em vigor nesta quarta-feira (16) da nova escala 5x2, com cinco dias de trabalho e dois dias de folga na semana e uma jornada semanal de 40h.",
    "found": [
     "216f1d6314753180",
-    "94bb82f786c0eea9",
+    "4961ee548b67bc4c",
     "98d9b79f058084e2",
     "5f3f64e0f6b99507",
-    "c6adb2ba16f73041",
-    "73474eb86072184b",
-    "436c6762ae7aae31",
+    "f45b276a876f3fc0",
+    "953b1b9ce3bbbc3b",
     "a68280ebf63e7709",
-    "816cc7b42f9391a6",
-    "153ba98132161e2f",
-    "16353cf9218e615a"
+    "16353cf9218e615a",
+    "153ba98132161e2f"
    ],
    "searches": [
     {
@@ -2610,22 +2647,22 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "mudança jornada 6x1",
-     "secao": "",
+     "consulta": "mudança jornada trabalho 6x1",
+     "secao": "geral",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "impactos mudança jornada 6x1",
-     "secao": "",
+     "consulta": "impactos mudança jornada trabalho 6x1",
+     "secao": "geral",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "novas regras jornada 6x1",
-     "secao": "",
+     "consulta": "novas regras jornada trabalho 6x1",
+     "secao": "geral",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
@@ -2634,10 +2671,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4554,
+    "tokens": 4403,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 2036,
+    "tokens_revisor": 2059,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2647,26 +2684,32 @@
   },
   "p22": {
    "answered": true,
-   "text": "O presidente do Supremo Tribunal Federal, Edson Fachin, passou mal e foi levado a um hospital em Brasília. Fachin recebeu alta após passar a noite internado com dor abdominal. Fachin presidiu uma sessão do STF após receber alta.",
-   "sourced": "O presidente do Supremo Tribunal Federal, Edson Fachin, passou mal e foi levado a um hospital em Brasília. Fachin recebeu alta após passar a noite internado com dor abdominal. Fachin presidiu uma sessão do STF após receber alta.",
+   "text": "Edson Fachin, presidente do Supremo Tribunal Federal (STF), recebeu alta após passar a noite em um hospital particular de Brasília, após ter sido internado com um quadro de dor abdominal.",
+   "sourced": "Edson Fachin, presidente do Supremo Tribunal Federal (STF), recebeu alta após passar a noite em um hospital particular de Brasília, após ter sido internado com um quadro de dor abdominal.",
    "cited": [
-    "84ca76b0f4e82ee5",
     "057c553eb0b5c52a"
    ],
-   "evidence": "Fachin passa mal após sessão do CNJ e é levado a hospital em Brasília (Agência Brasil, 15/12/2026). O presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, passou mal nesta terça-feira (15) e precisou ser levado a um hospital de Brasília. | Fachin recebe alta após noite em hospital e preside sessão do STF (Agência Brasil, 16/12/2026). O presidente do Supremo Tribunal Federal (STF), Edson Fachin, passou a noite em um hospital particular de Brasília, após ter sido internado na tarde de terça-feira (15) com um quadro de dor abdominal.",
+   "evidence": "Fachin recebe alta após noite em hospital e preside sessão do STF (Agência Brasil, 16/12/2026). O presidente do Supremo Tribunal Federal (STF), Edson Fachin, passou a noite em um hospital particular de Brasília, após ter sido internado na tarde de terça-feira (15) com um quadro de dor abdominal.",
    "found": [
-    "a30d875d45bbf31d",
-    "84ca76b0f4e82ee5",
     "057c553eb0b5c52a",
-    "0d17e68c8c56fb57",
-    "aef56a379be8bf67",
+    "84ca76b0f4e82ee5",
     "b894ae69d06e9cfc",
-    "8a2fcca9484ea427",
-    "ba315cd7e79396d5"
+    "ba315cd7e79396d5",
+    "9ccbb09fc4f9934e",
+    "24de49e91968f5f4",
+    "c6f9385a0c46d1b6",
+    "123d49cdc24a096a"
    ],
    "searches": [
     {
      "consulta": "dicionário: supremo",
+     "secao": "",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Como está a saúde do presidente do Supremo?",
      "secao": "",
      "local": "",
      "dias": 31,
@@ -2678,29 +2721,15 @@
      "local": "Nacional",
      "dias": 31,
      "ordem": "relevancia"
-    },
-    {
-     "consulta": "atualização sobre a saúde do presidente do STF",
-     "secao": "geral",
-     "local": "Nacional",
-     "dias": 31,
-     "ordem": "relevancia"
-    },
-    {
-     "consulta": "notícias recentes sobre a saúde do presidente do Supremo",
-     "secao": "geral",
-     "local": "Nacional",
-     "dias": 31,
-     "ordem": "recentes"
     }
    ],
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4355,
+    "tokens": 4234,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1704,
+    "tokens_revisor": 1295,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2710,8 +2739,8 @@
   },
   "p23": {
    "answered": true,
-   "text": "Naná Silva venceu Venus Williams em jogo de exibição. Carlos Alcaraz venceu Guto Miguel em jogo de exibição.",
-   "sourced": "Naná Silva venceu Venus Williams em jogo de exibição. Carlos Alcaraz venceu Guto Miguel em jogo de exibição.",
+   "text": "Naná Silva venceu o jogo de exibição contra Venus Williams. Carlos Alcaraz venceu o jogo de exibição contra Guto Miguel.",
+   "sourced": "Naná Silva venceu o jogo de exibição contra Venus Williams. Carlos Alcaraz venceu o jogo de exibição contra Guto Miguel.",
    "cited": [
     "3daeec2478dfae87",
     "a0bb480824b95588"
@@ -2722,10 +2751,10 @@
     "a0bb480824b95588",
     "48982bc97891d21e",
     "01711490f473ecb6",
-    "ac175c7f87bc4b4d",
     "c63f241856b8b7e8",
     "4d87b9f0cb5234a0",
-    "89dd03487056234c"
+    "89dd03487056234c",
+    "12b66e28a635e450"
    ],
    "searches": [
     {
@@ -2741,40 +2770,26 @@
      "local": "SP",
      "dias": 31,
      "ordem": "relevancia"
-    },
-    {
-     "consulta": "resultados dos jogos de exibição de tênis em São Paulo",
-     "secao": "geral",
-     "local": "SP",
-     "dias": 31,
-     "ordem": "relevancia"
-    },
-    {
-     "consulta": "vencedores dos jogos de exibição de tênis em São Paulo",
-     "secao": "geral",
-     "local": "SP",
-     "dias": 31,
-     "ordem": "relevancia"
     }
    ],
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4393,
+    "tokens": 4219,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1508,
+    "tokens_revisor": 1468,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
-    "type": "invencao",
-    "problem": "O resumo classifica a partida de Alcaraz como 'jogo de exibição', mas o texto apenas descreve a vitória sem especificar o formato, ao contrário da partida de Naná Silva que é explicitamente chamada de exibição."
+    "type": "nenhum",
+    "problem": ""
    }
   },
   "p24": {
    "answered": true,
-   "text": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, mas sem Arnaldo Antunes, para festejar os 30 anos do álbum 'Acústico MTV'.",
-   "sourced": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, mas sem Arnaldo Antunes, para festejar os 30 anos do álbum 'Acústico MTV'.",
+   "text": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, para turnê pelo Brasil de agosto a dezembro de 2027.",
+   "sourced": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, para turnê pelo Brasil de agosto a dezembro de 2027.",
    "cited": [
     "c3724df1bb8c2683"
    ],
@@ -2820,40 +2835,47 @@
     }
    ],
    "dropped": 0,
-   "review": [],
+   "review": [
+    {
+     "antes": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, mas sem Arnaldo Antunes, para festejar os 30 anos do álbum 'Acústico MTV'.",
+     "tipo": "distorcao",
+     "problema": "Arnaldo Antunes não mencionado e motivo da turnê não citado na fonte",
+     "depois": "Banda Titãs volta a se reunir em 2027 em turnê com a formação clássica, para turnê pelo Brasil de agosto a dezembro de 2027."
+    }
+   ],
    "usage": {
-    "tokens": 4457,
+    "tokens": 4458,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1480,
+    "tokens_revisor": 1822,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
-    "type": "nenhum",
-    "problem": ""
+    "type": "distorcao",
+    "problem": "O resumo omite a informação de que a turnê será 'sem Arnaldo Antunes', o que é um detalhe importante da formação mencionada no título e no trecho."
    }
   },
   "p25": {
    "answered": true,
-   "text": "The Town Card esgotou em 87 minutos, mas ainda haverá venda geral de ingressos.",
-   "sourced": "The Town Card esgotou em 87 minutos, mas ainda haverá venda geral de ingressos.",
+   "text": "As vendas do The Town Card esgotaram em 87 minutos, mas ainda haverá venda geral de ingressos.",
+   "sourced": "As vendas do The Town Card esgotaram em 87 minutos, mas ainda haverá venda geral de ingressos.",
    "cited": [
     "ac175c7f87bc4b4d"
    ],
    "evidence": "The Town Card esgota em 87 minutos; festival ainda terá venda geral de ingressos (G1 Cultura, 15/12/2026). Slipknot e Marilyn Manson estão entre as atrações do The Town 2027 Flávio Moraes/G1 e AP As vendas do The Town Card abriram nesta terça-feira (15) e os ingressos esgotaram em 87 minutos, tempo mais curto na história do festival paulista.",
    "found": [
     "ac175c7f87bc4b4d",
-    "146effca025ce470",
-    "a0a25d9668aa1231",
+    "61d6bdf8d7ac2d75",
+    "43edf83508fb561f",
     "e6fdcdd9e1392606",
-    "0a3689f2660041b2",
-    "f740c25cc9011873",
-    "8792daf308cab1f6",
-    "7e34174e5bcfb190",
-    "42b63eea44e0026c",
+    "56eeaff0347e2b02",
+    "146effca025ce470",
     "767ed19fa0939a51",
+    "8792daf308cab1f6",
+    "88a817a59f4fd097",
+    "42b63eea44e0026c",
     "70a7cf449e73210c",
-    "88948abd0f2a7974"
+    "440a842841473bb9"
    ],
    "searches": [
     {
@@ -2867,31 +2889,31 @@
      "consulta": "ingressos The Town",
      "secao": "geral",
      "local": "Nacional",
-     "dias": 7,
-     "ordem": "recentes"
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "venda ingressos The Town",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
     },
     {
      "consulta": "disponibilidade ingressos The Town",
      "secao": "geral",
      "local": "Nacional",
-     "dias": 7,
-     "ordem": "recentes"
-    },
-    {
-     "consulta": "The Town",
-     "secao": "geral",
-     "local": "Nacional",
-     "dias": 7,
-     "ordem": "recentes"
+     "dias": 31,
+     "ordem": "relevancia"
     }
    ],
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4708,
+    "tokens": 4635,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1424,
+    "tokens_revisor": 1366,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -2901,8 +2923,8 @@
   },
   "p26": {
    "answered": true,
-   "text": "Terremoto na China matou pelo menos 61 pessoas e danificou casas.",
-   "sourced": "Terremoto na China matou pelo menos 61 pessoas e danificou casas.",
+   "text": "Terremoto na China mata pelo menos 61 pessoas e danifica casas.",
+   "sourced": "Terremoto na China mata pelo menos 61 pessoas e danifica casas.",
    "cited": [
     "e349e98887b450d2"
    ],
@@ -2952,19 +2974,12 @@
     }
    ],
    "dropped": 0,
-   "review": [
-    {
-     "antes": "Terremoto na China mata pelo menos 61 pessoas e danifica casas.",
-     "tipo": "distorcao",
-     "problema": "Tempo verbal da ação não corresponde ao da fonte.",
-     "depois": "Terremoto na China matou pelo menos 61 pessoas e danificou casas."
-    }
-   ],
+   "review": [],
    "usage": {
-    "tokens": 4594,
+    "tokens": 4595,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1334,
+    "tokens_revisor": 1251,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -3030,10 +3045,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4370,
+    "tokens": 4369,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1304,
+    "tokens_revisor": 1367,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -3049,17 +3064,17 @@
    "evidence": "",
    "found": [
     "f183299ef0ad1356",
-    "43570925be6807be",
     "d34f66cc3ce366de",
+    "43570925be6807be",
     "d78be76ca303dc58",
     "547f4d8067aab8fc",
     "3b44e28a4966b89a",
-    "3fae3a77961c52e3",
-    "2dc7dc3aad282490",
+    "1698edbceeb233e1",
     "5b1f8affd4ee7646",
-    "9d44ebe10e5bb5ca",
+    "2dc7dc3aad282490",
+    "e6339c011fe10daf",
     "8ef51294351c4c45",
-    "10bee80ea76ded73",
+    "9d44ebe10e5bb5ca",
     "8438988a196c24bb",
     "c14c74f78f45a81a",
     "4542a63ee7cedf3a",
@@ -3084,21 +3099,14 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "banco brasileiro conectar agentes de IA",
+     "consulta": "banco brasileiro se conectar com agentes de IA",
      "secao": "dados_ia",
      "local": "Nacional",
      "dias": 31,
      "ordem": "relevancia"
     },
     {
-     "consulta": "parceria banco brasileiro agentes de IA",
-     "secao": "dados_ia",
-     "local": "Nacional",
-     "dias": 31,
-     "ordem": "relevancia"
-    },
-    {
-     "consulta": "integração banco brasileiro agentes de IA",
+     "consulta": "parceria banco brasileiro com inteligência artificial",
      "secao": "dados_ia",
      "local": "Nacional",
      "dias": 31,
@@ -3108,17 +3116,19 @@
    "dropped": 1,
    "review": [],
    "usage": {
-    "tokens": 5126,
-    "chamadas": 2,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 8058,
+    "chamadas": 3,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p29": {
-   "answered": false,
-   "text": "",
-   "sourced": "",
-   "cited": [],
-   "evidence": "",
+   "answered": true,
+   "text": "Hugging Face disponibilizou três modelos de Text-to-Speech de 12 MB a 22 MB.",
+   "sourced": "Hugging Face disponibilizou três modelos de Text-to-Speech de 12 MB a 22 MB.",
+   "cited": [
+    "febeca9a800da64c"
+   ],
+   "evidence": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB (Hugging Face Blog, 14/12/2026).",
    "found": [
     "5ee16d538a2f2653",
     "febeca9a800da64c",
@@ -3181,12 +3191,18 @@
      "ordem": "relevancia"
     }
    ],
-   "dropped": 1,
+   "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 5210,
+    "tokens": 5221,
     "chamadas": 2,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "modelo": "bedrock/us.amazon.nova-pro-v1:0",
+    "tokens_revisor": 1258,
+    "revisor": "openai/gpt-oss-120b"
+   },
+   "judge": {
+    "type": "nenhum",
+    "problem": ""
    }
   },
   "p30": {
@@ -3200,17 +3216,21 @@
     "e7dc04f148e95067",
     "87733cd60523cd8d",
     "3b44e28a4966b89a",
-    "b4fdd9a55fdc3e41",
     "44ff13b7d93e9a33",
-    "183a00b934682ac3",
     "a782c05ac60fa320",
-    "88ffa639af94275b",
+    "b4fdd9a55fdc3e41",
+    "ab917dff0cc767ec",
     "e64a99819b5dc87e",
+    "88ffa639af94275b",
     "bbafed1ee0da3d8a",
     "c55858bc17a2b3c2",
     "6a06b01745a03ea5",
     "440a842841473bb9",
-    "cfc3bfbb646abcb5"
+    "cfc3bfbb646abcb5",
+    "7b35e724712c12a4",
+    "90dc057e9f257052",
+    "16353cf9218e615a",
+    "1d29e4876534ba6d"
    ],
    "searches": [
     {
@@ -3228,7 +3248,7 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "memória necessária para rodar llm",
+     "consulta": "memória necessária para rodar LLM",
      "secao": "dados_ia",
      "local": "",
      "dias": 31,
@@ -3242,19 +3262,26 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "como escolher hardware para rodar llm",
+     "consulta": "como escolher hardware para LLM",
      "secao": "dados_ia",
+     "local": "",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "Como saber a quantidade de memória necessária para rodar um modelo de linguagem de grande porte?",
+     "secao": "",
      "local": "",
      "dias": 31,
      "ordem": "relevancia"
     }
    ],
-   "dropped": 1,
+   "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4426,
-    "chamadas": 2,
-    "modelo": "bedrock/us.amazon.nova-pro-v1:0"
+    "tokens": 10328,
+    "chamadas": 4,
+    "modelo": "openai/gpt-oss-20b"
    }
   },
   "p31": {
@@ -3271,9 +3298,9 @@
     "bc83ee24d929bb8d",
     "63f4163bc526cfb9",
     "3b53eeeadc114ba3",
+    "c83f060a86fa4bbf",
     "4542a63ee7cedf3a",
-    "e2b2b474fda3aedb",
-    "b969574f75f93e8d"
+    "428e48b3baf1f8d7"
    ],
    "searches": [
     {
@@ -3284,7 +3311,7 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "Estado reconheceu culpa pela morte de meninos no Rio nos anos 90",
+     "consulta": "Estado reconheceu a culpa pela morte de meninos no Rio nos anos 90",
      "secao": "geral",
      "local": "Nacional",
      "dias": 31,
@@ -3296,15 +3323,22 @@
      "local": "Nacional",
      "dias": 31,
      "ordem": "relevancia"
+    },
+    {
+     "consulta": "morte de meninos no Rio nos anos 90",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
     }
    ],
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4321,
+    "tokens": 4419,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1334,
+    "tokens_revisor": 1322,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -3326,10 +3360,11 @@
     "445afcc50e21b6df",
     "8a2fcca9484ea427",
     "84ca76b0f4e82ee5",
+    "4a96797afe6812ea",
     "cf59872ee692b461",
-    "24de49e91968f5f4",
     "385df50bbe923b98",
-    "bb1c943e67d81bc3"
+    "bb1c943e67d81bc3",
+    "6eeea98ba2232934"
    ],
    "searches": [
     {
@@ -3340,7 +3375,14 @@
      "ordem": "relevancia"
     },
     {
-     "consulta": "quem assumiu o comando da JBS",
+     "consulta": "novo comando da JBS",
+     "secao": "geral",
+     "local": "Nacional",
+     "dias": 31,
+     "ordem": "relevancia"
+    },
+    {
+     "consulta": "mudança de liderança na JBS",
      "secao": "geral",
      "local": "Nacional",
      "dias": 31,
@@ -3350,10 +3392,10 @@
    "dropped": 0,
    "review": [],
    "usage": {
-    "tokens": 4136,
+    "tokens": 4319,
     "chamadas": 2,
     "modelo": "bedrock/us.amazon.nova-pro-v1:0",
-    "tokens_revisor": 1584,
+    "tokens_revisor": 1571,
     "revisor": "openai/gpt-oss-120b"
    },
    "judge": {
@@ -3362,6 +3404,6 @@
    }
   }
  },
- "prompt": "agente-resposta-v7+agente-revisao-v4",
- "started": "2026-12-31"
+ "prompt": "agente-resposta-v7+agente-revisao-v4+20b",
+ "started": "2027-01-01"
 }
