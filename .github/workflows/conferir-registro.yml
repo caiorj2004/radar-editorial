@@ -1,0 +1,24 @@
+name: Conferir registro
+
+# Mostra o uso do agente guardado no Postgres. Precisa do secret DATABASE_URL.
+on:
+  workflow_dispatch:
+  push:
+    branches: [conferir-registro]
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "psycopg[binary]>=3.2"
+      - run: python conferir_registro.py 20 | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
