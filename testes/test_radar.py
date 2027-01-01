@@ -1090,3 +1090,33 @@ class Registro(unittest.TestCase):
         self.assertEqual(self.reg.manter(), 1)
         self.assertEqual(self.reg._executar("SELECT COUNT(*) FROM votos")[0][0], 0)
 
+
+class PaginaDoAgente(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "web"))
+        import servico
+        self.servico = servico
+        self.reg = registro.Registro(url="", local=Path(tempfile.mkdtemp()) / "r.sqlite")
+        self.base = mock.Mock(indice=None, quando=AGORA)
+
+    def test_responde_registra_e_limita(self):
+        r = {"respondeu": True, "frases": [{"texto": "O dólar fechou a R$ 5,10.", "fontes": [1]}], "sem_noticia": [],
+             "noticias": [{"title": "Dólar", "url": "https://a.com", "source": "AB", "publishedAt": "2026-12-30T10:00:00-03:00"}],
+             "uso": {"modelo": "m", "tokens": 10}}
+        with mock.patch.object(agente, "perguntar", return_value=r), mock.patch.object(llm, "ler_chave", return_value="k"):
+            saida = self.servico.responder("Quanto fechou o dólar?", "v1", self.base, self.reg)
+            self.assertTrue(saida["votar"])
+            self.assertIn("**Fontes**", saida["texto"])
+            self.assertEqual(self.servico.responder("oi", "v1", self.base, self.reg)["id"], None)  # curta: nem registra
+            for _ in range(registro.POR_VISITANTE - 1):
+                self.servico.responder("Quanto fechou o dólar?", "v1", self.base, self.reg)
+            self.assertIn("Volte amanhã", self.servico.responder("E o euro hoje?", "v1", self.base, self.reg)["texto"])
+
+    def test_erro_vira_mensagem_simples_e_fica_no_registro(self):
+        with mock.patch.object(agente, "perguntar", side_effect=RuntimeError("falhou")), \
+                mock.patch.object(llm, "ler_chave", return_value="k"), mock.patch("traceback.print_exc"):
+            saida = self.servico.responder("Quanto fechou o dólar?", "v1", self.base, self.reg)
+        self.assertIn("Algo deu errado", saida["texto"])
+        self.assertFalse(saida["votar"])
+        self.assertEqual(self.reg._executar("SELECT erro FROM perguntas")[0][0], "RuntimeError: falhou")
+

@@ -19,7 +19,7 @@ O projeto é também um exercício de LLMOps: cada uso de LLM tem um conjunto ro
 
 São números otimistas: prompts e regras foram ajustados olhando essas mesmas perguntas e notícias. A parte de teste da classificação (135 notícias) está guardada para uma única medição final. A evolução do agente, medição a medição, está na página de rastreamento.
 
-**Ainda por fazer:** o teste final da classificação, a página pública do agente (Hugging Face Space) e um banco Postgres para registrar perguntas, votos e custos do agente.
+**Ainda por fazer:** o teste final da classificação, abrir a página do agente ao público (hoje em teste, no Streamlit Community Cloud) e mostrar o uso real na página de rastreamento.
 
 ## Como rodar
 
@@ -115,9 +115,9 @@ As chaves vão nos secrets do GitHub (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KE
 As perguntas foram escritas por quem desenvolveu a busca, com ajuda de IA, e o mesmo conjunto serviu para escolher o método. É um número para comparar métodos, não uma previsão de uso real.
 
 
-### Space e registro de uso
+### Página do agente e registro de uso
 
-`space/app.py` é a página do agente no Hugging Face Space (Gradio). Ela baixa o histórico do GitHub e o atualiza de hora em hora. O workflow "Publicar Space" envia a pasta ao Space a cada mudança no agente.
+`web/app.py` é a página do agente no Streamlit Community Cloud. A lógica fica em `web/servico.py`. A página baixa o histórico do GitHub e o atualiza de hora em hora. O Streamlit publica de novo a cada mudança na `main`.
 
 Cada pergunta fica registrada em Postgres (Neon, plano grátis) por `radar/registro.py`: pergunta, resposta, fontes, modelo, tokens, custo, tempo e votos 👍/👎. O visitante é um código anônimo que muda todo dia: o IP não é guardado. Os limites diários são de 10 perguntas por pessoa e 100 no total. Registros com mais de um ano são apagados. Sem `DATABASE_URL`, o registro vai para um SQLite local.
 

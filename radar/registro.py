@@ -1,7 +1,7 @@
 """
 Registro do uso real do agente: perguntas, respostas, custo, tempo e votos 👍/👎.
 
-Com DATABASE_URL (Postgres no Neon, secret do Space), grava no banco. Sem ela, grava num SQLite local, para testes
+Com DATABASE_URL (Postgres no Neon, secret do app no Streamlit), grava no banco. Sem ela, grava num SQLite local, para testes
 e para rodar na própria máquina. As notícias continuam nos JSONL do repositório; aqui fica só o uso.
 
 Privacidade: o visitante é um código anônimo que muda todo dia (hash do IP e do navegador com um sal secreto e a
