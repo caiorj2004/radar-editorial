@@ -48,6 +48,9 @@ def quem() -> str:
 
 
 st.title("📰 Radar Editorial: pergunte às notícias")
+# Carrega as notícias ao abrir a página, e não no clique: em 01/01/2027 a primeira pergunta depois do deploy
+# esperou o download do modelo e das notícias, e a página voltou em branco, sem resposta nem registro.
+BASE = base()
 st.markdown("Perguntas sobre o que saiu nas últimas semanas em IA, dados, games, Brasil e mundo. "
             "[Painel de notícias](https://caiorj2004.github.io/radar-editorial/) · "
             "[Código e avaliação](https://github.com/caiorj2004/radar-editorial)")
@@ -65,7 +68,7 @@ with st.form("perguntar"):
 
 if enviar:
     with st.spinner("Buscando nas notícias e escrevendo a resposta (cerca de 30 s)…"):
-        st.session_state["resposta"] = servico.responder(texto, quem(), base(), reg())
+        st.session_state["resposta"] = servico.responder(texto, quem(), BASE, reg())
         st.session_state["votou"] = None
 
 resposta = st.session_state.get("resposta")
